@@ -1,22 +1,16 @@
-# Bundler cache
-.bundle
-vendor
-Gemfile.lock
+# build output
+dist/
+.astro/
 
-# Jekyll cache
-.jekyll-cache
-_site
+# dependencies
+node_modules/
 
-# RubyGems
-*.gem
+# logs and local env
+npm-debug.log*
+.env
+.env.*
 
-# NPM dependencies
-node_modules
-package-lock.json
-
-# IDE configurations
-.idea
-.vscode
-
-# Misc
-assets/js/dist
+# editors and OS
+.vscode/
+.idea/
+.DS_Store

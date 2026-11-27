@@ -1,0 +1,12 @@
+# HTB Business CTF 2023, WatchTower
+objects:
+  type: matrix
+  title: "Modbus data objects"
+  kind: "Reference"
+  caption: "The four kinds of data a Modbus device exposes."
+  columns: ["Object", "Size", "Read", "Write", "Used for"]
+  rows:
+    - ["Coils", "1 bit", yes, yes, "Controlling discrete outputs"]
+    - ["Discrete inputs", "1 bit", yes, no, "Inputs"]
+    - ["Input registers", "16 bit", yes, no, "Inputs"]
+    - ["Holding registers", "16 bit", yes, yes, "Inputs, outputs, configuration, anything that needs holding"]

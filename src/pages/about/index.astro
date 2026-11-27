@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { SITE } from '../../lib/site.js';
+import '../../styles/prose.css';
+---
+<Base title="About" description={`About ${SITE.author} and this blog.`} current="about">
+  <PageHead title="About" ar="أبومُسْلِم" />
+  <section class="band"><div class="wrap">
+    <div class="prose about">
+      <p>I’m Mohamed Magdy AbuMuslim an infosec geek who thrives on breaking and fixing systems. I’ve uncovered CVEs like CVE-2021-24970, specializing in red teaming, web app, Infrastructure pentesting, and Active Directory Security. At Microsoft, I focus on full product security. finding and fixing vulnerabilities while researching the latest attacks and mitigations. A top 75 HackTheBox player worldwide, I speak at Black Hat MEA, RE:Hack, BsidesABQ, and beyond, with certs like OSCP and eCPTXv2 in my arsenal.</p>
+      <p>This blog is the technical side: research write-ups, walkthroughs and notes. Talks, services and the full profile are on <a href={SITE.portfolio}>m19o.com</a>.</p>
+      <div class="cta"><a class="btn solid" href={SITE.portfolio}>Visit m19o.com</a><a class="btn" href={SITE.github}>GitHub</a><a class="btn" href={SITE.twitter}>X</a><a class="btn" href="/feed.xml">RSS</a></div>
+    </div>
+  </div></section>
+</Base>
+<style>
+  .about { max-width: 720px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .cta .btn { text-decoration: none; }
+</style>

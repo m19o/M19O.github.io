@@ -1,0 +1,28 @@
+# Certified Red Team Expert (CRTE) Review
+glance:
+  type: glance
+  items:
+    - { k: "Lab", v: "8 forests, 20 domains" }
+    - { k: "Time in the lab", v: "30 days" }
+    - { k: "Exam", v: "5 machines" }
+    - { k: "Goal", v: "Domain Admin", tone: acc }
+path:
+  type: chain
+  title: "The path I'd take to CRTE"
+  kind: "Learning path"
+  word: "Stage"
+  steps:
+    - title: "Understand Active Directory"
+      text: "The key to hacking anything is understanding how it works. Learn what Active Directory is and why enterprises use it first; finding attacks gets easier after that."
+    - title: "Start with CRTP"
+      text: "Don't start with the CRTE content. CRTP is the gentler first step."
+    - title: "The bootcamp lab"
+      sub: "8 forests, 20 domains"
+      tone: acc
+      text: "Hands-on with MSSQL across forest trusts, Azure AD and its link to on-premises AD, gMSA, LAPS and resource-based delegation, with several tools for the same job and remoting through PSRemote and WinRS."
+    - title: "The exam"
+      sub: "5 machines"
+      text: "Escalate on every machine and reach Domain Admin at the end. If you did the lab to learn, not just to finish, the exam is a piece of cake. Every time you get stuck, enumerate more."
+    - title: "Beyond the cert"
+      tone: ok
+      text: "For real red teaming, also learn how to hide your activity and how Windows logging detects these attacks. To beat the blue team, think like them."

@@ -1,0 +1,35 @@
+# 1.2 LDAP the AD
+dn:
+  type: chain
+  title: "Reading an LDAP path"
+  kind: "Structure"
+  word: "Part"
+  caption: "An LDAP path is read from right to left: from the top of the directory down to the object."
+  steps:
+    - title: "DC=com"
+      sub: "domain component"
+      text: "The top of the namespace. Each `DC` is one label of the domain name."
+    - title: "DC=m19oARSENAL"
+      sub: "domain component"
+      text: "Together with `DC=com`, this names the domain `m19oARSENAL.com`."
+    - title: "CN=Users"
+      sub: "container"
+      text: "The default container where new users and groups are created."
+    - title: "CN=Administrator"
+      sub: "the object"
+      tone: acc
+      text: "The entry itself. The full path is `LDAP://CN=Administrator,CN=Users,DC=m19oARSENAL,DC=com`."
+methods:
+  type: matrix
+  title: "Ways to query the directory over LDAP"
+  kind: "Comparison"
+  caption: "The methods covered in the post. Built-in options blend in with normal administration, which is why red teams prefer them."
+  columns: ["Method", "Runs from", "Built in", "Notes"]
+  rows:
+    - ["`DirectorySearcher`", "Windows, PowerShell", yes, ".NET class, nothing to install"]
+    - ["`[ADSISearcher]`", "Windows, PowerShell", yes, "Shortcut for DirectorySearcher"]
+    - ["`Get-ADObject -LdapFilter`", "Windows, PowerShell", partial, "Needs the AD module"]
+    - ["`dsquery`", "Windows", partial, "Ships with AD admin tools"]
+    - ["`Get-LDAP`", "Windows, PowerShell", no, "Needs the NETcmdlets module"]
+    - ["`ldapsearch`", "Linux", no, "OpenLDAP client"]
+    - ["`windapsearch`", "Linux", no, "Python script, simpler than raw filters"]

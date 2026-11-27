@@ -1,0 +1,8 @@
+# Hacking AI Browsers: How i hacked Perplexity
+glance:
+  type: glance
+  items:
+    - { k: "Targets", v: "Comet (AI browser), Perplexity Chat" }
+    - { k: "Findings", v: "3 reported" }
+    - { k: "Vendor response", v: "NA, NA, out of scope" }
+    - { k: "Status", v: "All three fixed", tone: ok }

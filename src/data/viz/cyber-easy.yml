@@ -1,0 +1,31 @@
+# Cybersecurity easy? Huh
+journey:
+  type: curve
+  title: "How the journey looks"
+  kind: "Journey"
+  caption: "Click a point on the line."
+  axes: { x: "What you've learned", y: "How much you think you know" }
+  start: 1
+  points:
+    - { x: 0.0, y: 0.1, label: "Day one", text: "You start learning some things." }
+    - { x: 0.2, y: 0.9, label: "I know everything", text: "A little knowledge feels like a lot. You may think you know everything." }
+    - { x: 0.5, y: 0.25, label: "How much I don't know", text: "As you learn more, you realise how much you don't know. Imposter syndrome lives here, and it happens to the best of us." }
+    - { x: 1.0, y: 0.7, label: "Keep learning", text: "After that realisation you keep learning without stopping. Track your progress: compare where you are with where you were a year ago." }
+start:
+  type: chain
+  title: "How to start"
+  kind: "Path"
+  steps:
+    - title: "Computer science foundations"
+      text: "Begin with how computers and networks work. Security is understanding the foundation of every technology you deal with."
+    - title: "Cybersecurity basics"
+      text: "Then the basics of security itself."
+    - title: "Explore the roles"
+      text: "Read about the different roles and see which ones fit your lifestyle."
+    - title: "Pick your field"
+      tone: acc
+      text: "Choose the field you're passionate about and can study every day. Only you can answer this."
+    - title: "Practise, every day"
+      sub: "HTB, PortSwigger, PentesterLab, CTFs"
+      tone: ok
+      text: "Books and blogs for theory, machines and labs for practice, CTFs to sharpen problem solving. Consistency beats motivation."

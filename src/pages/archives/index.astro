@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostList from '../../components/PostList.astro';
+import { allPosts } from '../../lib/posts.js';
+const posts = await allPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+---
+<Base title="Archive" description="Every post on m19o, by year." current="archive">
+  <PageHead title="Archive" ar="الأرشيف" lede={`${posts.length} posts since ${years[years.length - 1]}.`} />
+  <section class="band"><div class="wrap">
+    {years.map((y) => (
+      <div class="year">
+        <h2>{y}</h2>
+        <PostList posts={posts.filter((p) => p.data.date.getFullYear() === y)} />
+      </div>
+    ))}
+  </div></section>
+</Base>
+<style>
+  .year { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 28px; margin-bottom: 56px; }
+  @media (max-width: 760px) { .year { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+  .year h2 { font-size: clamp(30px, 3.4vw, 42px); color: transparent; -webkit-text-stroke: 1px var(--gold); position: sticky; top: calc(var(--nav-h) + 20px); align-self: start; }
+</style>

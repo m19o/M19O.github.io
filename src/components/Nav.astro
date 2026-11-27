@@ -1,0 +1,28 @@
+---
+import Mark from './Mark.astro';
+import { SITE } from '../lib/site.js';
+const { current } = Astro.props;
+const links = [
+  ['research', '/#latest', 'Research'],
+  ['topics', '/categories/', 'Topics'],
+  ['archive', '/archives/', 'Archive'],
+  ['tags', '/tags/', 'Tags'],
+  ['about', '/about/', 'About'],
+];
+---
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label={`${SITE.title} home`}>
+      <Mark />
+      <b>{SITE.title}</b><span class="kufi" lang="ar">{SITE.titleAr}</span>
+    </a>
+    <nav aria-label="Main">
+      {links.map(([k, href, label]) => <a href={href} aria-current={current === k ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <button class="searchbtn" type="button" data-search aria-label="Search posts">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search</span><kbd>Ctrl K</kbd>
+    </button>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>

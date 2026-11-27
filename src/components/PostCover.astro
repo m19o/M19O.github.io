@@ -1,0 +1,6 @@
+---
+import PostArt from './PostArt.astro';
+const { post, class: cls = '' } = Astro.props;
+const img = post.data.image;
+---
+{img ? <img class={cls} src={img.path} alt={img.alt || ''} loading="lazy" decoding="async" /> : <PostArt class={cls} seed={post.id} />}

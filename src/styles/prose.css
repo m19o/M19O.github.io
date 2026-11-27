@@ -1,0 +1,46 @@
+/* Reading styles for post bodies. */
+.prose { font-size: 1.08rem; line-height: 1.8; color: var(--text); overflow-wrap: break-word; }
+.prose > :first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol, .prose blockquote, .prose table { margin: 0 0 1.25em; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 { font-family: var(--display); font-weight: 600; color: var(--ink); letter-spacing: -.02em; line-height: 1.2; scroll-margin-top: calc(var(--nav-h) + 20px); }
+.prose h1, .prose h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin: 2.6em 0 .7em; }
+.prose h1::before, .prose h2::before { content: ""; display: block; width: 36px; height: 3px; background: var(--gold); margin-bottom: 18px; }
+.prose h3 { font-size: 1.2rem; margin: 2em 0 .6em; }
+.prose h4, .prose h5 { font-size: 1.02rem; margin: 1.8em 0 .5em; color: var(--gold); }
+.prose h1 strong, .prose h2 strong, .prose h3 strong { font-weight: inherit; }
+.prose a { color: var(--gold); text-decoration-color: rgba(224, 177, 88, .45); }
+.prose a:hover { text-decoration-color: var(--gold); }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li { margin: .35em 0; }
+.prose li::marker { color: var(--gold); }
+.prose blockquote { margin-inline: 0; padding: 14px 20px; border-left: 3px solid var(--gold); background: rgba(224, 177, 88, .05); color: var(--text); }
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose hr { border: 0; height: 20px; background: var(--lattice) center / 40px 40px; margin: 3em 0; opacity: .8; }
+.prose :not(pre) > code { font-family: var(--mono); font-size: .86em; color: #f0cf8a; background: rgba(224, 177, 88, .09); padding: .12em .4em; border-radius: 2px; overflow-wrap: anywhere; }
+.prose a code { color: inherit; }
+.prose kbd { font-family: var(--mono); font-size: .8em; border: 1px solid var(--line); border-bottom-width: 2px; padding: .05em .4em; border-radius: 2px; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 1.6em auto; border: 1px solid var(--line); background: var(--bg2); }
+.prose p > img:only-child { margin-block: .4em; }
+.prose figure { margin: 2em 0; }
+.prose iframe { display: block; max-width: 100%; margin: 1.6em auto; border: 1px solid var(--line); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .95rem; border: 1px solid var(--line); }
+.prose th, .prose td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose thead th { background: var(--bg3); color: var(--muted); font-weight: 500; font-size: .85rem; }
+.prose tbody tr:nth-child(even) td { background: rgba(255, 255, 255, .015); }
+.prose pre.mermaid { background: var(--bg2); border: 1px solid var(--line); padding: 20px; margin: 2em 0; text-align: center; overflow-x: auto; color: transparent; font-size: 0; }
+.prose pre.mermaid[data-processed] { color: inherit; font-size: inherit; }
+.prose .expressive-code { margin: 1.6em 0; }
+.prose .vz { margin: 2.2em 0; }
+
+/* Raw <pre> blocks from older posts (exported HTML), styled to match the code frames. */
+.prose > pre:not(.mermaid), .prose > figure > pre, .prose > div > pre {
+  margin: 1.6em 0; padding: 16px 18px; background: #05060a; border: 1px solid rgba(224, 177, 88, .18); border-radius: 2px;
+  font-family: var(--mono); font-size: .84rem; line-height: 1.7; color: #d9d3c7; overflow-x: auto; white-space: pre; tab-size: 4;
+}
+.prose > pre:not(.mermaid) code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.prose pre .string { color: #93ecd9; }
+.prose pre .keyword, .prose pre .built_in, .prose pre .selector-tag { color: #e0b158; }
+.prose pre .comment { color: #7c7a74; font-style: italic; }
+.prose pre .number, .prose pre .literal { color: #f0a43c; }
+.prose pre .attr, .prose pre .title, .prose pre .function { color: #f0cf8a; }

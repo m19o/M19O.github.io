@@ -1,0 +1,120 @@
+---
+import '@fontsource/unbounded/500.css';
+import '@fontsource/unbounded/600.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/400-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/reem-kufi/700.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../lib/site.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  article?: { published: Date; tags: string[] };
+  current?: string;
+}
+const { title, description = SITE.description, image, imageAlt, article, current } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.fullTitle}` : `${SITE.fullTitle}: ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/favicons/web-app-manifest-512x512.png', Astro.site).href;
+---
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#08090d" />
+  <meta name="generator" content={Astro.generator} />
+  <link rel="icon" href="/assets/img/favicons/favicon.ico" sizes="any" />
+  <link rel="icon" href="/assets/img/favicons/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title={SITE.fullTitle} href="/feed.xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:site_name" content={SITE.fullTitle} />
+  <meta property="og:title" content={title || SITE.fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content={article ? 'article' : 'website'} />
+  <meta property="og:image" content={ogImage} />
+  {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+  {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+  {article?.tags.map((t) => <meta property="article:tag" content={t} />)}
+  <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:site" content={SITE.twitterHandle} />
+  <slot name="head" />
+</head>
+<body>
+  <a class="sr" href="#main">Skip to content</a>
+  <Nav current={current} />
+  <main id="main"><slot /></main>
+  <Footer />
+  <dialog class="search" id="search" aria-label="Search the blog">
+    <div class="sbar"><span>Search every post</span><button type="button" data-close>Close <span class="sr">search</span></button></div>
+    <div class="sbody"><div id="pagefind"><p class="snote">Loading search…</p></div></div>
+  </dialog>
+  <script>
+    // Search: Pagefind builds the index after `astro build`; the UI loads the first time the dialog opens.
+    const dlg = document.getElementById('search') as HTMLDialogElement;
+    let loaded = false;
+    async function openSearch() {
+      if (!dlg.open) dlg.showModal();
+      if (loaded) { (dlg.querySelector('input') as HTMLInputElement | null)?.focus(); return; }
+      loaded = true;
+      try {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet'; css.href = '/pagefind/pagefind-ui.css';
+        document.head.appendChild(css);
+        // @ts-ignore: generated at build time
+        await import(/* @vite-ignore */ '/pagefind/pagefind-ui.js');
+        // @ts-ignore
+        new window.PagefindUI({ element: '#pagefind', showSubResults: true, showImages: false, resetStyles: false });
+        document.querySelector('#pagefind .snote')?.remove();
+        setTimeout(() => (dlg.querySelector('input') as HTMLInputElement | null)?.focus(), 30);
+      } catch {
+        const n = dlg.querySelector('.snote');
+        if (n) n.textContent = 'Search is built with the site. Run npm run build to try it locally.';
+      }
+    }
+    document.querySelectorAll('[data-search]').forEach((b) => b.addEventListener('click', openSearch));
+    dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    addEventListener('keydown', (e) => {
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !(e.target as HTMLElement).closest('input,textarea'))) { e.preventDefault(); openSearch(); }
+    });
+
+    // Mobile menu
+    const nav = document.querySelector('.nav');
+    document.querySelector('.menu')?.addEventListener('click', (e) => {
+      const open = nav?.classList.toggle('open');
+      (e.currentTarget as HTMLElement).setAttribute('aria-expanded', String(!!open));
+    });
+
+    // The gold cursor, for mouse users who don't ask for less motion
+    if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const cur = document.createElement('div'), ring = document.createElement('div');
+      cur.className = 'cur'; ring.className = 'ring';
+      cur.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
+      document.body.append(cur, ring);
+      let x = -60, y = -60, rx = -60, ry = -60;
+      addEventListener('pointermove', (e) => {
+        x = e.clientX; y = e.clientY;
+        cur.style.transform = `translate(${x}px,${y}px)`;
+        ring.classList.toggle('big', !!(e.target as HTMLElement).closest?.('a,button,input,summary,[role=button],[role=tab]'));
+      }, { passive: true });
+      const loop = () => { rx += (x - rx) * 0.18; ry += (y - ry) * 0.18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); };
+      loop();
+    }
+  </script>
+</body>
+</html>

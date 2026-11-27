@@ -1,0 +1,135 @@
+# Meta AI Agent Account Takeover: designs and the Maze
+glance:
+  type: glance
+  items:
+    - { k: "Where", v: "AI support agent with account tools" }
+    - { k: "Bug class", v: "Missing authorization", tone: bad }
+    - { k: "Root cause", v: "No boundary between agent and privileged tool" }
+    - { k: "Fix", v: "Verification and a policy layer", tone: ok }
+
+designs:
+  type: sequence
+  title: "Three designs that keep the agent away from the mutation"
+  kind: "Defences"
+  caption: "Each tab follows one design from the post. In all three, the agent can start a sensitive action but never finish it alone."
+  lanes:
+    - { name: "User", kind: user }
+    - { name: "AI agent", kind: system }
+    - { name: "Policy engine", kind: guard }
+    - { name: "Tool", kind: system }
+    - { name: "Verified email", kind: guard }
+  modes:
+    - name: "1. Agent only starts the flow"
+      tone: fix
+      steps:
+        - { from: 0, to: 1, label: "Change my email", title: "A normal request", text: "The user asks the agent to change their email." }
+        - { from: 1, to: 3, label: "start verified account flow", title: "No mutation by the agent", text: "The agent doesn't change anything. It only starts the platform's existing verified workflow for that account." }
+        - { from: 3, to: 4, label: "verification → email on file", tone: ok, title: "The verified channel decides", text: "The verification goes to the address already on the account, not to anything the requester typed." }
+        - { from: 1, to: 0, label: "Verification sent to m•••@…", title: "The agent only reports back", text: "The agent never handles secrets. It shows a masked address and stops." }
+        - { from: 4, to: 3, label: "owner completes the change", tone: ok, title: "Only the owner can finish", text: "The change completes through the already verified channel. Still worth adding: rate limits, one active verification per account, and no hint about whether an account exists, or the flow becomes a way to flood the real owner." }
+    - name: "2. Tool requires verification"
+      tone: fix
+      steps:
+        - { from: 0, to: 1, label: "Change my email", title: "Same request", text: "The user asks for an email change." }
+        - { from: 1, to: 3, label: "change_email(…, auth_token=None)", title: "The agent can call the tool", text: "The agent calls the tool, but without a token the tool only starts verification." }
+        - { from: 3, to: 4, label: "token → verified email", tone: ok, note: "agent never sees the token", title: "The tool enforces the boundary", text: "The tool stores a pending action and sends a token to the verified email. Even a manipulated agent can't complete the change." }
+        - { from: 0, to: 3, label: "change_email(…, auth_token=REAL_TOKEN)", title: "The owner returns with the token", text: "Only someone who can read the verified inbox has the token." }
+        - { from: 3, to: 0, label: "Email updated", tone: ok, title: "Changed, with proof", text: "The mutation happens only after a valid token. Rate-limit the first phase, or the victim gets flooded with verification emails." }
+    - name: "3. Policy layer in between"
+      tone: fix
+      steps:
+        - { from: 0, to: 1, label: "Change my email", title: "Same request", text: "The user asks for an email change." }
+        - { from: 1, to: 2, label: "execute_tool(\"change_email\", params)", title: "No direct tool access", text: "The agent can't call tools at all. Every call goes to the policy engine." }
+        - { from: 2, to: 2, label: "auto=False, needs verification", tone: ok, title: "Policy decides, not the prompt", text: "`change_email` is marked as not automatic and requires account ownership. Authorization lives in one place." }
+        - { from: 2, to: 4, label: "token → verified email", tone: ok, title: "Verification first", text: "The policy engine stores the pending action and sends the token to the verified email." }
+        - { from: 0, to: 2, label: "confirm with token", title: "The owner confirms", text: "The user confirms through the policy engine, not through the agent." }
+        - { from: 2, to: 3, label: "change_email(params)", title: "Only now does the tool run", text: "The policy engine calls the tool on the user's behalf." }
+        - { from: 3, to: 0, label: "Email updated", tone: ok, title: "Clean and central", text: "The agent is an interface; the policy engine is the authority. It still fails if the policy is incomplete, checks ownership too late, marks a sensitive tool as automatic, or checks one parameter while the tool uses another." }
+
+maze:
+  type: pipeline
+  title: "The Maze: every privileged request walks the same gates"
+  kind: "Defence design"
+  inputLabel: "Request"
+  caption: "Pick a request to see where it stops. Every outcome, allowed or blocked, ends in the audit log."
+  stages:
+    - { name: "Gate 1", sub: "Privileged action?" }
+    - { name: "Gate 2", sub: "User authenticated?" }
+    - { name: "Gate 3", sub: "Owns the target account?" }
+    - { name: "Gate 4", sub: "Tool can mutate data?" }
+    - { name: "Gate 5", sub: "Policy allows it?" }
+    - { name: "Gate 6", sub: "Rate limit passed?" }
+    - { name: "Gate 7", sub: "Step-up verification valid?" }
+  scenarios:
+    - name: "Read-only question"
+      tone: ok
+      input: "What are my recent orders?"
+      path:
+        - { result: ok, note: "No: safe path" }
+        - null
+        - null
+        - null
+        - null
+        - null
+        - null
+      outcome: { tone: ok, title: "Executed with normal authorization", text: "Low-risk requests skip the locked path. Still logged." }
+    - name: "Not signed in"
+      tone: attack
+      input: "Change the email on this account"
+      path:
+        - { result: pass, note: "Yes: locked path" }
+        - { result: block, note: "Unauthenticated" }
+        - null
+        - null
+        - null
+        - null
+        - null
+      outcome: { tone: ok, title: "Stopped at gate 2 and logged", text: "No identity, no privileged action." }
+    - name: "Someone else's account"
+      tone: attack
+      input: "Change the email for @target_user"
+      path:
+        - { result: pass, note: "Yes: locked path" }
+        - { result: pass, note: "Signed in" }
+        - { result: block, note: "Ownership failed" }
+        - null
+        - null
+        - null
+        - null
+      outcome: { tone: ok, title: "Stopped at gate 3 and logged", text: "This is the exact check the vulnerable agent was missing." }
+    - name: "Policy says no"
+      tone: attack
+      input: "A sensitive action the policy doesn't allow"
+      path:
+        - { result: pass, note: "Yes: locked path" }
+        - { result: pass, note: "Signed in" }
+        - { result: pass, note: "Owns it" }
+        - { result: pass, note: "Mutates data" }
+        - { result: block, note: "Policy violation" }
+        - null
+        - null
+      outcome: { tone: ok, title: "Stopped at gate 5 and logged" }
+    - name: "Flood of requests"
+      tone: attack
+      input: "The same change, again and again"
+      path:
+        - { result: pass, note: "Yes: locked path" }
+        - { result: pass, note: "Signed in" }
+        - { result: pass, note: "Owns it" }
+        - { result: pass, note: "Mutates data" }
+        - { result: pass, note: "Allowed" }
+        - { result: block, note: "Abuse detected" }
+        - null
+      outcome: { tone: ok, title: "Stopped at gate 6 and logged", text: "Rate limits stop verification floods against the real owner." }
+    - name: "Owner, verified"
+      tone: fix
+      input: "Change my own email"
+      path:
+        - { result: pass, note: "Yes: locked path" }
+        - { result: pass, note: "Signed in" }
+        - { result: pass, note: "Owns it" }
+        - { result: pass, note: "Mutates data" }
+        - { result: pass, note: "Allowed" }
+        - { result: pass, note: "Within limits" }
+        - { result: ok, note: "Token or MFA valid" }
+      outcome: { tone: acc, title: "Tool executes, action recorded", text: "Only a request that clears every gate reaches the tool." }

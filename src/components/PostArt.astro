@@ -1,0 +1,26 @@
+---
+// Cover for posts without an image: a star chart drawn from the post's slug,
+// stars joined into a constellation, one of them lit in the accent. Same slug, same sky.
+interface Props { seed: string; label?: string; class?: string }
+const { seed, label = '', class: cls = '' } = Astro.props;
+let h = 2166136261;
+for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+let s = (h >>> 0) % 2147483647 || 1;
+const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const W = 600, H = 340;
+const stars = Array.from({ length: 70 }, () => ({ x: r() * W, y: r() * H, z: r() }));
+const n = 5 + Math.floor(r() * 3);
+const pts = Array.from({ length: n }, (_, i) => ({ x: 70 + (i / (n - 1)) * (W - 140) + (r() - 0.5) * 40, y: 70 + r() * (H - 140) }));
+const lit = Math.floor(r() * n);
+---
+<svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id={`g-${seed.slice(0, 12)}`} cx="70%" cy="80%" r="80%"><stop offset="0" stop-color="#2a2418"/><stop offset="1" stop-color="#0f1117"/></radialGradient>
+  </defs>
+  <rect width={W} height={H} fill={`url(#g-${seed.slice(0, 12)})`} />
+  {stars.map((p) => <circle cx={p.x} cy={p.y} r={p.z > 0.94 ? 1.6 : 0.8} fill="#ece6da" opacity={0.25 + p.z * 0.45} />)}
+  <polyline points={pts.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#e0b158" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 5" />
+  {pts.map((p, i) => <circle cx={p.x} cy={p.y} r={i === lit ? 6 : 3.5} fill={i === lit ? '#4fd1b8' : '#e0b158'} />)}
+  {pts.map((p, i) => i === lit && <circle cx={p.x} cy={p.y} r="16" fill="none" stroke="#4fd1b8" stroke-opacity=".4" />)}
+  {label && <text x="24" y={H - 24} font-family="Reem Kufi, sans-serif" font-size="15" fill="#e0b158" opacity=".8">{label}</text>}
+</svg>

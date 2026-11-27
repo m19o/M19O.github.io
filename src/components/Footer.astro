@@ -1,0 +1,16 @@
+---
+import { SITE } from '../lib/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site">
+  <div class="wrap">
+    <span>© {year} {SITE.author} · <span lang="ar">أبومسلم</span>. Posts licensed CC BY 4.0.</span>
+    <nav aria-label="Elsewhere">
+      <a href={SITE.portfolio}>Portfolio</a>
+      <a href={SITE.github}>GitHub</a>
+      <a href={SITE.twitter}>X</a>
+      <a href={`mailto:${SITE.email}`}>Email</a>
+      <a href="/feed.xml">RSS</a>
+    </nav>
+  </div>
+</footer>

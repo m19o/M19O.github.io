@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { allPosts, terms } from '../../lib/posts.js';
+const list = terms(await allPosts(), 'tags');
+---
+<Base title="Tags" description="Every tag used on m19o." current="tags">
+  <PageHead title="Tags" ar="الوسوم" lede={`${list.length} tags across the blog.`} />
+  <section class="band"><div class="wrap">
+    <ul class="cloud">
+      {list.map((t) => <li><a href={`/tags/${t.slug}/`}><span>{t.name}</span><b>{t.posts.length}</b></a></li>)}
+    </ul>
+  </div></section>
+</Base>
+<style>
+  .cloud { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cloud a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); text-decoration: none; border-radius: 2px; }
+  .cloud a:hover { border-color: var(--gold); color: var(--gold); }
+  .cloud b { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--gold); }
+</style>

@@ -1,0 +1,22 @@
+---
+// A plain, dense list of posts: used by the archive, tag and category pages.
+import { postUrl, fmtDate, topicOf } from '../lib/posts.js';
+const { posts } = Astro.props;
+---
+<ol class="plist">
+  {posts.map((p) => (
+    <li>
+      <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+      <a href={postUrl(p)}>{p.data.title}</a>
+      <span class="chip">{topicOf(p)}</span>
+    </li>
+  ))}
+</ol>
+<style>
+  .plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .plist li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 6px 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 640px) { .plist li { grid-template-columns: minmax(0, 1fr); } .plist .chip { justify-self: start; } }
+  time { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+  a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 17px; }
+  a:hover { color: var(--gold); }
+</style>

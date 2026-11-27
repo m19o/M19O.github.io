@@ -1,0 +1,43 @@
+# 1.1 Enum the AD
+structure:
+  type: tree
+  title: "How Active Directory is organised"
+  kind: "Structure"
+  caption: "Definitions from the post. Click any level to see what it is and how to list it with ADModule."
+  nodes:
+    - name: "Forest"
+      tag: "top level"
+      tone: acc
+      text: "The highest level of the organisation hierarchy. A forest is made of trees, and the trees contain domains."
+      children:
+        - name: "Tree"
+          text: "A group of domains that share the same root."
+          children:
+            - name: "Domain"
+              tone: acc
+              text: "The foundation of Active Directory and the main administrative unit. Domain Services keeps the directory and handles how users interact with the domain."
+              code: "Get-ADDomain\nGet-ADDomain -Identity foo.local\nGet-ADDomain | Select DomainSID"
+              children:
+                - name: "Containers"
+                  text: "The **domain container** is the root of the hierarchy, the **built-in container** holds the default service administrator accounts, and the **users container** is where new users and groups land by default."
+                - name: "Organizational units"
+                  text: "OUs group users, service accounts and computers so administrators can be assigned to them and group policy can be applied to them."
+                  code: "Get-ADOrganizationalUnit -Filter * -Properties *"
+                - name: "Group policy"
+                  text: "Policies applied to the domain and its OUs. The built-in GroupPolicy module lists them and can produce an HTML report."
+                  code: "Get-GPO -All"
+                - name: "Objects"
+                  text: "A single element in the directory: a user, a group, an application, or a device such as a printer."
+                  children:
+                    - name: "Users"
+                      code: "Get-ADUser -Identity <NAME> -Properties *"
+                      text: "User accounts and their properties, such as when the password was last set."
+                    - name: "Groups"
+                      code: "Get-ADGroup -Filter * | select Name\nGet-ADGroupMember -Identity \"Domain Admins\" -Recursive"
+                      text: "Groups organise users into logical sets, and access control is given to each level."
+                    - name: "Computers"
+                      code: "Get-ADComputer -Filter *"
+                      text: "Computer accounts joined to the domain."
+                - name: "ACLs"
+                  tone: warn
+                  text: "An access control list is a list of access control entries. A **DACL** decides who is allowed or denied access to an object; an object with no DACL grants full access to everyone. A **SACL** decides which access attempts are written to the security event log."

@@ -1,0 +1,40 @@
+{
+  "name": "Shafra Night",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#05060a",
+    "editor.foreground": "#d9d3c7",
+    "editorLineNumber.foreground": "#4a4840",
+    "editor.selectionBackground": "#e0b15833",
+    "editorGroupHeader.tabsBackground": "#0b0c11",
+    "tab.activeBackground": "#05060a",
+    "tab.activeForeground": "#ece6da",
+    "tab.inactiveForeground": "#7d7a72",
+    "tab.activeBorderTop": "#e0b158",
+    "titleBar.activeBackground": "#0b0c11",
+    "titleBar.activeForeground": "#a39e93",
+    "terminal.background": "#05060a",
+    "terminal.foreground": "#d9d3c7"
+  },
+  "tokenColors": [
+    { "scope": ["comment", "punctuation.definition.comment"], "settings": { "foreground": "#7c7a74", "fontStyle": "italic" } },
+    { "scope": ["keyword", "storage", "storage.type", "keyword.control", "keyword.operator.new", "keyword.operator.expression"], "settings": { "foreground": "#e0b158" } },
+    { "scope": ["string", "string.quoted", "punctuation.definition.string", "markup.inline.raw"], "settings": { "foreground": "#93ecd9" } },
+    { "scope": ["constant.numeric", "constant.language", "constant.character", "support.constant"], "settings": { "foreground": "#f0a43c" } },
+    { "scope": ["entity.name.function", "support.function", "meta.function-call", "variable.function"], "settings": { "foreground": "#ece6da", "fontStyle": "" } },
+    { "scope": ["entity.name.type", "entity.name.class", "support.class", "support.type", "entity.other.inherited-class"], "settings": { "foreground": "#f0cf8a" } },
+    { "scope": ["variable", "variable.other", "meta.definition.variable"], "settings": { "foreground": "#d9d3c7" } },
+    { "scope": ["variable.parameter", "variable.other.readwrite.alias"], "settings": { "foreground": "#c9bfae" } },
+    { "scope": ["variable.language", "variable.other.constant", "constant.other"], "settings": { "foreground": "#f0a43c" } },
+    { "scope": ["entity.name.tag", "meta.tag.sgml"], "settings": { "foreground": "#e0b158" } },
+    { "scope": ["entity.other.attribute-name"], "settings": { "foreground": "#f0cf8a" } },
+    { "scope": ["keyword.operator", "punctuation"], "settings": { "foreground": "#a39e93" } },
+    { "scope": ["support.function.builtin", "support.function.powershell", "support.function.cmdlet"], "settings": { "foreground": "#f0cf8a" } },
+    { "scope": ["markup.heading", "entity.name.section"], "settings": { "foreground": "#e0b158", "fontStyle": "bold" } },
+    { "scope": ["markup.inserted", "meta.diff.header.to-file"], "settings": { "foreground": "#4fd1b8" } },
+    { "scope": ["markup.deleted", "meta.diff.header.from-file"], "settings": { "foreground": "#ff8a7c" } },
+    { "scope": ["markup.bold"], "settings": { "fontStyle": "bold" } },
+    { "scope": ["markup.italic"], "settings": { "fontStyle": "italic" } },
+    { "scope": ["invalid"], "settings": { "foreground": "#ff5b4a" } }
+  ]
+}

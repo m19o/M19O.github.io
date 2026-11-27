@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import PostCover from '../components/PostCover.astro';
+import { allPosts, excerpt, readingMinutes, postUrl, fmtDate, topicOf } from '../lib/posts.js';
+import { termSlug } from '../lib/slug.js';
+import { SITE } from '../lib/site.js';
+
+const posts = await allPosts();
+const [lead, ...rest] = posts;
+const next = rest.slice(0, 4);
+const topicCount = (t: string) => posts.filter((p) => topicOf(p) === t).length;
+const TRACKS = [
+  { t: 'AI security', d: 'Agents with privileged tools, AI browsers, and the summarizers people trust without reading.' },
+  { t: 'Research', d: 'Original findings: how the bug was found, what it breaks, and how it gets fixed.' },
+  { t: 'Active Directory', d: 'Enumeration, LDAP and the paths red teams walk through a domain.' },
+  { t: 'CTF', d: 'Competition write-ups: the methodology first, then the solve.' },
+  { t: 'HackTheBox', d: 'Machine walkthroughs from recon to root.' },
+  { t: 'Reviews', d: 'Certifications and training, judged from the inside.' },
+].filter((x) => topicCount(x.t) > 0);
+const topics = TRACKS.map((x) => x.t);
+---
+<Base current="research">
+  <Hero />
+
+  <section id="latest" class="band" aria-labelledby="l-h">
+    <div class="wrap">
+      <div class="head"><h2 id="l-h">Latest research</h2><a class="btn" href="#index">All posts</a></div>
+      <div class="lgrid">
+        <a class="feat" href={postUrl(lead)}>
+          <div class="art"><PostCover post={lead} class="cover" /></div>
+          <div class="bd">
+            <div class="meta"><span class="chip">{topicOf(lead)}</span><time datetime={lead.data.date.toISOString()}>{fmtDate(lead.data.date)}</time><span class="rt">{readingMinutes(lead)} min read</span></div>
+            <h3>{lead.data.title}</h3>
+            <p>{excerpt(lead, 220)}</p>
+          </div>
+        </a>
+        <div class="list">
+          {next.map((p) => (
+            <a href={postUrl(p)}>
+              <div class="meta"><span class="chip">{topicOf(p)}</span><time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time></div>
+              <h3>{p.data.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics" class="band tband" aria-labelledby="t-h">
+    <div class="wrap">
+      <h2 id="t-h">Read by topic</h2>
+      <p class="lede">Pick the part of security you came for.</p>
+      <div class="tracks">
+        {TRACKS.map((x) => (
+          <a class="track" href={`/?topic=${termSlug(x.t)}#index`} data-topic={x.t}>
+            <span class="n">{topicCount(x.t)} {topicCount(x.t) === 1 ? 'post' : 'posts'}</span>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+            <span class="go">Show posts</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="index" class="band" aria-labelledby="i-h">
+    <div class="wrap">
+      <div class="head"><h2 id="i-h">Every post</h2><span class="count mono" id="count">{posts.length} posts</span></div>
+      <div class="tools">
+        <label class="filter">
+          <span class="sr">Filter posts</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Filter by title or tag" autocomplete="off" />
+        </label>
+        <div class="fbtns" role="group" aria-label="Topic">
+          <button type="button" class="fbtn" data-t="" aria-pressed="true">All</button>
+          {topics.map((t) => <button type="button" class="fbtn" data-t={t} aria-pressed="false">{t}</button>)}
+        </div>
+      </div>
+      <div class="scroll">
+        <table id="idx">
+          <thead><tr><th scope="col">Date</th><th scope="col">Post</th><th scope="col">Topic</th><th scope="col" class="n">Read</th></tr></thead>
+          <tbody>
+            {posts.map((p) => (
+              <tr data-topic={topicOf(p)} data-text={`${p.data.title} ${p.data.tags.join(' ')} ${p.data.categories.join(' ')}`.toLowerCase()}>
+                <td class="d"><time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time></td>
+                <td><a href={postUrl(p)}>{p.data.title}</a></td>
+                <td><span class="chip">{topicOf(p)}</span></td>
+                <td class="n">{readingMinutes(p)} min</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p id="empty">Nothing matches. Try another word, or <a href="#" id="reset">show every post</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band about" aria-labelledby="a-h">
+    <div class="wrap agrid">
+      <div>
+        <p class="kufi" lang="ar">أبومُسْلِم</p>
+        <h2 id="a-h">Written by {SITE.author}</h2>
+      </div>
+      <div>
+        <p class="big">I break systems to understand them, then draw what I found so the fix is obvious.</p>
+        <p>Product security at Microsoft. The full profile, talks and work with me live on the portfolio.</p>
+        <div class="cta"><a class="btn solid" href={SITE.portfolio}>Visit m19o.com</a><a class="btn" href="/about/">About this blog</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; margin-top: 40px; }
+  @media (max-width: 900px) { .lgrid { grid-template-columns: minmax(0, 1fr); } }
+  .feat { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: var(--bg2); border: 1px solid var(--line); transition: border-color .2s; }
+  .feat:hover { border-color: var(--gold); }
+  .feat .art { aspect-ratio: 16 / 8.4; background: var(--bg3); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .feat .art :global(.cover) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+  .feat:hover .art :global(.cover) { transform: scale(1.02); }
+  .feat .bd { padding: 24px 28px 30px; }
+  .feat h3 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; margin-top: 14px; }
+  .feat p { color: var(--muted); margin: 12px 0 0; }
+  .list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .list a { display: block; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .list a:hover h3 { color: var(--gold); }
+  .list h3 { font-size: 18px; margin-top: 10px; transition: color .2s; }
+
+  .tband { background: var(--bg2); border-block: 1px solid var(--line); position: relative; }
+  .tband::before { content: ""; position: absolute; inset: 0; background: var(--lattice); background-size: 48px 48px; opacity: .35; pointer-events: none; }
+  .tband .wrap { position: relative; }
+  .tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 40px; }
+  @media (max-width: 900px) { .tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .tracks { grid-template-columns: minmax(0, 1fr); } }
+  .track { background: var(--bg); padding: 28px 26px 30px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--text); transition: background .2s; }
+  .track:hover { background: var(--bg2); }
+  .track .n { font-family: var(--mono); font-size: 13px; color: var(--gold); }
+  .track h3 { font-size: 21px; }
+  .track p { margin: 0; color: var(--muted); font-size: 16px; }
+  .track .go { margin-top: auto; padding-top: 6px; color: var(--gold); font-weight: 600; font-size: 15px; }
+
+  .count { color: var(--muted); font-size: 14px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 32px; }
+  .filter { flex: 1 1 280px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--bg2); padding: 0 14px; min-height: 48px; color: var(--muted); }
+  .filter:focus-within { border-color: var(--gold); }
+  .filter input { flex: 1; background: transparent; border: 0; color: var(--ink); font: 16px var(--sans); outline: 0; min-height: 46px; }
+  .fbtns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fbtn { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 15px; border-radius: 2px; }
+  .fbtn:hover { border-color: var(--gold); }
+  .fbtn[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .scroll { overflow-x: auto; margin-top: 18px; border: 1px solid var(--line); background: var(--bg2); }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; min-width: 640px; }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; color: var(--muted); font-size: 13px; background: var(--bg3); }
+  td.d { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; width: 8.5em; }
+  td a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  td a:hover { color: var(--gold); }
+  .n { text-align: right; font-family: var(--mono); font-size: 13px; white-space: nowrap; color: var(--muted); }
+  tr[hidden] { display: none; }
+  #empty { display: none; padding: 24px 16px; color: var(--muted); margin: 0; }
+
+  .about { border-top: 1px solid var(--line); }
+  .agrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  @media (max-width: 900px) { .agrid { grid-template-columns: minmax(0, 1fr); } }
+  .about .kufi { font-size: 28px; margin-bottom: 10px; }
+  .about p { margin: 0 0 16px; }
+  .about p.big { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2vw, 25px); line-height: 1.35; color: var(--gold); }
+  .about .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+</style>
+
+<script>
+  // Filter the index by text and topic; ?topic=… from the topic cards preselects one.
+  const q = document.getElementById('q') as HTMLInputElement;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#idx tbody tr')];
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.fbtn')];
+  const empty = document.getElementById('empty')!, count = document.getElementById('count')!;
+  let topic = '';
+  const slug = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  function apply() {
+    const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const r of rows) {
+      const ok = (!topic || r.dataset.topic === topic) && words.every((w) => (r.dataset.text || '').includes(w));
+      r.hidden = !ok; if (ok) shown++;
+    }
+    empty.style.display = shown ? 'none' : 'block';
+    count.textContent = `${shown} ${shown === 1 ? 'post' : 'posts'}`;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === topic)));
+  }
+  btns.forEach((b) => b.addEventListener('click', () => { topic = b.dataset.t || ''; apply(); }));
+  q.addEventListener('input', apply);
+  document.getElementById('reset')!.addEventListener('click', (e) => { e.preventDefault(); q.value = ''; topic = ''; apply(); });
+  document.querySelectorAll<HTMLAnchorElement>('.track').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); topic = a.dataset.topic || ''; apply();
+    history.replaceState(null, '', `/?topic=${slug(topic)}#index`);
+    document.getElementById('index')!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  const want = new URLSearchParams(location.search).get('topic');
+  if (want) { const b = btns.find((x) => slug(x.dataset.t || '') === want); if (b) { topic = b.dataset.t || ''; } }
+  apply();
+</script>

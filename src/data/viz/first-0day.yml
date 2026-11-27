@@ -1,0 +1,8 @@
+# How i found my first 0day
+glance:
+  type: glance
+  items:
+    - { k: "Product", v: "All-in-One Video Gallery (WordPress)" }
+    - { k: "Affected", v: "2.4.9 and earlier" }
+    - { k: "Bug class", v: "Local file inclusion", tone: bad }
+    - { k: "CVE", v: "CVE-2021-24970" }

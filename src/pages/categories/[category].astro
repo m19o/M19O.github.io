@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostList from '../../components/PostList.astro';
+import { allPosts, terms } from '../../lib/posts.js';
+export async function getStaticPaths() {
+  return terms(await allPosts(), 'categories').map((c) => ({ params: { category: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+---
+<Base title={c.name} description={`${c.name} posts on m19o.`} current="topics">
+  <PageHead title={c.name} lede={`${c.posts.length} ${c.posts.length === 1 ? 'post' : 'posts'}.`} />
+  <section class="band"><div class="wrap"><PostList posts={c.posts} /><p class="more"><a href="/categories/">All topics</a></p></div></section>
+</Base>
+<style>.more { margin-top: 28px; }</style>
