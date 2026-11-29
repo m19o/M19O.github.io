@@ -48,8 +48,8 @@ const topicCount = new Set(posts.map(topicOf)).size;
   <section id="deck" class="band" aria-labelledby="dk-h">
     <div class="wrap">
       <p class="inst">Deck</p>
-      <div class="head"><h2 id="dk-h">All {posts.length} posts, one card each.</h2><p>The holes are the title in real IBM punched-card code. Filter, shuffle, or scroll sideways.</p></div>
-      <Deck posts={posts} />
+      <div class="head"><h2 id="dk-h">All {posts.length} posts, one card each.</h2><p>The holes are the title in real IBM punched-card code. Filter by topic or shuffle the deck.</p></div>
+      <Deck posts={posts} limit={8} />
     </div>
   </section>
 

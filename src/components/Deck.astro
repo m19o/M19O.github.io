@@ -2,7 +2,7 @@
 // "Deck": every post as an 80-column punched card. The holes are the real IBM 029 code for the title.
 import { postUrl, topicOf } from '../lib/posts.js';
 import { termSlug } from '../lib/slug.js';
-const { posts, filters = true } = Astro.props;
+const { posts, filters = true, limit = 0 } = Astro.props;
 const zone = { '12': 0, '11': 1, '0': 2 };
 const row = (n) => n + 2; // digit rows 0-9 sit below the 12 and 11 zones
 const PUNCT = { '.': [0, row(3), row(8)], ':': [row(2), row(8)], '-': [1], '?': [2, row(7), row(8)], '(': [0, row(5), row(8)], ')': [1, row(5), row(8)], ',': [2, row(3), row(8)], "'": [row(5), row(8)], '/': [2, row(1)], '&': [0] };
@@ -23,7 +23,7 @@ const cards = posts.map((p) => {
 const topics = [...new Set(cards.map((c) => c.topic))].map((t) => ({ t, n: cards.filter((c) => c.topic === t).length })).sort((a, b) => b.n - a.n);
 const label = (t) => (t === 'HackTheBox' ? 'Hack The Box' : t);
 ---
-<div class="deck" data-deck>
+<div class="deck" data-deck data-limit={limit}>
   {filters && (
     <div class="ctl" role="group" aria-label="Filter the deck">
       <button type="button" class="chip" data-f="" aria-pressed="true">All {posts.length}</button>
@@ -32,7 +32,7 @@ const label = (t) => (t === 'HackTheBox' ? 'Hack The Box' : t);
       <span class="shown mono" aria-live="polite"></span>
     </div>
   )}
-  <ul class="row" tabindex="0" aria-label="Posts as punched cards">
+  <ul class="row" aria-label="Posts as punched cards">
     {cards.map(({ p, cols, topic, year }, i) => (
       <li data-topic={termSlug(topic)} style={`--r:${((i * 37) % 7) - 3}`}>
         <a href={postUrl(p)}>
@@ -49,6 +49,7 @@ const label = (t) => (t === 'HackTheBox' ? 'Hack The Box' : t);
       </li>
     ))}
   </ul>
+  {limit > 0 && posts.length > limit && <button type="button" class="btn quiet more" data-more aria-expanded="false">Show all {posts.length}</button>}
 </div>
 
 <script>
@@ -57,22 +58,33 @@ const label = (t) => (t === 'HackTheBox' ? 'Hack The Box' : t);
     const items = () => [...row.children] as HTMLElement[];
     const btns = [...deck.querySelectorAll<HTMLButtonElement>('[data-f]')];
     const shown = deck.querySelector('.shown');
-    function apply(f: string) {
+    const limit = +(deck.dataset.limit || 0);
+    const moreBtn = deck.querySelector<HTMLButtonElement>('[data-more]');
+    let expanded = !limit, current = '';
+    function apply(f: string, keepUrl = false) {
+      current = f;
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-      let n = 0;
-      items().forEach((li) => { const on = !f || li.dataset.topic === f; li.hidden = !on; if (on) n++; });
-      if (shown) shown.textContent = `${n} shown`;
-      row.scrollTo({ left: 0, behavior: 'smooth' });
+      let n = 0, shownCount = 0;
+      items().forEach((li) => {
+        const match = !f || li.dataset.topic === f;
+        if (match) n++;
+        const on = match && (f || expanded || n <= limit);
+        li.hidden = !on; if (on) shownCount++;
+      });
+      if (shown) shown.textContent = shownCount < n ? `${shownCount} of ${n} shown` : `${n} shown`;
+      if (moreBtn) moreBtn.hidden = !!f || expanded;
+      if (keepUrl) return;
       const u = new URL(location.href);
       if (f) u.searchParams.set('topic', f); else u.searchParams.delete('topic');
       history.replaceState(null, '', u);
     }
+    moreBtn?.addEventListener('click', () => { expanded = true; moreBtn.setAttribute('aria-expanded', 'true'); apply(current, true); });
     btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f || '')));
     deck.querySelector('[data-shuffle]')?.addEventListener('click', () => {
       const a = items();
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
       a.forEach((li) => row.appendChild(li));
-      row.scrollTo({ left: 0, behavior: 'smooth' });
+      apply(current, true);
     });
     // Islands on the survey chart filter the deck
     document.querySelectorAll<Element>('a.isle, a.isle-link').forEach((a) => a.addEventListener('click', (e) => {
@@ -83,7 +95,7 @@ const label = (t) => (t === 'HackTheBox' ? 'Hack The Box' : t);
     }));
     const start = new URLSearchParams(location.search).get('topic');
     if (start && btns.some((b) => b.dataset.f === start)) apply(start);
-    else if (shown) shown.textContent = `${items().length} shown`;
+    else apply('', true);
   });
 </script>
 
@@ -91,13 +103,13 @@ const label = (t) => (t === 'HackTheBox' ? 'Hack The Box' : t);
   .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
   .shuffle { border-style: dashed; }
   .shown { margin-left: auto; font-size: 11px; color: var(--muted); }
-  .row { list-style: none; margin: 0; padding: 14px 6px 26px; display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--line2) transparent; }
-  .row:focus-visible { outline: 1px solid var(--sig); }
-  .row li { flex: 0 0 min(300px, 78vw); scroll-snap-align: start; }
+  .row { list-style: none; margin: 0; padding: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 34px 26px; }
   .row li[hidden] { display: none; }
   .row a { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; }
-  .row svg { display: block; width: 100%; height: auto; transform: rotate(calc(var(--r) * .5deg)); filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); transition: transform .3s ease; margin-bottom: 10px; }
+  .row svg { display: block; width: 100%; height: auto; transform: rotate(calc(var(--r) * .4deg)); filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); transition: transform .3s ease; margin-bottom: 10px; }
   .row a:hover svg, .row a:focus-visible svg { transform: rotate(0) translateY(-6px); }
+  .more { margin-top: 34px; }
+  .more[hidden] { display: none; }
   .stock { fill: #e9e3cf; }
   .pr { font: 400 8px var(--mono); fill: #3c3220; text-anchor: middle; }
   .dg { font: 400 7px var(--mono); fill: #a8976a; text-anchor: end; }
