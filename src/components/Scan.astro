@@ -9,20 +9,22 @@
     <p>Write-ups by Mohamed AbuMuslim, an offensive security engineer and AI security researcher. The picture is a simulated muon scan: in 2017, researchers used real ones to find a void at least 30 metres long above the Great Pyramid's Grand Gallery without cutting into the stone.</p>
   </div>
   <figure class="stage" data-scan>
+    <div class="plate"><div class="zoom">
     <img class="still" src="/assets/img/scan.png" width="1200" height="640" alt="Muon flux map of the Great Pyramid in section: dense stone is dark, and a band above the Grand Gallery glows where more particles got through." />
     <canvas width="1200" height="640" aria-hidden="true"></canvas>
     <svg class="labels" viewBox="0 0 1200 640" aria-hidden="true">
-      <g stroke="#7dffb3" stroke-width="1" fill="none"><path d="M556 350 L430 240 H250"/><path d="M610 444 L760 520 H930"/></g>
-      <g stroke="#a3a9c4" stroke-width="1" fill="none"><path d="M528 432 L420 470 H280"/><path d="M640 342 L780 300 H930"/></g>
+      <g stroke="#7dffb3" stroke-width="1" fill="none"><path d="M556 350 L430 240 H250"/><path class="far" d="M610 444 L760 520 H930"/></g>
+      <g stroke="#a3a9c4" stroke-width="1" fill="none"><path d="M528 432 L420 470 H280"/><path class="far" d="M640 342 L780 300 H930"/></g>
       <g font-family="Martian Mono, monospace" font-size="13">
         <text x="250" y="230" fill="#7dffb3">Big Void, found 2017</text>
         <text x="250" y="262" fill="#a3a9c4" font-size="11">first new chamber since the 1800s</text>
-        <text x="785" y="512" fill="#7dffb3">Detector, Queen's chamber</text>
+        <text x="785" y="512" fill="#7dffb3" class="far">Detector, Queen's chamber</text>
         <text x="280" y="462" fill="#cfd3e6">Grand Gallery</text>
-        <text x="785" y="292" fill="#cfd3e6">King's chamber</text>
+        <text x="785" y="292" fill="#cfd3e6" class="far">King's chamber</text>
       </g>
       <rect x="590" y="432" width="20" height="12" fill="#090a12" stroke="#7dffb3" stroke-width="1.5"/>
     </svg>
+    </div></div>
     <figcaption>
       <span>Section looking west. Dark is dense stone; bright is where more muons got through.</span>
       <span class="count" aria-live="off"><b>0</b> simulated tracks</span>
@@ -116,7 +118,9 @@
   .intro { display: flex; flex-wrap: wrap; gap: 22px 64px; align-items: flex-end; margin-bottom: 18px; }
   .intro h1 { flex: 1 1 560px; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.02; }
   .intro p { flex: 1 1 340px; margin: 0; font-size: 18px; color: var(--text); max-width: 46ch; }
-  .stage { position: relative; margin: 0; }
+  .stage { margin: 0; }
+  .plate { overflow: hidden; }
+  .zoom { position: relative; }
   .stage img, .stage canvas { display: block; width: 100%; height: auto; }
   .stage canvas { position: absolute; inset: 0; height: 100%; display: none; }
   .stage.live canvas { display: block; }
@@ -128,5 +132,13 @@
   .replay { background: none; border: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 11px; min-height: 32px; padding: 0 12px; border-radius: 2px; cursor: pointer; }
   .replay:hover { border-color: var(--sig); color: var(--ink); }
   @media (prefers-reduced-motion: reduce) { .replay, .count { display: none; } }
-  @media (max-width: 640px) { .stage .labels text { font-size: 22px; } .stage .labels text[font-size="11"] { display: none; } }
+  /* On a phone the pyramid is cropped in and only the left-hand labels stay, set large enough to read */
+  @media (max-width: 640px) {
+    .plate { margin-inline: calc(-1 * max(16px, 4vw)); }
+    .zoom { width: 136%; margin-left: -18%; }
+    .stage .labels text { font-size: 30px; }
+    .stage .labels text[font-size="11"], .stage .labels .far { display: none; }
+    figcaption { gap: 6px 14px; }
+    figcaption > span:first-child { flex: 1 1 100%; }
+  }
 </style>

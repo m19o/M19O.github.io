@@ -109,6 +109,14 @@ const label = (t) => (t === 'HackTheBox' ? 'Hack The Box' : t);
   .row svg { display: block; width: 100%; height: auto; transform: rotate(calc(var(--r) * .4deg)); filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); transition: transform .3s ease; margin-bottom: 10px; }
   .row a:hover svg, .row a:focus-visible svg { transform: rotate(0) translateY(-6px); }
   .more { margin-top: 34px; }
+  /* Two small cards per row on a phone */
+  @media (max-width: 640px) {
+    .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+    .row svg { margin-bottom: 6px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }
+    .t { font-size: 14px; }
+    .m { font-size: 10px; }
+    .ctl .chip { min-height: 32px; font-size: 12px; padding: 0 9px; }
+  }
   .more[hidden] { display: none; }
   .stock { fill: #e9e3cf; }
   .pr { font: 400 8px var(--mono); fill: #3c3220; text-anchor: middle; }
