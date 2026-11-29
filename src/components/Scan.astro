@@ -37,52 +37,57 @@
     const cv = fig.querySelector('canvas') as HTMLCanvasElement;
     const still = fig.querySelector('.still') as HTMLImageElement;
     const countEl = fig.querySelector('.count b') as HTMLElement;
-    const W = 1200, H = 640;
-    const VX = 560, VY = 355; // the void, above the Grand Gallery
+    const W = 1200, H = 640, DX = 600, DY = 438;
+    const VOID = -25.7; // degrees from vertical: the direction of the void, seen from the detector
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = cv.getContext('2d')!;
     const mask = document.createElement('canvas'); mask.width = W; mask.height = H;
     const mctx = mask.getContext('2d')!;
-    type Ray = { x0: number; x1: number; t: number; hit: boolean };
+    type Ray = { a: number; t: number; hit: boolean };
     let rays: Ray[] = [], total = 0, running = false, visible = true, last = 0, fill = 0;
 
+    function end(a: number) {
+      const r = (a * Math.PI) / 180, ux = Math.sin(r), uy = -Math.cos(r);
+      const t = (DY - 6) / -uy;
+      return [DX + ux * t, DY + uy * t];
+    }
     function spawn() {
-      // Muons rain down from the sky at slight angles and pass through the whole pyramid
-      const x0 = 120 + Math.random() * 960;
-      const x1 = x0 + Math.tan(((Math.random() * 2 - 1) * 28 * Math.PI) / 180) * H;
-      // A track lights up gold when it crosses the void, where more of them get through
-      const dx = x1 - x0, d = Math.abs(dx * VY - H * (VX - x0)) / Math.hypot(dx, H);
-      rays.push({ x0, x1, t: 0, hit: d < 26 });
+      // Muons arrive from every direction; the detector simply counts them
+      const a = (Math.random() * 2 - 1) * 60;
+      rays.push({ a, t: 0, hit: Math.abs(a - VOID) < 7 });
       total++;
     }
     function frame(now: number) {
       if (!running) return;
       const dt = Math.min(64, now - (last || now)); last = now;
       if (visible) {
-        const rate = total < 900 ? 3 : 0.4; // a burst while the scan builds, then a slow trickle
+        const rate = total < 900 ? 9 : 0.5; // a burst while the scan builds, then a slow trickle
         for (let i = 0; i < rate * (dt / 16); i++) spawn();
-        // Every track reveals the stone it crossed
-        mctx.strokeStyle = 'rgba(255,255,255,.06)'; mctx.lineWidth = 9;
-        for (const r of rays) {
-          r.t = Math.min(1, r.t + dt / 900);
-          mctx.beginPath(); mctx.moveTo(r.x0, 0); mctx.lineTo(r.x0 + (r.x1 - r.x0) * r.t, H * r.t); mctx.stroke();
-        }
-        // Once enough tracks are counted, the rest of the map settles in, so the whole pyramid shows
-        if (total > 650 && fill < 1) { fill = Math.min(1, fill + dt / 2500); mctx.fillStyle = `rgba(255,255,255,${0.04 * fill})`; mctx.fillRect(0, 0, W, H); }
         ctx.clearRect(0, 0, W, H);
+        // Every track that reaches the detector reveals the stone it crossed
+        for (const r of rays) {
+          r.t = Math.min(1, r.t + dt / 650);
+          const [ex, ey] = end(r.a);
+          const hx = ex + (DX - ex) * r.t, hy = ey + (DY - ey) * r.t;
+          mctx.strokeStyle = 'rgba(255,255,255,.05)'; mctx.lineWidth = 7;
+          mctx.beginPath(); mctx.moveTo(ex, ey); mctx.lineTo(hx, hy); mctx.stroke();
+        }
+        // Once enough tracks are counted, the corners the fan never reaches settle in, so the whole pyramid shows
+        if (total > 650 && fill < 1) { fill = Math.min(1, fill + dt / 3000); mctx.fillStyle = `rgba(255,255,255,${0.035 * fill})`; mctx.fillRect(0, 0, W, H); }
         ctx.globalCompositeOperation = 'source-over';
         ctx.drawImage(still, 0, 0, W, H);
         ctx.globalCompositeOperation = 'destination-in';
         ctx.drawImage(mask, 0, 0);
         ctx.globalCompositeOperation = 'source-over';
-        // The live tracks, drawn as glowing particles falling through the stone
+        // The live tracks, drawn as glowing particles falling towards the detector
         ctx.lineCap = 'round';
         for (const r of rays) {
-          const hx = r.x0 + (r.x1 - r.x0) * r.t, hy = H * r.t;
-          const k = Math.max(0, r.t - 0.18), tx = r.x0 + (r.x1 - r.x0) * k, ty = H * k;
-          const c = r.hit ? '243,207,107' : '125,255,179';
+          const [ex, ey] = end(r.a);
+          const hx = ex + (DX - ex) * r.t, hy = ey + (DY - ey) * r.t;
+          const tx = ex + (DX - ex) * Math.max(0, r.t - 0.22), ty = ey + (DY - ey) * Math.max(0, r.t - 0.22);
           const g = ctx.createLinearGradient(tx, ty, hx, hy);
-          g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(1, `rgba(${c},${r.hit ? .95 : .5})`);
+          const c = r.hit ? '243,207,107' : '125,255,179';
+          g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(1, `rgba(${c},${r.hit ? .95 : .55})`);
           ctx.strokeStyle = g; ctx.lineWidth = r.hit ? 2 : 1.2;
           ctx.shadowColor = `rgba(${c},.8)`; ctx.shadowBlur = 8;
           ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
