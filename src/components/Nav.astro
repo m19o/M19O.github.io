@@ -8,14 +8,16 @@ const links = [
   ['tags', '/tags/', 'Tags'],
   ['about', '/about/', 'About'],
 ];
+// The other site: Mohamed's portfolio, same identity
 ---
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/" aria-label={`${SITE.title} home`}>
-      <b>{SITE.title}</b><span>security research</span>
+      <img class="mark" src="/assets/img/brand/mark-nav.webp" width="72" height="24" alt={SITE.title} /><span>security research</span>
     </a>
     <nav aria-label="Main">
       {links.map(([k, href, label]) => <a href={href} aria-current={current === k ? 'page' : undefined}>{label}</a>)}
+      <a href={SITE.portfolio} class="ext">Portfolio<span aria-hidden="true"> ↗</span></a>
     </nav>
     <button class="searchbtn" type="button" data-search aria-label="Search posts">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>

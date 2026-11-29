@@ -22,7 +22,7 @@ interface Props {
 const { title, description = SITE.description, image, imageAlt, article, current } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.fullTitle}` : `${SITE.fullTitle}: ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/favicons/web-app-manifest-512x512.png', Astro.site).href;
+const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/brand/og_blog.jpg', Astro.site).href;
 ---
 <!doctype html>
 <html lang="en" data-mode="dark">
@@ -34,9 +34,9 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/f
   <link rel="canonical" href={canonical} />
   <meta name="theme-color" content="#090a12" />
   <meta name="generator" content={Astro.generator} />
-  <link rel="icon" href="/assets/img/favicons/favicon.ico" sizes="any" />
-  <link rel="icon" href="/assets/img/favicons/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png" />
+  <link rel="icon" href="/assets/img/brand/favicon.ico" sizes="any" />
+  <link rel="icon" href="/assets/img/brand/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png" />
   <link rel="alternate" type="application/rss+xml" title={SITE.fullTitle} href="/feed.xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:site_name" content={SITE.fullTitle} />
@@ -48,7 +48,7 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/f
   {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
   {article && <meta property="article:published_time" content={article.published.toISOString()} />}
   {article?.tags.map((t) => <meta property="article:tag" content={t} />)}
-  <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content={SITE.twitterHandle} />
   <slot name="head" />
 </head>
