@@ -1,57 +1,62 @@
-/* Reading styles. .prose is the plain dark version (about page); .paper-prose is a post, printed on paper. */
+/* Reading styles. .prose is the base (about page); .reading is a post. */
 .prose { font-size: 1.06rem; line-height: 1.75; color: var(--text); overflow-wrap: break-word; }
 .prose > :first-child { margin-top: 0; }
 .prose p, .prose ul, .prose ol, .prose blockquote, .prose table { margin: 0 0 1.2em; }
 .prose a { color: var(--sig); }
 .prose strong { color: var(--ink); }
 
-/* ---- paper ---- */
-.paper-prose { font-family: var(--serif); font-size: 19px; line-height: 1.7; color: var(--paper-ink); counter-reset: sec; }
-.paper-prose h1, .paper-prose h2, .paper-prose h3, .paper-prose h4, .paper-prose h5 { font-family: var(--serif); font-weight: 600; color: var(--paper-ink); letter-spacing: -.005em; line-height: 1.25; scroll-margin-top: calc(var(--nav-h) + 20px); text-wrap: balance; }
-.paper-prose h1, .paper-prose h2 { font-size: 1.4em; margin: 2.2em 0 .6em; counter-increment: sec; counter-reset: sub; }
-.paper-prose h3 { font-size: 1.15em; margin: 1.9em 0 .5em; counter-increment: sub; }
-.paper-prose h1::before, .paper-prose h2::before { content: counter(sec) ". "; }
-.paper-prose h3::before { content: counter(sec) "." counter(sub) " "; }
-.paper-prose.nonum h1::before, .paper-prose.nonum h2::before, .paper-prose.nonum h3::before { content: none; }
-.paper-prose h4, .paper-prose h5 { font-size: 1em; font-style: italic; margin: 1.6em 0 .4em; }
-.paper-prose h1 strong, .paper-prose h2 strong, .paper-prose h3 strong, .paper-prose h4 strong { font-weight: inherit; }
-.paper-prose > :first-child { margin-top: 0; }
-.paper-prose p, .paper-prose ul, .paper-prose ol, .paper-prose blockquote, .paper-prose table { margin: 0 0 1.1em; }
-.paper-prose a { color: #2340a8; text-decoration-color: rgba(35, 64, 168, .35); text-underline-offset: 3px; }
-.paper-prose a:hover { text-decoration-color: #2340a8; }
-.paper-prose strong { color: var(--paper-ink); font-weight: 600; }
-.paper-prose ul, .paper-prose ol { padding-left: 1.4em; }
-.paper-prose li { margin: .3em 0; }
-.paper-prose li::marker { color: var(--gold-deep); }
-/* A quote is a seam: gold, because in these posts it is almost always the lesson or the fix */
-.paper-prose blockquote { margin-inline: 0; padding: 14px 22px; border-left: 4px solid #b8860b; background: #fff8e1; font-size: 1.04em; }
-.paper-prose blockquote > :last-child { margin-bottom: 0; }
-.paper-prose hr { border: 0; border-top: 1px solid var(--paper-line); margin: 2.6em 0; }
-.paper-prose :not(pre) > code { font-family: var(--mono); font-size: .74em; color: #2a3a8f; background: #f1f0ec; border: 1px solid var(--paper-line); padding: .1em .38em; border-radius: 2px; overflow-wrap: anywhere; }
-.paper-prose a code { color: inherit; }
-.paper-prose kbd { font-family: var(--mono); font-size: .75em; border: 1px solid var(--paper-line); border-bottom-width: 2px; padding: .05em .4em; border-radius: 2px; }
-.paper-prose img { display: block; max-width: 100%; height: auto; margin: 1.6em auto; border: 1px solid var(--paper-line); background: #fff; }
-.paper-prose p > img:only-child { margin-block: .4em; }
-.paper-prose figure { margin: 2em 0; }
-.paper-prose iframe { display: block; max-width: 100%; margin: 1.6em auto; border: 1px solid var(--paper-line); }
-.paper-prose table { display: block; overflow-x: auto; border-collapse: collapse; font-family: var(--sans); font-size: .82em; border-top: 2px solid var(--paper-ink); border-bottom: 2px solid var(--paper-ink); }
-.paper-prose th, .paper-prose td { padding: 9px 14px; border-bottom: 1px solid var(--paper-line); text-align: left; vertical-align: top; }
-.paper-prose thead th { border-bottom: 1px solid var(--paper-ink); font-weight: 700; }
-.paper-prose pre.mermaid { background: #fff; border: 1px solid var(--paper-line); padding: 20px; margin: 2em 0; text-align: center; overflow-x: auto; color: transparent; font-size: 0; }
-.paper-prose pre.mermaid[data-processed] { color: inherit; font-size: inherit; }
-.paper-prose pre.mermaid[data-processed="fallback"] { color: var(--paper-ink); font: 13px/1.6 var(--mono); text-align: left; white-space: pre; }
-.paper-prose .expressive-code { margin: 1.6em 0; font-family: var(--mono); }
-.paper-prose .vz { margin: 2.2em 0; }
+/* ---- a post ---- */
+.reading { font-size: 18.5px; line-height: 1.78; color: #d3d7e8; counter-reset: sec; }
+.reading > :first-child { margin-top: 0; }
+.reading p, .reading ul, .reading ol, .reading blockquote, .reading table { margin: 0 0 1.25em; }
 
-/* Raw <pre> blocks from older posts (exported HTML): instrument readouts, like the code frames */
-.paper-prose > pre:not(.mermaid), .paper-prose > figure > pre, .paper-prose > div > pre {
-  margin: 1.6em 0; padding: 16px 18px; background: #090a12; border: 1px solid #262b4d; border-radius: 2px;
+/* Section headings carry a small reading number, like a channel on an instrument */
+.reading h1, .reading h2, .reading h3, .reading h4, .reading h5 { font-family: var(--sans); color: var(--ink); letter-spacing: -.02em; line-height: 1.2; scroll-margin-top: calc(var(--nav-h) + 20px); text-wrap: balance; }
+.reading h1, .reading h2 { font-weight: 800; font-size: 1.62em; margin: 2.4em 0 .7em; counter-increment: sec; counter-reset: sub; }
+.reading h3 { font-weight: 700; font-size: 1.22em; margin: 2em 0 .55em; counter-increment: sub; }
+.reading h4, .reading h5 { font-weight: 700; font-size: 1.02em; margin: 1.7em 0 .45em; color: var(--sig); letter-spacing: 0; }
+.reading h1::before, .reading h2::before { content: counter(sec, decimal-leading-zero); display: block; margin-bottom: 10px; font: 400 12px/1 var(--mono); letter-spacing: 0; color: var(--sig); }
+.reading h3::before { content: counter(sec) "." counter(sub) "  "; font: 400 13px/1 var(--mono); letter-spacing: 0; color: var(--muted); white-space: pre; }
+.reading.nonum h1::before, .reading.nonum h2::before, .reading.nonum h3::before { content: none; }
+.reading h1 strong, .reading h2 strong, .reading h3 strong, .reading h4 strong { font-weight: inherit; }
+
+.reading a { color: var(--sig); text-decoration-color: rgba(125, 255, 179, .4); }
+.reading a:hover { text-decoration-color: var(--sig); }
+.reading strong { color: var(--ink); font-weight: 700; }
+.reading em { color: var(--ink); }
+.reading ul, .reading ol { padding-left: 1.3em; }
+.reading li { margin: .35em 0; }
+.reading li::marker { color: var(--sig); }
+.reading ol li::marker { font-family: var(--mono); font-size: .8em; }
+/* A quote is usually the lesson or the fix, so it gets the gold seam */
+.reading blockquote { margin-inline: 0; padding: 16px 22px; border-left: 3px solid var(--gold); background: rgba(243, 207, 107, .06); color: var(--ink); }
+.reading blockquote > :last-child { margin-bottom: 0; }
+.reading hr { border: 0; border-top: 1px solid var(--line); margin: 3em 0; }
+.reading :not(pre) > code { font-family: var(--mono); font-size: .76em; color: var(--sig); background: rgba(125, 255, 179, .08); border: 1px solid rgba(125, 255, 179, .16); padding: .12em .4em; border-radius: 2px; overflow-wrap: anywhere; }
+.reading a code { color: inherit; }
+.reading kbd { font-family: var(--mono); font-size: .76em; border: 1px solid var(--line2); border-bottom-width: 2px; padding: .05em .4em; border-radius: 2px; }
+.reading img { display: block; max-width: 100%; height: auto; margin: 1.8em auto; border: 1px solid var(--line); background: var(--panel); }
+.reading p > img:only-child { margin-block: .4em; }
+.reading figure { margin: 2em 0; }
+.reading iframe { display: block; max-width: 100%; margin: 1.8em auto; border: 1px solid var(--line); }
+.reading table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .86em; border: 1px solid var(--line); }
+.reading th, .reading td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.reading thead th { background: var(--panel2); color: var(--muted); font-weight: 700; }
+.reading pre.mermaid { background: var(--panel); border: 1px solid var(--line); padding: 22px; margin: 2em 0; text-align: center; overflow-x: auto; color: transparent; font-size: 0; }
+.reading pre.mermaid[data-processed] { color: inherit; font-size: inherit; }
+.reading pre.mermaid[data-processed="fallback"] { color: var(--text); font: 13px/1.6 var(--mono); text-align: left; white-space: pre; }
+.reading .expressive-code { margin: 1.8em 0; font-family: var(--mono); }
+.reading .vz { margin: 2.4em 0; }
+
+/* Raw <pre> blocks from older posts (exported HTML), styled like the code frames */
+.reading > pre:not(.mermaid), .reading > figure > pre, .reading > div > pre {
+  margin: 1.8em 0; padding: 16px 18px; background: #0b0d18; border: 1px solid var(--line); border-radius: 2px;
   font-family: var(--mono); font-size: 13px; line-height: 1.75; color: #d9dcea; overflow-x: auto; white-space: pre; tab-size: 4;
 }
-.paper-prose > pre:not(.mermaid) code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
-.paper-prose pre .string { color: #9fd8ff; }
-.paper-prose pre .keyword, .paper-prose pre .built_in, .paper-prose pre .selector-tag { color: #f3cf6b; }
-.paper-prose pre .comment { color: #6f7694; font-style: italic; }
-.paper-prose pre .number, .paper-prose pre .literal { color: #ffb86b; }
-.paper-prose pre .attr, .paper-prose pre .title, .paper-prose pre .function { color: #7dffb3; }
-@media (max-width: 640px) { .paper-prose { font-size: 18px; } }
+.reading > pre:not(.mermaid) code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
+.reading pre .string { color: #9fd8ff; }
+.reading pre .keyword, .reading pre .built_in, .reading pre .selector-tag { color: #f3cf6b; }
+.reading pre .comment { color: #6f7694; font-style: italic; }
+.reading pre .number, .reading pre .literal { color: #ffb86b; }
+.reading pre .attr, .reading pre .title, .reading pre .function { color: #7dffb3; }
+@media (max-width: 640px) { .reading { font-size: 17.5px; } }

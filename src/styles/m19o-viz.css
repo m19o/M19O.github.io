@@ -1,8 +1,8 @@
 /*
  * m19o-viz: the look of every diagram on m19o.github.io (Instruments).
- * Diagrams sit on the paper of a post, so they use the paper values below:
- * indigo ink for the normal flow, red only for the crack (what goes wrong),
- * gold only for the fix. The dark values are for diagrams placed on the bench.
+ * Green for the normal flow (the signal), red only for the crack (what goes wrong),
+ * gold only for the fix. The blog is dark; the light values are kept for anyone
+ * who turns a light mode back on.
  */
 .vz {
   --vz-bg: #ffffff; --vz-panel: #f7f7f8; --vz-line: #e4e4e7; --vz-line2: #d4d4d8;
@@ -220,12 +220,5 @@ html[data-mode="dark"] .vz-b-main { color: #090a12 !important; }
   .vz *, .vz *::before, .vz *::after { transition: none !important; animation: none !important; }
 }
 
-/* On paper: the values every post diagram actually uses */
-html[data-mode] .paper .vz {
-  --vz-bg: #ffffff; --vz-panel: #f6f5f1; --vz-line: #e3e2dd; --vz-line2: #cfcdc5;
-  --vz-ink: #14161c; --vz-muted: #555a66; --vz-faint: #8a8d96;
-  --vz-acc: #2a3a8f; --vz-accs: #eef0fb; --vz-bad: #c2412d; --vz-bads: #fdf0ed;
-  --vz-ok: #8a6414; --vz-oks: #fff6dc; --vz-warn: #b45309; --vz-warns: #fff7ed;
-  font-family: "Schibsted Grotesk", system-ui, sans-serif;
-}
-html[data-mode] .paper .vz-b-main { color: #ffffff !important; }
+/* Diagram frames on the dark bench */
+html[data-mode] .vz { font-family: "Schibsted Grotesk", system-ui, sans-serif; border-color: var(--vz-line); }

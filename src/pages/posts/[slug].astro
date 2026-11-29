@@ -21,14 +21,22 @@ const d = post.data;
 const desc = d.description || excerpt(post, 160);
 const topic = topicOf(post);
 // Posts that already number their own headings ("1- Scanning") keep their numbers; the rest get paper-style section numbers
-const numbered = !headings.some((h) => /^\s*\d/.test(h.text));
+const numbered = !headings.some((h) => /^\s*\d/.test(h.text)) && !/<h[1-4][^>]*>\s*\d/i.test(post.body || '');
 ---
 <Base title={d.title} description={desc} image={d.image?.path} imageAlt={d.image?.alt} article={{ published: d.date, tags: d.tags }}>
-  <div class="bench">
-    <div class="wrap strip">
-      <Signature seed={post.id} label={String(d.date.getFullYear())} class="band-sig" width={1600} height={90} />
-    </div>
-    <div class="desk">
+  <article class="post">
+    <header class="phd wrap">
+      <p class="meta">
+        <span class="tp">{topic === 'HackTheBox' ? 'Hack The Box' : topic}</span>
+        <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+        <span>{readingMinutes(post)} min read</span>
+      </p>
+      <h1 data-pagefind-meta="title">{d.title}</h1>
+      {d.description && <p class="dek">{d.description}</p>}
+      <p class="by">By <a href="/about/">{SITE.author}</a></p>
+    </header>
+    <div class="wrap strip"><Signature seed={post.id} label={String(d.date.getFullYear())} class="band-sig" width={1600} height={90} /></div>
+    <div class="desk wrap">
       {toc.length > 2 && (
         <aside class="toc" aria-label="On this page">
           <p class="inst">On this page</p>
@@ -37,29 +45,20 @@ const numbered = !headings.some((h) => /^\s*\d/.test(h.text));
           </ol>
         </aside>
       )}
-      <article class="paper">
-        <header class="title">
-          <p class="kicker">{topic === 'HackTheBox' ? 'Hack The Box' : topic}{d.categories.filter((c) => c.toLowerCase() !== topic.toLowerCase()).slice(0, 2).map((c) => <>, <a href={`/categories/${termSlug(c)}/`}>{c}</a></>)}</p>
-          <h1 data-pagefind-meta="title">{d.title}</h1>
-          <p class="by"><a href="/about/">{SITE.author}</a></p>
-          <p class="when"><time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>, {readingMinutes(post)} min read</p>
-          {d.description && <p class="abstract"><b>Abstract.</b> {d.description}</p>}
-        </header>
+      <div class="col">
         {d.image && <figure class="cover"><PostCover post={post} /></figure>}
-        <div class:list={['prose', 'paper-prose', { nonum: !numbered }]} data-pagefind-body><Content /></div>
-        {d.tags.length > 0 && (
-          <p class="kw"><i>Keywords:</i> {d.tags.map((t, i) => <>{i > 0 && ', '}<a href={`/tags/${termSlug(t)}/`}>{t}</a></>)}</p>
-        )}
-        <aside class="author">
-          <p><b>About the author.</b> {SITE.author} is a product security engineer and security researcher. More at <a href={SITE.portfolio}>m19o.com</a>.</p>
-        </aside>
-      </article>
+        <div class:list={['prose', 'reading', { nonum: !numbered }]} data-pagefind-body><Content /></div>
+        <footer class="pfoot">
+          {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <a class="chip" href={`/tags/${termSlug(t)}/`}>#{t}</a>)}</p>}
+          <p class="author"><b>{SITE.author}</b> is a product security engineer and security researcher. More at <a href={SITE.portfolio}>m19o.com</a>.</p>
+          <nav class="pn" aria-label="More posts">
+            {older ? <a href={postUrl(older)}><span>Older</span><b>{older.data.title}</b></a> : <span></span>}
+            {newer ? <a class="r" href={postUrl(newer)}><span>Newer</span><b>{newer.data.title}</b></a> : <a class="r" href="/"><span>Back to</span><b>The scan</b></a>}
+          </nav>
+        </footer>
+      </div>
     </div>
-    <nav class="wrap pn" aria-label="More posts">
-      {older ? <a href={postUrl(older)}><span>Older</span><b>{older.data.title}</b></a> : <span></span>}
-      {newer ? <a class="r" href={postUrl(newer)}><span>Newer</span><b>{newer.data.title}</b></a> : <a class="r" href="/"><span>Back to</span><b>The scan</b></a>}
-    </nav>
-  </div>
+  </article>
 </Base>
 
 <script>
@@ -75,7 +74,7 @@ const numbered = !headings.some((h) => /^\s*\d/.test(h.text));
     targets.forEach((t) => io.observe(t));
   }
 
-  // Mermaid diagrams, drawn in the browser in paper colours: ink lines, red for the crack, gold for the fix
+  // Mermaid diagrams, drawn in the browser in the site's colours
   const mm = document.querySelectorAll('pre.mermaid');
   if (mm.length) {
     // @ts-ignore: loaded from the CDN at runtime
@@ -83,12 +82,12 @@ const numbered = !headings.some((h) => /^\s*\d/.test(h.text));
       mermaid.initialize({
         startOnLoad: false, theme: 'base', securityLevel: 'strict',
         themeVariables: {
-          darkMode: false, background: '#fbfbfa', fontFamily: 'Schibsted Grotesk, sans-serif',
-          primaryColor: '#ffffff', primaryTextColor: '#14161c', primaryBorderColor: '#14161c',
-          lineColor: '#3b3f4a', secondaryColor: '#f3f2ee', tertiaryColor: '#f7f6f2',
-          actorBkg: '#ffffff', actorBorder: '#14161c', actorTextColor: '#14161c', actorLineColor: '#b9b7af',
-          signalColor: '#14161c', signalTextColor: '#14161c', noteBkgColor: '#fff4d6', noteTextColor: '#14161c', noteBorderColor: '#b8860b',
-          labelBoxBkgColor: '#ffffff', labelTextColor: '#14161c', loopTextColor: '#14161c',
+          darkMode: true, background: '#0f1120', fontFamily: 'Schibsted Grotesk, sans-serif',
+          primaryColor: '#141831', primaryTextColor: '#eef0f8', primaryBorderColor: '#7dffb3',
+          lineColor: '#a3a9c4', secondaryColor: '#0f1120', tertiaryColor: '#141831',
+          actorBkg: '#141831', actorBorder: '#7dffb3', actorTextColor: '#eef0f8', actorLineColor: '#343a66',
+          signalColor: '#cfd3e6', signalTextColor: '#cfd3e6', noteBkgColor: '#2a2410', noteTextColor: '#eef0f8', noteBorderColor: '#f3cf6b',
+          labelBoxBkgColor: '#141831', labelTextColor: '#eef0f8', loopTextColor: '#7dffb3',
         },
       });
       mermaid.run({ nodes: mm });
@@ -97,34 +96,32 @@ const numbered = !headings.some((h) => /^\s*\d/.test(h.text));
 </script>
 
 <style>
-  .bench { padding-bottom: 72px; }
-  .strip { padding-top: 18px; }
-  .strip :global(.band-sig) { width: 100%; height: auto; }
-  .desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 900px) minmax(0, 1fr); gap: 32px; margin-top: 32px; padding-inline: max(12px, 2vw); }
-  .paper { grid-column: 2; background: var(--paper); color: var(--paper-ink); padding: clamp(28px, 6vw, 72px) clamp(20px, 7vw, 84px) clamp(36px, 6vw, 72px); box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
-  .toc { grid-column: 1; justify-self: end; width: 100%; max-width: 250px; position: sticky; top: calc(var(--nav-h) + 24px); align-self: start; max-height: calc(100vh - var(--nav-h) - 48px); overflow: auto; font-size: 14px; }
+  .phd { padding-top: clamp(36px, 5vw, 72px); }
+  .phd .meta { gap: 6px 18px; }
+  .tp { color: var(--sig); }
+  .phd h1 { margin-top: 16px; max-width: 20em; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; }
+  .dek { margin: 20px 0 0; max-width: 46em; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--text); }
+  .by { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+  .by a { color: var(--ink); text-decoration: none; font-weight: 700; }
+  .by a:hover { color: var(--sig); }
+  .strip { margin-top: 32px; }
+  .strip :global(.band-sig) { width: 100%; height: auto; border: 1px solid var(--line); }
+  .desk { display: grid; grid-template-columns: 240px minmax(0, 720px); justify-content: center; gap: clamp(32px, 5vw, 72px); padding-top: 48px; padding-bottom: 96px; align-items: start; }
+  .desk:not(:has(.toc)) { grid-template-columns: minmax(0, 720px); }
+  .toc { position: sticky; top: calc(var(--nav-h) + 24px); max-height: calc(100vh - var(--nav-h) - 48px); overflow: auto; font-size: 14px; }
   .toc ol { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); }
   .toc li { padding-left: calc(var(--i) * 12px); }
   .toc a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; line-height: 1.35; }
   .toc a:hover { color: var(--ink); }
   .toc a.on { color: var(--sig); }
-  @media (max-width: 640px) { .abstract { text-align: left; } }
-  @media (max-width: 1300px) { .desk { grid-template-columns: minmax(0, 1fr); } .paper { grid-column: 1; max-width: 900px; width: 100%; margin-inline: auto; } .toc { display: none; } }
-  .title { text-align: center; }
-  .kicker { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--paper-muted); }
-  .kicker a, .kw a, .by a, .author a { color: inherit; }
-  .title h1 { margin: 18px auto 0; max-width: 22em; font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.01em; color: var(--paper-ink); }
-  .by { margin: 18px 0 0; font-family: var(--serif); font-size: 19px; }
-  .by a { text-decoration: none; }
-  .when { margin: 4px 0 0; font-family: var(--mono); font-size: 12px; color: var(--paper-muted); }
-  .abstract { margin: 32px auto 0; max-width: 40em; text-align: justify; hyphens: auto; font-family: var(--serif); font-size: 18px; line-height: 1.6; }
-  .cover { margin: 36px 0 0; }
-  .cover :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--paper-line); }
-  .paper-prose { margin-top: 40px; }
-  .kw { margin: 44px 0 0; padding-top: 20px; border-top: 1px solid var(--paper-line); font-family: var(--serif); font-size: 16px; }
-  .author { margin-top: 14px; font-family: var(--serif); font-size: 16px; color: #33363f; }
-  .author p { margin: 0; }
-  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 40px; max-width: 900px; }
+  @media (max-width: 1100px) { .desk, .desk:not(:has(.toc)) { grid-template-columns: minmax(0, 720px); } .toc { display: none; } }
+  .cover { margin: 0 0 40px; }
+  .cover :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .pfoot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+  .author { margin: 0; color: var(--muted); font-size: 15px; }
+  .author b { color: var(--ink); }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
   @media (max-width: 640px) { .pn { grid-template-columns: 1fr; } }
   .pn > * { padding: 18px 20px; border: 1px solid var(--line); background: var(--panel); }
   .pn a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }

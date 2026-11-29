@@ -1,54 +1,60 @@
 ---
-// "Repairs": the colour rule of the whole site, shown once. Cracks are red; the fix is gold.
-// When the bowl scrolls into view the cracks run first, then the gold fills them.
+// "Crack and fix": the colour rule of the site, shown with real code from the newest research post.
+// Red is what breaks; gold is what closes it.
 import { postUrl } from '../lib/posts.js';
 const { post } = Astro.props;
-const base = post ? postUrl(post) : '/';
-const fixes = [
-  ['The agent never performs the mutation', 'first-design-the-agent-does-not-perform-the-mutation'],
-  ['Privileged tools require verification', 'second-design-privileged-tools-require-verification'],
-  ['A policy layer sits between agent and tools', 'third-design-a-policy-layer-sits-between-the-agent-and-tools'],
-];
-const seams = [
-  'M330 150 L350 210 L335 260 L380 330 L372 390 L410 440',
-  'M620 150 L600 220 L640 280 L610 345 L650 400',
-  'M350 210 L430 235 L520 225 L600 220',
-];
+const href = post ? `${postUrl(post)}#first-design-the-agent-does-not-perform-the-mutation` : '/';
 ---
-<div class="repairs reveal" data-live>
-  <svg viewBox="100 110 800 360" role="img" aria-label="A bowl with three cracks, mended with gold">
-    <ellipse cx="500" cy="150" rx="350" ry="26" fill="#1c2440" />
-    <path d="M150 150 H850 C845 330, 700 450, 500 455 C300 450, 155 330, 150 150 Z" fill="#26304f" />
-    <path d="M190 180 C210 320, 330 410, 500 425" stroke="#3a466e" stroke-width="10" stroke-opacity=".5" fill="none" />
-    {seams.map((d, i) => <g style={`--i:${i}`}><path class="crack" d={d} pathLength="1" /><path class="under" d={d} pathLength="1" /><path class="gold" d={d} pathLength="1" /></g>)}
-    <ellipse cx="500" cy="150" rx="350" ry="26" fill="none" stroke="#3a466e" stroke-width="2" />
-  </svg>
-  <div class="txt">
-    <p class="inst">Repairs</p>
-    <h2>Gold means fixed.</h2>
-    <p>Every crack on this site is drawn next to the repair that closes it, and repairs are always gold. In the newest post, that's three designs for keeping an AI agent away from privileged actions:</p>
-    <ul>
-      {fixes.map(([t, id]) => <li><a href={`${base}#${id}`}>{t}</a></li>)}
-    </ul>
+<div class="cf reveal" data-live>
+  <div class="head">
+    <div>
+      <p class="inst">Crack and fix</p>
+      <h2>Every post shows what breaks, and what closes it.</h2>
+    </div>
+    <p>Red is the crack. Gold is the fix. Here is one pair from the newest post, about an AI support agent that can change anyone's email.</p>
   </div>
+  <div class="pair">
+    <figure class="side crack">
+      <figcaption><span class="tag">The crack</span>The agent changes the email on any account it's asked about. Nothing checks who is asking.</figcaption>
+<pre><code><span class="k">if</span> intent == <span class="s">"change_email"</span>:
+    username = extract_username(message)
+    new_email = extract_email(message)
+<mark>    accounts_db[username][<span class="s">"email"</span>] = new_email</mark>
+    <span class="k">return</span> <span class="s">f"Done! Email for @{"{"}username{"}"} updated."</span></code></pre>
+    </figure>
+    <figure class="side fix">
+      <figcaption><span class="tag">The fix</span>The agent can only start a verified flow. The real owner has to finish it from their own inbox.</figcaption>
+<pre><code><span class="k">if</span> intent == <span class="s">"change_email"</span>:
+    username = extract_username(message)
+    email = accounts_db[username][<span class="s">"email"</span>]
+<mark>    requests.post(<span class="s">".../auth/forgot-password"</span>, json={"{"}<span class="s">"email"</span>: email{"}"})</mark>
+    <span class="k">return</span> <span class="s">f"Verification sent to {"{"}mask_email(email){"}"}."</span></code></pre>
+    </figure>
+  </div>
+  <a class="more" href={href}>Read the full write-up, with two more designs</a>
 </div>
 
 <style>
-  .repairs { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center; }
-  .repairs svg { flex: 1 1 460px; width: 100%; height: auto; }
-  .txt { flex: 1 1 380px; }
-  .txt > p:not(.inst) { margin: 16px 0 0; color: var(--text); }
-  ul { list-style: none; margin: 18px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
-  li { border-top: 1px solid var(--line); }
-  li a { display: flex; align-items: center; gap: 14px; padding: 12px 0; color: var(--ink); text-decoration: none; font-weight: 600; }
-  li a::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--gold); box-shadow: 0 0 8px rgba(243, 207, 107, .6); }
-  li a:hover { color: var(--gold); }
-  .crack, .under, .gold { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .crack { stroke: var(--crack); stroke-width: 2; }
-  .under { stroke: var(--gold-deep); stroke-width: 7; }
-  .gold { stroke: var(--gold); stroke-width: 3; filter: drop-shadow(0 0 4px rgba(243, 207, 107, .7)); }
-  .repairs:global(.on) .crack { animation: run .9s ease-out forwards; animation-delay: calc(var(--i) * .25s); }
-  .repairs:global(.on) .under, .repairs:global(.on) .gold { animation: run 1.4s ease-in-out forwards; animation-delay: calc(1.3s + var(--i) * .35s); }
-  @keyframes run { to { stroke-dashoffset: 0; } }
-  @media (prefers-reduced-motion: reduce) { .under, .gold { stroke-dashoffset: 0; } .crack { display: none; } }
+  .head > div { flex: 1 1 460px; }
+  .head h2 { max-width: 18em; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; }
+  .side { margin: 0; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
+  .crack { border-top: 3px solid var(--crack); }
+  .fix { border-top: 3px solid var(--gold); }
+  figcaption { padding: 18px 20px 14px; font-size: 16px; line-height: 1.5; color: var(--text); }
+  .tag { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 12px; }
+  .crack .tag { color: var(--crack); }
+  .fix .tag { color: var(--gold); }
+  pre { margin: 0; padding: 16px 20px 20px; border-top: 1px solid var(--line); background: var(--bg); font: 12.5px/1.8 var(--mono); color: #d9dcea; overflow-x: auto; flex: 1; }
+  .k { color: var(--gold); }
+  .s { color: #9fd8ff; }
+  mark { display: inline-block; min-width: 100%; color: inherit; margin: 0 -20px; padding: 0 20px; background: transparent; transition: background .6s ease .4s; }
+  .cf:global(.on) .crack mark { background: rgba(255, 107, 87, .16); box-shadow: inset 3px 0 0 var(--crack); }
+  .cf:global(.on) .fix mark { background: rgba(243, 207, 107, .14); box-shadow: inset 3px 0 0 var(--gold); transition-delay: 1.1s; }
+  .more { display: inline-flex; margin-top: 18px; font-weight: 700; color: var(--gold); text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) {
+    .crack mark { background: rgba(255, 107, 87, .16); box-shadow: inset 3px 0 0 var(--crack); }
+    .fix mark { background: rgba(243, 207, 107, .14); box-shadow: inset 3px 0 0 var(--gold); }
+  }
 </style>
