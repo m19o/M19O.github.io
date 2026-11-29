@@ -28,8 +28,8 @@
 .reading li { margin: .35em 0; }
 .reading li::marker { color: var(--sig); }
 .reading ol li::marker { font-family: var(--mono); font-size: .8em; }
-/* A quote is usually the lesson or the fix, so it gets the gold seam */
-.reading blockquote { margin-inline: 0; padding: 16px 22px; border-left: 3px solid var(--gold); background: rgba(243, 207, 107, .06); color: var(--ink); }
+/* A quote is usually the lesson or the fix, so it gets a faint gold frame */
+.reading blockquote { margin-inline: 0; padding: 18px 24px; border: 1px solid rgba(243, 207, 107, .3); background: rgba(243, 207, 107, .05); color: var(--ink); }
 .reading blockquote > :last-child { margin-bottom: 0; }
 .reading hr { border: 0; border-top: 1px solid var(--line); margin: 3em 0; }
 .reading :not(pre) > code { font-family: var(--mono); font-size: .76em; color: var(--sig); background: rgba(125, 255, 179, .08); border: 1px solid rgba(125, 255, 179, .16); padding: .12em .4em; border-radius: 2px; overflow-wrap: anywhere; }

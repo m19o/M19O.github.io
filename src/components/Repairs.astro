@@ -1,60 +1,65 @@
 ---
-// "Crack and fix": the colour rule of the site, shown with real code from the newest research post.
-// Red is what breaks; gold is what closes it.
+// "Mended in gold": the colour rule of the site. In kintsugi, broken pottery is repaired with gold
+// so the repair shows. Each seam on the bowl is numbered and matches a fix from the newest post.
+// When the bowl scrolls into view the cracks run red first, then the gold fills them.
 import { postUrl } from '../lib/posts.js';
 const { post } = Astro.props;
-const href = post ? `${postUrl(post)}#first-design-the-agent-does-not-perform-the-mutation` : '/';
+const base = post ? postUrl(post) : '/';
+const fixes = [
+  ['The agent never performs the change itself', 'It can only start a verified flow; the owner finishes it.', 'first-design-the-agent-does-not-perform-the-mutation'],
+  ['Privileged tools require verification', 'The tool refuses to act without a valid token.', 'second-design-privileged-tools-require-verification'],
+  ['A policy layer sits between agent and tools', 'Every tool call is checked against who is asking.', 'third-design-a-policy-layer-sits-between-the-agent-and-tools'],
+];
+const seams = [
+  { d: 'M330 150 L350 210 L335 260 L380 330 L372 390 L410 440', n: [410, 440] },
+  { d: 'M620 150 L600 220 L640 280 L610 345 L650 400', n: [650, 400] },
+  { d: 'M350 210 L430 235 L520 225 L600 220', n: [475, 232] },
+];
 ---
-<div class="cf reveal" data-live>
-  <div class="head">
-    <div>
-      <p class="inst">Crack and fix</p>
-      <h2>Every post shows what breaks, and what closes it.</h2>
-    </div>
-    <p>Red is the crack. Gold is the fix. Here is one pair from the newest post, about an AI support agent that can change anyone's email.</p>
+<div class="repairs reveal" data-live>
+  <svg viewBox="100 110 800 380" role="img" aria-label="A bowl with three cracks mended in gold, numbered 1 to 3 to match the three fixes">
+    <ellipse cx="500" cy="150" rx="350" ry="26" fill="#1c2440" />
+    <path d="M150 150 H850 C845 330, 700 450, 500 455 C300 450, 155 330, 150 150 Z" fill="#26304f" />
+    <path d="M190 180 C210 320, 330 410, 500 425" stroke="#3a466e" stroke-width="10" stroke-opacity=".5" fill="none" />
+    {seams.map((s, i) => <g style={`--i:${i}`}><path class="crack" d={s.d} pathLength="1" /><path class="under" d={s.d} pathLength="1" /><path class="gold" d={s.d} pathLength="1" /></g>)}
+    <ellipse cx="500" cy="150" rx="350" ry="26" fill="none" stroke="#3a466e" stroke-width="2" />
+    {seams.map((s, i) => <g class="num" style={`--i:${i}`}><circle cx={s.n[0]} cy={s.n[1]} r="15" /><text x={s.n[0]} y={s.n[1] + 5}>{i + 1}</text></g>)}
+  </svg>
+  <div class="txt">
+    <p class="inst">Mended in gold</p>
+    <h2>Gold means fixed.</h2>
+    <p>In kintsugi, broken pottery is repaired with gold, so the repair is the part you notice. This blog works the same way: every crack I write about comes with the fix that closes it, and fixes are always drawn in gold.</p>
+    <p class="sub">The three seams are the three fixes from the newest post, on keeping an AI agent away from privileged actions:</p>
+    <ol>
+      {fixes.map(([t, x, id], i) => <li><a href={`${base}#${id}`}><span class="n">{i + 1}</span><span><b>{t}</b><small>{x}</small></span></a></li>)}
+    </ol>
   </div>
-  <div class="pair">
-    <figure class="side crack">
-      <figcaption><span class="tag">The crack</span>The agent changes the email on any account it's asked about. Nothing checks who is asking.</figcaption>
-<pre><code><span class="k">if</span> intent == <span class="s">"change_email"</span>:
-    username = extract_username(message)
-    new_email = extract_email(message)
-<mark>    accounts_db[username][<span class="s">"email"</span>] = new_email</mark>
-    <span class="k">return</span> <span class="s">f"Done! Email for @{"{"}username{"}"} updated."</span></code></pre>
-    </figure>
-    <figure class="side fix">
-      <figcaption><span class="tag">The fix</span>The agent can only start a verified flow. The real owner has to finish it from their own inbox.</figcaption>
-<pre><code><span class="k">if</span> intent == <span class="s">"change_email"</span>:
-    username = extract_username(message)
-    email = accounts_db[username][<span class="s">"email"</span>]
-<mark>    requests.post(<span class="s">".../auth/forgot-password"</span>, json={"{"}<span class="s">"email"</span>: email{"}"})</mark>
-    <span class="k">return</span> <span class="s">f"Verification sent to {"{"}mask_email(email){"}"}."</span></code></pre>
-    </figure>
-  </div>
-  <a class="more" href={href}>Read the full write-up, with two more designs</a>
 </div>
 
 <style>
-  .head > div { flex: 1 1 460px; }
-  .head h2 { max-width: 18em; }
-  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; }
-  .side { margin: 0; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
-  .crack { border-top: 3px solid var(--crack); }
-  .fix { border-top: 3px solid var(--gold); }
-  figcaption { padding: 18px 20px 14px; font-size: 16px; line-height: 1.5; color: var(--text); }
-  .tag { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 12px; }
-  .crack .tag { color: var(--crack); }
-  .fix .tag { color: var(--gold); }
-  pre { margin: 0; padding: 16px 20px 20px; border-top: 1px solid var(--line); background: var(--bg); font: 12.5px/1.8 var(--mono); color: #d9dcea; overflow-x: auto; flex: 1; }
-  .k { color: var(--gold); }
-  .s { color: #9fd8ff; }
-  mark { display: inline-block; min-width: 100%; color: inherit; margin: 0 -20px; padding: 0 20px; background: transparent; transition: background .6s ease .4s; }
-  .cf:global(.on) .crack mark { background: rgba(255, 107, 87, .16); box-shadow: inset 3px 0 0 var(--crack); }
-  .cf:global(.on) .fix mark { background: rgba(243, 207, 107, .14); box-shadow: inset 3px 0 0 var(--gold); transition-delay: 1.1s; }
-  .more { display: inline-flex; margin-top: 18px; font-weight: 700; color: var(--gold); text-decoration: none; }
-  .more:hover { text-decoration: underline; }
-  @media (prefers-reduced-motion: reduce) {
-    .crack mark { background: rgba(255, 107, 87, .16); box-shadow: inset 3px 0 0 var(--crack); }
-    .fix mark { background: rgba(243, 207, 107, .14); box-shadow: inset 3px 0 0 var(--gold); }
-  }
+  .repairs { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center; }
+  .repairs svg { flex: 1 1 460px; width: 100%; height: auto; }
+  .txt { flex: 1 1 400px; }
+  .txt > p:not(.inst) { margin: 16px 0 0; color: var(--text); }
+  .txt .sub { color: var(--muted); font-size: 15px; }
+  ol { list-style: none; margin: 14px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+  li { border-top: 1px solid var(--line); }
+  li a { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; color: var(--ink); text-decoration: none; }
+  li a:hover b { color: var(--gold); }
+  li b { display: block; font-weight: 700; }
+  li small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+  .n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); font: 400 12px var(--mono); margin-top: 1px; }
+  .crack, .under, .gold { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .crack { stroke: var(--crack); stroke-width: 2; }
+  .under { stroke: var(--gold-deep); stroke-width: 7; }
+  .gold { stroke: var(--gold); stroke-width: 3; filter: drop-shadow(0 0 4px rgba(243, 207, 107, .7)); }
+  .num { opacity: 0; }
+  .num circle { fill: #090a12; stroke: var(--gold); stroke-width: 1.5; }
+  .num text { font: 400 14px var(--mono); fill: var(--gold); text-anchor: middle; }
+  .repairs:global(.on) .crack { animation: run .9s ease-out forwards; animation-delay: calc(var(--i) * .25s); }
+  .repairs:global(.on) .under, .repairs:global(.on) .gold { animation: run 1.4s ease-in-out forwards; animation-delay: calc(1.3s + var(--i) * .35s); }
+  .repairs:global(.on) .num { animation: fade .5s ease forwards; animation-delay: calc(2.6s + var(--i) * .35s); }
+  @keyframes run { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .under, .gold { stroke-dashoffset: 0; } .crack { display: none; } .num { opacity: 1; } }
 </style>
