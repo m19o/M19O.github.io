@@ -1,7 +1,7 @@
 # m19o.github.io
 
 Security research from Egypt, by Mohamed Magdy AbuMuslim. Built with [Astro](https://astro.build)
-in the Instruments look: a dark bench of instruments, posts printed as white papers, and diagrams that show the crack (red) and the fix (gold).
+in the Instruments look: a dark bench of instruments, every visual a reading, and diagrams that show the crack (red) and the fix (gold).
 
 ## Write a post
 
@@ -64,7 +64,7 @@ to GitHub Pages. In the repository settings, Pages must use **GitHub Actions** a
 | `src/pages/` | Home, post, archive, tags, topics, about, 404, RSS |
 | `src/components/Hero.astro` | The pyramid scene on the home page |
 | `src/lib/m19o-viz.js`, `src/styles/m19o-viz.css` | The diagram kit |
-| `src/styles/global.css`, `prose.css` | The Instruments look, and the paper reading styles for posts |
+| `src/styles/global.css`, `prose.css` | The Instruments look, and the reading styles for posts |
 | `src/components/Scan, Wire, Signature, Survey, Deck, Repairs` | The homepage instruments; all are drawn from the real posts |
 | `src/styles/instruments-code.json` | The code colour theme |
 | `public/` | Files served as-is: images, favicons, `agent-wars.html` |

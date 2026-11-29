@@ -43,19 +43,18 @@ write-up.
 
 ## 3. Colour means something
 
-The blog is a bench of instruments. The site chrome is dark; every post is a
-white paper laid on it, and the diagrams inside a post are printed in paper
-colours. Signal colours are never decoration.
+The blog is a bench of instruments: dark everywhere, posts included. Signal
+colours are never decoration.
 
 | Colour | Means | Used for |
 |---|---|---|
-| Indigo (on paper) / green (on the bench) | Normal flow, the signal | The current step, the system working as designed |
+| Green | Normal flow, the signal | The current step, the system working as designed |
 | Red | The crack: the attacker, or what goes wrong | Attacker lanes, the broken step, blocked gates |
 | Gold | The fix, or a defence | Guard lanes, verified steps, the repair. Gold always means fixed |
 | Amber | Partly, or a warning | "Needs a module", a caveat, an ACL to watch |
 
-Headlines and interface are Schibsted Grotesk, reading text on paper is
-Newsreader, code and readings are Martian Mono. Corners are square.
+Headlines, interface and reading text are Schibsted Grotesk; code and readings
+are Martian Mono. Corners are square.
 
 ## 4. Adding a diagram
 
