@@ -3,7 +3,7 @@
 //
 // A picture is a fake spectrogram: background noise, one wavy band per section of
 // the post, and a hidden word that shows up as stronger signal. Seeded by a string,
-// so the same post draws the same picture on both sites.
+// so the same post always draws the same picture.
 
 /** Colour scales, dark to bright. One per blog topic. */
 export const MAPS = {
