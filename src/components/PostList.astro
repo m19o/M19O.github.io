@@ -8,7 +8,7 @@ const { posts } = Astro.props;
     <li>
       <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
       <a href={postUrl(p)}>{p.data.title}</a>
-      <span class="chip">{topicOf(p)}</span>
+      <span class="chip">{topicOf(p) === 'HackTheBox' ? 'Hack The Box' : topicOf(p)}</span>
     </li>
   ))}
 </ol>
@@ -18,5 +18,5 @@ const { posts } = Astro.props;
   @media (max-width: 640px) { .plist li { grid-template-columns: minmax(0, 1fr); } .plist .chip { justify-self: start; } }
   time { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
   a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 17px; }
-  a:hover { color: var(--gold); }
+  a:hover { color: var(--sig); }
 </style>

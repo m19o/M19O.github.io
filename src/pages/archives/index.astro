@@ -2,23 +2,29 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import PostList from '../../components/PostList.astro';
+import Deck from '../../components/Deck.astro';
 import { allPosts } from '../../lib/posts.js';
 const posts = await allPosts();
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 ---
-<Base title="Archive" description="Every post on m19o, by year." current="archive">
-  <PageHead title="Archive" ar="الأرشيف" lede={`${posts.length} posts since ${years[years.length - 1]}.`} />
-  <section class="band"><div class="wrap">
+<Base title="The deck" description="Every post on m19o, as punched cards and by year." current="deck">
+  <PageHead inst="Deck" title="Every post, one card each." lede={`${posts.length} posts since ${years[years.length - 1]}. Filter and shuffle the deck, or read the plain list by year below.`} />
+  <section class="band"><div class="wrap"><Deck posts={posts} /></div></section>
+  <section class="band log" aria-labelledby="log-h"><div class="wrap">
+    <p class="inst">Logbook</p>
+    <h2 id="log-h">By year</h2>
     {years.map((y) => (
       <div class="year">
-        <h2>{y}</h2>
+        <h3>{y}</h3>
         <PostList posts={posts.filter((p) => p.data.date.getFullYear() === y)} />
       </div>
     ))}
   </div></section>
 </Base>
 <style>
-  .year { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 28px; margin-bottom: 56px; }
+  .log { padding-top: 0; }
+  .log h2 { margin-bottom: 32px; }
+  .year { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 28px; margin-bottom: 48px; }
   @media (max-width: 760px) { .year { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
-  .year h2 { font-size: clamp(30px, 3.4vw, 42px); color: transparent; -webkit-text-stroke: 1px var(--gold); position: sticky; top: calc(var(--nav-h) + 20px); align-self: start; }
+  .year h3 { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; color: transparent; -webkit-text-stroke: 1px var(--sig); position: sticky; top: calc(var(--nav-h) + 20px); align-self: start; }
 </style>

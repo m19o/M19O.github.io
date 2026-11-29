@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostCover from '../../components/PostCover.astro';
+import Signature from '../../components/Signature.astro';
 import { allPosts, excerpt, readingMinutes, postUrl, fmtDate, topicOf } from '../../lib/posts.js';
 import { termSlug } from '../../lib/slug.js';
 import { SITE } from '../../lib/site.js';
@@ -13,56 +14,52 @@ export async function getStaticPaths() {
   return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
 }
 const { post, newer, older } = Astro.props;
-const { Content, headings, remarkPluginFrontmatter: rfm } = await render(post);
+const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth <= 3 && h.text.trim());
 const minDepth = Math.min(...toc.map((h) => h.depth), 3);
 const d = post.data;
 const desc = d.description || excerpt(post, 160);
+const topic = topicOf(post);
+// Posts that already number their own headings ("1- Scanning") keep their numbers; the rest get paper-style section numbers
+const numbered = !headings.some((h) => /^\s*\d/.test(h.text));
 ---
 <Base title={d.title} description={desc} image={d.image?.path} imageAlt={d.image?.alt} article={{ published: d.date, tags: d.tags }}>
-  <article class="post">
-    <header class="ahead">
-      <div class="wrap">
-        <a class="back" href="/#index">← All posts</a>
-        <div class="meta">
-          {d.categories.map((c) => <a class="chip" href={`/categories/${termSlug(c)}/`}>{c}</a>)}
-          <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
-          <span class="rt">{readingMinutes(post)} min read</span>
-        </div>
-        <h1 data-pagefind-meta="title">{d.title}</h1>
-        {d.description && <p class="dek">{d.description}</p>}
-      </div>
-    </header>
-    <div class="lattice" aria-hidden="true"></div>
-    <div class="wrap body">
-      <div class="col">
-        {d.image && <figure class="hero-img"><PostCover post={post} /></figure>}
-        <div class="prose" data-pagefind-body><Content /></div>
-
-        {d.tags.length > 0 && (
-          <div class="tags" aria-label="Tags">
-            {d.tags.map((t) => <a class="chip" href={`/tags/${termSlug(t)}/`}>#{t}</a>)}
-          </div>
-        )}
-        <aside class="author">
-          <p class="kufi" lang="ar">أبومُسْلِم</p>
-          <p><strong>{SITE.author}</strong> breaks systems to understand them, then draws what he found. Product security at Microsoft. More at <a href={SITE.portfolio}>m19o.com</a>.</p>
-        </aside>
-        <nav class="pn" aria-label="More posts">
-          {older ? <a href={postUrl(older)}><span>Older</span><b>{older.data.title}</b></a> : <span></span>}
-          {newer ? <a class="r" href={postUrl(newer)}><span>Newer</span><b>{newer.data.title}</b></a> : <span></span>}
-        </nav>
-      </div>
+  <div class="bench">
+    <div class="wrap strip">
+      <Signature seed={post.id} label={String(d.date.getFullYear())} class="band-sig" width={1600} height={90} />
+    </div>
+    <div class="desk">
       {toc.length > 2 && (
         <aside class="toc" aria-label="On this page">
-          <p>On this page</p>
+          <p class="inst">On this page</p>
           <ol>
             {toc.map((h) => <li style={`--i:${h.depth - minDepth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
           </ol>
         </aside>
       )}
+      <article class="paper">
+        <header class="title">
+          <p class="kicker">{topic === 'HackTheBox' ? 'Hack The Box' : topic}{d.categories.filter((c) => c.toLowerCase() !== topic.toLowerCase()).slice(0, 2).map((c) => <>, <a href={`/categories/${termSlug(c)}/`}>{c}</a></>)}</p>
+          <h1 data-pagefind-meta="title">{d.title}</h1>
+          <p class="by"><a href="/about/">{SITE.author}</a></p>
+          <p class="when"><time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>, {readingMinutes(post)} min read</p>
+          {d.description && <p class="abstract"><b>Abstract.</b> {d.description}</p>}
+        </header>
+        {d.image && <figure class="cover"><PostCover post={post} /></figure>}
+        <div class:list={['prose', 'paper-prose', { nonum: !numbered }]} data-pagefind-body><Content /></div>
+        {d.tags.length > 0 && (
+          <p class="kw"><i>Keywords:</i> {d.tags.map((t, i) => <>{i > 0 && ', '}<a href={`/tags/${termSlug(t)}/`}>{t}</a></>)}</p>
+        )}
+        <aside class="author">
+          <p><b>About the author.</b> {SITE.author} is a product security engineer and security researcher. More at <a href={SITE.portfolio}>m19o.com</a>.</p>
+        </aside>
+      </article>
     </div>
-  </article>
+    <nav class="wrap pn" aria-label="More posts">
+      {older ? <a href={postUrl(older)}><span>Older</span><b>{older.data.title}</b></a> : <span></span>}
+      {newer ? <a class="r" href={postUrl(newer)}><span>Newer</span><b>{newer.data.title}</b></a> : <a class="r" href="/"><span>Back to</span><b>The scan</b></a>}
+    </nav>
+  </div>
 </Base>
 
 <script>
@@ -73,14 +70,12 @@ const desc = d.description || excerpt(post, 160);
   if (links.length) {
     const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver((es) => {
-      for (const e of es) if (e.isIntersecting) {
-        links.forEach((a) => a.classList.toggle('on', decodeURIComponent(a.hash.slice(1)) === e.target.id));
-      }
+      for (const e of es) if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', decodeURIComponent(a.hash.slice(1)) === e.target.id));
     }, { rootMargin: '-80px 0px -70% 0px' });
     targets.forEach((t) => io.observe(t));
   }
 
-  // Mermaid diagrams, drawn in the browser in the blog's colours (only on posts that use them)
+  // Mermaid diagrams, drawn in the browser in paper colours: ink lines, red for the crack, gold for the fix
   const mm = document.querySelectorAll('pre.mermaid');
   if (mm.length) {
     // @ts-ignore: loaded from the CDN at runtime
@@ -88,53 +83,54 @@ const desc = d.description || excerpt(post, 160);
       mermaid.initialize({
         startOnLoad: false, theme: 'base', securityLevel: 'strict',
         themeVariables: {
-          darkMode: true, background: '#0f1117', fontFamily: 'IBM Plex Sans, sans-serif',
-          primaryColor: '#151821', primaryTextColor: '#ece6da', primaryBorderColor: '#e0b158',
-          lineColor: '#a19c91', secondaryColor: '#0f1117', tertiaryColor: '#151821',
-          actorBkg: '#151821', actorBorder: '#e0b158', actorTextColor: '#ece6da', actorLineColor: '#3a3d46',
-          signalColor: '#d9d3c7', signalTextColor: '#d9d3c7', noteBkgColor: '#2a2416', noteTextColor: '#ece6da', noteBorderColor: '#b38a3e',
-          labelBoxBkgColor: '#151821', labelTextColor: '#ece6da', loopTextColor: '#e0b158',
+          darkMode: false, background: '#fbfbfa', fontFamily: 'Schibsted Grotesk, sans-serif',
+          primaryColor: '#ffffff', primaryTextColor: '#14161c', primaryBorderColor: '#14161c',
+          lineColor: '#3b3f4a', secondaryColor: '#f3f2ee', tertiaryColor: '#f7f6f2',
+          actorBkg: '#ffffff', actorBorder: '#14161c', actorTextColor: '#14161c', actorLineColor: '#b9b7af',
+          signalColor: '#14161c', signalTextColor: '#14161c', noteBkgColor: '#fff4d6', noteTextColor: '#14161c', noteBorderColor: '#b8860b',
+          labelBoxBkgColor: '#ffffff', labelTextColor: '#14161c', loopTextColor: '#14161c',
         },
       });
       mermaid.run({ nodes: mm });
-    }).catch(() => {
-      // Offline or blocked: show the diagram's source instead of an empty box
-      mm.forEach((n) => n.setAttribute('data-processed', 'fallback'));
-    });
+    }).catch(() => mm.forEach((n) => n.setAttribute('data-processed', 'fallback')));
   }
 </script>
 
 <style>
-  .ahead { padding-block: clamp(40px, 6vw, 84px) 36px; background: var(--bg2); border-bottom: 1px solid var(--line); }
-  .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; font-size: 15px; margin-bottom: 10px; }
-  .back:hover { color: var(--gold); }
-  .ahead h1 { font-size: clamp(32px, 4.4vw, 58px); line-height: 1.05; max-width: 17em; margin-top: 18px; }
-  .dek { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 44em; margin: 20px 0 0; }
-  .body { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: clamp(32px, 5vw, 80px); padding-block: 48px 96px; align-items: start; }
-  .body:not(:has(.toc)) { grid-template-columns: minmax(0, 1fr); }
-  @media (max-width: 1100px) { .body { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
-  .col { max-width: 760px; width: 100%; }
-  .body:not(:has(.toc)) .col { margin-inline: auto; }
-  .hero-img { margin: 0 0 40px; border: 1px solid var(--line); background: var(--bg2); }
-  .hero-img :global(img), .hero-img :global(svg) { display: block; width: 100%; height: auto; }
-  .toc { position: sticky; top: calc(var(--nav-h) + 28px); max-height: calc(100vh - var(--nav-h) - 56px); overflow: auto; font-size: 14px; border-left: 1px solid var(--line); padding-left: 18px; }
-  .toc p { font-family: var(--mono); font-size: 12px; color: var(--gold); margin: 0 0 10px; }
-  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .bench { padding-bottom: 72px; }
+  .strip { padding-top: 18px; }
+  .strip :global(.band-sig) { width: 100%; height: auto; }
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 900px) minmax(0, 1fr); gap: 32px; margin-top: 32px; padding-inline: max(12px, 2vw); }
+  .paper { grid-column: 2; background: var(--paper); color: var(--paper-ink); padding: clamp(28px, 6vw, 72px) clamp(20px, 7vw, 84px) clamp(36px, 6vw, 72px); box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+  .toc { grid-column: 1; justify-self: end; width: 100%; max-width: 250px; position: sticky; top: calc(var(--nav-h) + 24px); align-self: start; max-height: calc(100vh - var(--nav-h) - 48px); overflow: auto; font-size: 14px; }
+  .toc ol { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); }
   .toc li { padding-left: calc(var(--i) * 12px); }
   .toc a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; line-height: 1.35; }
   .toc a:hover { color: var(--ink); }
-  .toc a.on { color: var(--gold); }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
-  .author { margin-top: 32px; padding: 22px 24px; border: 1px solid var(--line); background: var(--bg2) var(--lattice) right center / 48px 48px no-repeat; }
-  .author .kufi { font-size: 20px; margin-bottom: 6px; }
-  .author p { margin: 0; color: var(--muted); }
-  .author strong { color: var(--ink); }
-  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 32px; }
+  .toc a.on { color: var(--sig); }
+  @media (max-width: 640px) { .abstract { text-align: left; } }
+  @media (max-width: 1300px) { .desk { grid-template-columns: minmax(0, 1fr); } .paper { grid-column: 1; max-width: 900px; width: 100%; margin-inline: auto; } .toc { display: none; } }
+  .title { text-align: center; }
+  .kicker { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--paper-muted); }
+  .kicker a, .kw a, .by a, .author a { color: inherit; }
+  .title h1 { margin: 18px auto 0; max-width: 22em; font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.01em; color: var(--paper-ink); }
+  .by { margin: 18px 0 0; font-family: var(--serif); font-size: 19px; }
+  .by a { text-decoration: none; }
+  .when { margin: 4px 0 0; font-family: var(--mono); font-size: 12px; color: var(--paper-muted); }
+  .abstract { margin: 32px auto 0; max-width: 40em; text-align: justify; hyphens: auto; font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+  .cover { margin: 36px 0 0; }
+  .cover :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--paper-line); }
+  .paper-prose { margin-top: 40px; }
+  .kw { margin: 44px 0 0; padding-top: 20px; border-top: 1px solid var(--paper-line); font-family: var(--serif); font-size: 16px; }
+  .author { margin-top: 14px; font-family: var(--serif); font-size: 16px; color: #33363f; }
+  .author p { margin: 0; }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 40px; max-width: 900px; }
   @media (max-width: 640px) { .pn { grid-template-columns: 1fr; } }
-  .pn > * { background: var(--bg); padding: 18px 20px; }
+  .pn > * { padding: 18px 20px; border: 1px solid var(--line); background: var(--panel); }
   .pn a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
-  .pn a:hover b { color: var(--gold); }
+  .pn a:hover { border-color: var(--sig); }
+  .pn a:hover b { color: var(--sig); }
   .pn a.r { text-align: right; }
-  .pn span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .pn b { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.3; }
+  .pn span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .pn b { font-weight: 700; font-size: 16px; line-height: 1.3; }
 </style>

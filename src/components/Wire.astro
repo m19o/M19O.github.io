@@ -1,0 +1,52 @@
+---
+// "On the wire": the newest post's title sent as a real serial (UART 8N1) signal.
+// The trace draws itself left to right and each byte is decoded above it.
+import { postUrl } from '../lib/posts.js';
+const { post } = Astro.props;
+let text = post.data.title.split(':')[0].trim();
+if (text.length > 34) text = text.slice(0, 34).replace(/\s+\S*$/, '');
+const BW = Math.min(5.6, 1180 / (text.length * 11.5));
+const HI = 34, LO = 70;
+let x = 10, d = `M0 ${HI} H${x}`, len = x, y = HI;
+const bytes = [];
+for (const ch of text) {
+  const sx = x, code = ch.charCodeAt(0) & 0xff;
+  const frame = [0, ...Array.from({ length: 8 }, (_, i) => (code >> i) & 1), 1]; // start, 8 data bits LSB first, stop
+  for (const b of frame) {
+    const ny = b ? HI : LO;
+    if (ny !== y) { len += Math.abs(ny - y); y = ny; d += ` V${y}`; }
+    x += BW; len += BW; d += ` H${x.toFixed(1)}`;
+  }
+  bytes.push({ ch: ch === ' ' ? '␠' : ch, x: sx + BW * 5, hex: code.toString(16).toUpperCase().padStart(2, '0') });
+  if (y !== HI) { len += Math.abs(HI - y); y = HI; d += ` V${HI}`; }
+  x += BW * 1.5; len += BW * 1.5; d += ` H${x.toFixed(1)}`;
+}
+len += 1200 - x; d += ' H1200';
+const dur = 2.6;
+---
+<a class="wire" href={postUrl(post)} data-live style={`--len:${Math.ceil(len)};--dur:${dur}s`}>
+  <span class="top"><span class="inst">On the wire</span><span>Newest post, sent as serial bytes and decoded as it arrives</span><span class="go">Read it</span></span>
+  <svg viewBox="0 0 1200 84" role="img" aria-label={`Serial trace decoding to: ${text}`}>
+    <path class="trace" d={d} />
+    {bytes.map((b, i) => <g class="byte" style={`--i:${i};--n:${bytes.length}`}><text x={b.x} y="18" class="ch">{b.ch}</text><text x={b.x} y="84" class="hx">{b.hex}</text></g>)}
+  </svg>
+</a>
+
+<style>
+  .wire { display: block; margin-top: 26px; padding: 14px 20px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; transition: border-color .2s; }
+  .wire:hover { border-color: var(--sig); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .top .inst { margin: 0; }
+  .go { margin-left: auto; color: var(--sig); }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .trace { fill: none; stroke: var(--sig); stroke-width: 1.6; filter: var(--glow); stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+  .byte text { font-family: var(--mono); text-anchor: middle; opacity: 0; }
+  .ch { font-size: 13px; fill: var(--gold); }
+  .hx { font-size: 9px; fill: var(--muted); }
+  .wire:global(.on) .trace { animation: draw var(--dur) linear forwards; }
+  .wire:global(.on) .byte text { animation: pop .35s ease forwards; animation-delay: calc(var(--dur) * (var(--i) + 1) / var(--n)); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .trace { stroke-dashoffset: 0; } .byte text { opacity: 1; } }
+  @media (max-width: 640px) { .hx { display: none; } .ch { font-size: 34px; } .wire svg { margin-top: 10px; } }
+</style>

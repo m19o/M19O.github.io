@@ -1,0 +1,54 @@
+---
+// "Repairs": the colour rule of the whole site, shown once. Cracks are red; the fix is gold.
+// When the bowl scrolls into view the cracks run first, then the gold fills them.
+import { postUrl } from '../lib/posts.js';
+const { post } = Astro.props;
+const base = post ? postUrl(post) : '/';
+const fixes = [
+  ['The agent never performs the mutation', 'first-design-the-agent-does-not-perform-the-mutation'],
+  ['Privileged tools require verification', 'second-design-privileged-tools-require-verification'],
+  ['A policy layer sits between agent and tools', 'third-design-a-policy-layer-sits-between-the-agent-and-tools'],
+];
+const seams = [
+  'M330 150 L350 210 L335 260 L380 330 L372 390 L410 440',
+  'M620 150 L600 220 L640 280 L610 345 L650 400',
+  'M350 210 L430 235 L520 225 L600 220',
+];
+---
+<div class="repairs reveal" data-live>
+  <svg viewBox="100 110 800 360" role="img" aria-label="A bowl with three cracks, mended with gold">
+    <ellipse cx="500" cy="150" rx="350" ry="26" fill="#1c2440" />
+    <path d="M150 150 H850 C845 330, 700 450, 500 455 C300 450, 155 330, 150 150 Z" fill="#26304f" />
+    <path d="M190 180 C210 320, 330 410, 500 425" stroke="#3a466e" stroke-width="10" stroke-opacity=".5" fill="none" />
+    {seams.map((d, i) => <g style={`--i:${i}`}><path class="crack" d={d} pathLength="1" /><path class="under" d={d} pathLength="1" /><path class="gold" d={d} pathLength="1" /></g>)}
+    <ellipse cx="500" cy="150" rx="350" ry="26" fill="none" stroke="#3a466e" stroke-width="2" />
+  </svg>
+  <div class="txt">
+    <p class="inst">Repairs</p>
+    <h2>Gold means fixed.</h2>
+    <p>Every crack on this site is drawn next to the repair that closes it, and repairs are always gold. In the newest post, that's three designs for keeping an AI agent away from privileged actions:</p>
+    <ul>
+      {fixes.map(([t, id]) => <li><a href={`${base}#${id}`}>{t}</a></li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .repairs { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center; }
+  .repairs svg { flex: 1 1 460px; width: 100%; height: auto; }
+  .txt { flex: 1 1 380px; }
+  .txt > p:not(.inst) { margin: 16px 0 0; color: var(--text); }
+  ul { list-style: none; margin: 18px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+  li { border-top: 1px solid var(--line); }
+  li a { display: flex; align-items: center; gap: 14px; padding: 12px 0; color: var(--ink); text-decoration: none; font-weight: 600; }
+  li a::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--gold); box-shadow: 0 0 8px rgba(243, 207, 107, .6); }
+  li a:hover { color: var(--gold); }
+  .crack, .under, .gold { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .crack { stroke: var(--crack); stroke-width: 2; }
+  .under { stroke: var(--gold-deep); stroke-width: 7; }
+  .gold { stroke: var(--gold); stroke-width: 3; filter: drop-shadow(0 0 4px rgba(243, 207, 107, .7)); }
+  .repairs:global(.on) .crack { animation: run .9s ease-out forwards; animation-delay: calc(var(--i) * .25s); }
+  .repairs:global(.on) .under, .repairs:global(.on) .gold { animation: run 1.4s ease-in-out forwards; animation-delay: calc(1.3s + var(--i) * .35s); }
+  @keyframes run { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .under, .gold { stroke-dashoffset: 0; } .crack { display: none; } }
+</style>

@@ -1,0 +1,130 @@
+---
+// The hero: a muon scan of the pyramid that builds up track by track.
+// The flux map is a picture (dark = dense stone, bright = more particles got through);
+// the canvas reveals it as simulated tracks arrive at the detector.
+---
+<section class="scan wrap" aria-labelledby="scan-h">
+  <div class="intro">
+    <h1 id="scan-h">Nobody opened a wall. They counted what came through it.</h1>
+    <p>In 2017, physicists found a void at least 30 metres long inside the Great Pyramid without moving a stone, by counting the cosmic-ray muons that passed through it. This blog does that to software. Security research by Mohamed AbuMuslim.</p>
+  </div>
+  <figure class="stage" data-scan>
+    <img class="still" src="/assets/img/scan.png" width="1200" height="640" alt="Muon flux map of the Great Pyramid in section: dense stone is dark, and a band above the Grand Gallery glows where more particles got through." />
+    <canvas width="1200" height="640" aria-hidden="true"></canvas>
+    <svg class="labels" viewBox="0 0 1200 640" aria-hidden="true">
+      <g stroke="#7dffb3" stroke-width="1" fill="none"><path d="M556 350 L430 240 H250"/><path d="M610 444 L760 520 H930"/></g>
+      <g stroke="#a3a9c4" stroke-width="1" fill="none"><path d="M528 432 L420 470 H280"/><path d="M640 342 L780 300 H930"/></g>
+      <g font-family="Martian Mono, monospace" font-size="13">
+        <text x="250" y="230" fill="#7dffb3">Big Void, found 2017</text>
+        <text x="250" y="250" fill="#a3a9c4" font-size="11">first new chamber since the 1800s</text>
+        <text x="785" y="512" fill="#7dffb3">Detector, Queen's chamber</text>
+        <text x="280" y="462" fill="#cfd3e6">Grand Gallery</text>
+        <text x="785" y="292" fill="#cfd3e6">King's chamber</text>
+      </g>
+      <rect x="590" y="432" width="20" height="12" fill="#090a12" stroke="#7dffb3" stroke-width="1.5"/>
+    </svg>
+    <figcaption>
+      <span>Section looking west. Dark is dense stone; bright is where more muons got through.</span>
+      <span class="count" aria-live="off"><b>0</b> simulated tracks</span>
+      <button type="button" class="replay">Scan again</button>
+    </figcaption>
+  </figure>
+</section>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('[data-scan]');
+  if (fig) {
+    const cv = fig.querySelector('canvas') as HTMLCanvasElement;
+    const still = fig.querySelector('.still') as HTMLImageElement;
+    const countEl = fig.querySelector('.count b') as HTMLElement;
+    const W = 1200, H = 640, DX = 600, DY = 438;
+    const VOID = -25.7; // degrees from vertical: the direction of the void, seen from the detector
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = cv.getContext('2d')!;
+    const mask = document.createElement('canvas'); mask.width = W; mask.height = H;
+    const mctx = mask.getContext('2d')!;
+    type Ray = { a: number; t: number; hit: boolean };
+    let rays: Ray[] = [], total = 0, running = false, visible = true, last = 0;
+
+    function end(a: number) {
+      const r = (a * Math.PI) / 180, ux = Math.sin(r), uy = -Math.cos(r);
+      const t = (DY - 6) / -uy;
+      return [DX + ux * t, DY + uy * t];
+    }
+    function spawn() {
+      // Muons arrive from every direction; the detector simply counts them
+      const a = (Math.random() * 2 - 1) * 60;
+      rays.push({ a, t: 0, hit: Math.abs(a - VOID) < 7 });
+      total++;
+    }
+    function frame(now: number) {
+      if (!running) return;
+      const dt = Math.min(64, now - (last || now)); last = now;
+      if (visible) {
+        const rate = total < 900 ? 9 : 0.5; // a burst while the scan builds, then a slow trickle
+        for (let i = 0; i < rate * (dt / 16); i++) spawn();
+        ctx.clearRect(0, 0, W, H);
+        // Every track that reaches the detector reveals the stone it crossed
+        for (const r of rays) {
+          r.t = Math.min(1, r.t + dt / 650);
+          const [ex, ey] = end(r.a);
+          const hx = ex + (DX - ex) * r.t, hy = ey + (DY - ey) * r.t;
+          mctx.strokeStyle = 'rgba(255,255,255,.05)'; mctx.lineWidth = 7;
+          mctx.beginPath(); mctx.moveTo(ex, ey); mctx.lineTo(hx, hy); mctx.stroke();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(still, 0, 0, W, H);
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(mask, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        // The live tracks, drawn as glowing particles falling towards the detector
+        ctx.lineCap = 'round';
+        for (const r of rays) {
+          const [ex, ey] = end(r.a);
+          const hx = ex + (DX - ex) * r.t, hy = ey + (DY - ey) * r.t;
+          const tx = ex + (DX - ex) * Math.max(0, r.t - 0.22), ty = ey + (DY - ey) * Math.max(0, r.t - 0.22);
+          const g = ctx.createLinearGradient(tx, ty, hx, hy);
+          const c = r.hit ? '243,207,107' : '125,255,179';
+          g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(1, `rgba(${c},${r.hit ? .95 : .55})`);
+          ctx.strokeStyle = g; ctx.lineWidth = r.hit ? 2 : 1.2;
+          ctx.shadowColor = `rgba(${c},.8)`; ctx.shadowBlur = 8;
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+        rays = rays.filter((r) => r.t < 1);
+        countEl.textContent = total.toLocaleString('en-GB');
+        if (total > 700) fig.classList.add('done');
+      }
+      requestAnimationFrame(frame);
+    }
+    function start() {
+      mctx.clearRect(0, 0, W, H); rays = []; total = 0; last = 0;
+      fig.classList.remove('done'); fig.classList.add('live');
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    }
+    const go = () => (calm ? fig.classList.add('done') : start());
+    if (still.complete) go(); else still.addEventListener('load', go, { once: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(fig);
+    fig.querySelector('.replay')?.addEventListener('click', () => (calm ? null : start()));
+  }
+</script>
+
+<style>
+  .scan { padding-top: clamp(32px, 5vw, 64px); }
+  .intro { display: flex; flex-wrap: wrap; gap: 22px 64px; align-items: flex-end; margin-bottom: 18px; }
+  .intro h1 { flex: 1 1 540px; font-size: clamp(40px, 5.4vw, 72px); line-height: 1; }
+  .intro p { flex: 1 1 340px; margin: 0; font-size: 18px; color: var(--text); max-width: 46ch; }
+  .stage { position: relative; margin: 0; }
+  .stage img, .stage canvas { display: block; width: 100%; height: auto; }
+  .stage canvas { position: absolute; inset: 0; height: 100%; display: none; }
+  .stage.live canvas { display: block; }
+  .stage.live .still { visibility: hidden; }
+  .stage .labels { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+  .stage.done .labels { opacity: 1; }
+  figcaption { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; justify-content: space-between; margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .count b { color: var(--sig); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .replay { background: none; border: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 11px; min-height: 32px; padding: 0 12px; border-radius: 2px; cursor: pointer; }
+  .replay:hover { border-color: var(--sig); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .replay, .count { display: none; } }
+  @media (max-width: 640px) { .stage .labels text { font-size: 22px; } .stage .labels text[font-size="11"] { display: none; } }
+</style>

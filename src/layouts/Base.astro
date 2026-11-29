@@ -1,13 +1,11 @@
 ---
-import '@fontsource/unbounded/500.css';
-import '@fontsource/unbounded/600.css';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-sans/400-italic.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/reem-kufi/700.css';
+import '@fontsource/schibsted-grotesk/400.css';
+import '@fontsource/schibsted-grotesk/700.css';
+import '@fontsource/schibsted-grotesk/800.css';
+import '@fontsource/martian-mono/400.css';
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/newsreader/600.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -34,7 +32,7 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/f
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <meta name="theme-color" content="#08090d" />
+  <meta name="theme-color" content="#090a12" />
   <meta name="generator" content={Astro.generator} />
   <link rel="icon" href="/assets/img/favicons/favicon.ico" sizes="any" />
   <link rel="icon" href="/assets/img/favicons/favicon.svg" type="image/svg+xml" />
@@ -100,21 +98,9 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/f
       (e.currentTarget as HTMLElement).setAttribute('aria-expanded', String(!!open));
     });
 
-    // The gold cursor, for mouse users who don't ask for less motion
-    if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const cur = document.createElement('div'), ring = document.createElement('div');
-      cur.className = 'cur'; ring.className = 'ring';
-      cur.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
-      document.body.append(cur, ring);
-      let x = -60, y = -60, rx = -60, ry = -60;
-      addEventListener('pointermove', (e) => {
-        x = e.clientX; y = e.clientY;
-        cur.style.transform = `translate(${x}px,${y}px)`;
-        ring.classList.toggle('big', !!(e.target as HTMLElement).closest?.('a,button,input,summary,[role=button],[role=tab]'));
-      }, { passive: true });
-      const loop = () => { rx += (x - rx) * 0.18; ry += (y - ry) * 0.18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); };
-      loop();
-    }
+    // Instruments switch on when they scroll into view
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('.reveal, [data-live]').forEach((el) => io.observe(el));
   </script>
 </body>
 </html>

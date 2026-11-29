@@ -1,11 +1,10 @@
 ---
-import Mark from './Mark.astro';
 import { SITE } from '../lib/site.js';
 const { current } = Astro.props;
 const links = [
-  ['research', '/#latest', 'Research'],
-  ['topics', '/categories/', 'Topics'],
-  ['archive', '/archives/', 'Archive'],
+  ['signals', '/#signals', 'Signals'],
+  ['survey', '/#survey', 'Survey'],
+  ['deck', '/archives/', 'Deck'],
   ['tags', '/tags/', 'Tags'],
   ['about', '/about/', 'About'],
 ];
@@ -13,8 +12,7 @@ const links = [
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/" aria-label={`${SITE.title} home`}>
-      <Mark />
-      <b>{SITE.title}</b><span class="kufi" lang="ar">{SITE.titleAr}</span>
+      <b>{SITE.title}</b><span>instruments for looking inside systems</span>
     </a>
     <nav aria-label="Main">
       {links.map(([k, href, label]) => <a href={href} aria-current={current === k ? 'page' : undefined}>{label}</a>)}

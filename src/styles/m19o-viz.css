@@ -1,31 +1,31 @@
 /*
- * m19o-viz: the look of every diagram on m19o.github.io (the Shafra look).
- * Sandstone gold for the normal flow, red only for the attacker and what goes wrong,
- * teal only for the fix. The blog runs in dark mode; the light values are kept for
- * anyone who turns the mode switch back on.
+ * m19o-viz: the look of every diagram on m19o.github.io (Instruments).
+ * Diagrams sit on the paper of a post, so they use the paper values below:
+ * indigo ink for the normal flow, red only for the crack (what goes wrong),
+ * gold only for the fix. The dark values are for diagrams placed on the bench.
  */
 .vz {
   --vz-bg: #ffffff; --vz-panel: #f7f7f8; --vz-line: #e4e4e7; --vz-line2: #d4d4d8;
   --vz-ink: #18181b; --vz-muted: #52525b; --vz-faint: #8b8b94;
   --vz-acc: #2563eb; --vz-accs: #eff6ff; --vz-bad: #dc2626; --vz-bads: #fef2f2;
   --vz-ok: #059669; --vz-oks: #ecfdf5; --vz-warn: #b45309; --vz-warns: #fffbeb;
-  --vz-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --vz-mono: "Martian Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   margin: 2rem 0; padding: 0; border: 1px solid var(--vz-line); border-radius: 3px;
   background: var(--vz-bg); color: var(--vz-ink); overflow: hidden; font-size: 15px; line-height: 1.55;
   container-type: inline-size;
 }
 html[data-mode="dark"] .vz {
-  --vz-bg: #0f1117; --vz-panel: #151821; --vz-line: #262a35; --vz-line2: #3a3d46;
-  --vz-ink: #ece6da; --vz-muted: #a39e93; --vz-faint: #7d7a72;
-  --vz-acc: #e0b158; --vz-accs: #2a2416; --vz-bad: #ff5b4a; --vz-bads: #2b1411;
-  --vz-ok: #4fd1b8; --vz-oks: #0e2a26; --vz-warn: #f0a43c; --vz-warns: #2b200e;
+  --vz-bg: #0f1120; --vz-panel: #141831; --vz-line: #262b4d; --vz-line2: #343a66;
+  --vz-ink: #eef0f8; --vz-muted: #a3a9c4; --vz-faint: #7d84a3;
+  --vz-acc: #7dffb3; --vz-accs: #10291f; --vz-bad: #ff6b57; --vz-bads: #2b1411;
+  --vz-ok: #f3cf6b; --vz-oks: #2a2410; --vz-warn: #ffb86b; --vz-warns: #2b200e;
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-mode]) .vz {
-    --vz-bg: #0f1117; --vz-panel: #151821; --vz-line: #262a35; --vz-line2: #3a3d46;
-    --vz-ink: #ece6da; --vz-muted: #a39e93; --vz-faint: #7d7a72;
-    --vz-acc: #e0b158; --vz-accs: #2a2416; --vz-bad: #ff5b4a; --vz-bads: #2b1411;
-    --vz-ok: #4fd1b8; --vz-oks: #0e2a26; --vz-warn: #f0a43c; --vz-warns: #2b200e;
+  --vz-bg: #0f1120; --vz-panel: #141831; --vz-line: #262b4d; --vz-line2: #343a66;
+    --vz-ink: #eef0f8; --vz-muted: #a3a9c4; --vz-faint: #7d84a3;
+    --vz-acc: #7dffb3; --vz-accs: #10291f; --vz-bad: #ff6b57; --vz-bads: #2b1411;
+    --vz-ok: #f3cf6b; --vz-oks: #2a2410; --vz-warn: #ffb86b; --vz-warns: #2b200e;
   }
 }
 .vz *, .vz *::before, .vz *::after { box-sizing: border-box; min-width: 0; }
@@ -36,7 +36,7 @@ html[data-mode="dark"] .vz {
 .vz figcaption { padding: 10px 18px 14px; border-top: 1px solid var(--vz-line); font-size: 13.5px; color: var(--vz-muted); background: var(--vz-panel); }
 .vz-nojs { padding: 16px 18px; color: var(--vz-muted); }
 .vz-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; justify-content: space-between; padding: 14px 18px 12px; border-bottom: 1px solid var(--vz-line); }
-.vz-title { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 14.5px; letter-spacing: -.01em; }
+.vz-title { font-family: "Schibsted Grotesk", sans-serif; font-weight: 800; font-weight: 600; font-size: 14.5px; letter-spacing: -.01em; }
 .vz-kind { font-size: 12px; font-weight: 500; color: var(--vz-muted); background: var(--vz-panel); border: 1px solid var(--vz-line); border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
 .vz-h { font-weight: 600; font-size: 16px; letter-spacing: -.01em; }
 .vz-x { color: var(--vz-muted); margin-top: 6px !important; }
@@ -51,7 +51,7 @@ html[data-mode="dark"] .vz {
 .vz-b:hover { border-color: var(--vz-faint); }
 .vz-b:disabled { opacity: .4; cursor: default; }
 .vz-b-main { background: var(--vz-acc); border-color: var(--vz-acc); color: #fff !important; font-weight: 600; }
-html[data-mode="dark"] .vz-b-main { color: #08090d !important; }
+html[data-mode="dark"] .vz-b-main { color: #090a12 !important; }
 .vz-pos { margin-left: auto; font-size: 13px; color: var(--vz-faint); font-variant-numeric: tabular-nums; }
 .vz-tabs { display: flex; flex-wrap: wrap; gap: 0 2px; padding: 6px 12px 0; border-bottom: 1px solid var(--vz-line); }
 .vz-tab { flex: none; min-height: 40px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 14px !important; font-weight: 500; color: var(--vz-muted) !important; }
@@ -219,3 +219,13 @@ html[data-mode="dark"] .vz-b-main { color: #08090d !important; }
 @media (prefers-reduced-motion: reduce) {
   .vz *, .vz *::before, .vz *::after { transition: none !important; animation: none !important; }
 }
+
+/* On paper: the values every post diagram actually uses */
+html[data-mode] .paper .vz {
+  --vz-bg: #ffffff; --vz-panel: #f6f5f1; --vz-line: #e3e2dd; --vz-line2: #cfcdc5;
+  --vz-ink: #14161c; --vz-muted: #555a66; --vz-faint: #8a8d96;
+  --vz-acc: #2a3a8f; --vz-accs: #eef0fb; --vz-bad: #c2412d; --vz-bads: #fdf0ed;
+  --vz-ok: #8a6414; --vz-oks: #fff6dc; --vz-warn: #b45309; --vz-warns: #fff7ed;
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+}
+html[data-mode] .paper .vz-b-main { color: #ffffff !important; }

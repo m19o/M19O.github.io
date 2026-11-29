@@ -1,0 +1,109 @@
+---
+// "Deck": every post as an 80-column punched card. The holes are the real IBM 029 code for the title.
+import { postUrl, topicOf } from '../lib/posts.js';
+import { termSlug } from '../lib/slug.js';
+const { posts, filters = true } = Astro.props;
+const zone = { '12': 0, '11': 1, '0': 2 };
+const row = (n) => n + 2; // digit rows 0-9 sit below the 12 and 11 zones
+const PUNCT = { '.': [0, row(3), row(8)], ':': [row(2), row(8)], '-': [1], '?': [2, row(7), row(8)], '(': [0, row(5), row(8)], ')': [1, row(5), row(8)], ',': [2, row(3), row(8)], "'": [row(5), row(8)], '/': [2, row(1)], '&': [0] };
+function holes(ch) {
+  if (/[0-9]/.test(ch)) return [row(+ch)];
+  if (ch >= 'A' && ch <= 'I') return [zone['12'], row(ch.charCodeAt(0) - 64)];
+  if (ch >= 'J' && ch <= 'R') return [zone['11'], row(ch.charCodeAt(0) - 73)];
+  if (ch >= 'S' && ch <= 'Z') return [zone['0'], row(ch.charCodeAt(0) - 81)];
+  return PUNCT[ch] || [];
+}
+const COLS = 48, W = 520, H = 230, CW = (W - 30) / COLS;
+const RY = Array.from({ length: 12 }, (_, i) => 34 + i * 16);
+const cards = posts.map((p) => {
+  const text = p.data.title.toUpperCase().slice(0, COLS);
+  const cols = [...text].map((ch, c) => ({ ch, x: 15 + c * CW, h: holes(ch) }));
+  return { p, cols, topic: topicOf(p), year: p.data.date.getFullYear() };
+});
+const topics = [...new Set(cards.map((c) => c.topic))].map((t) => ({ t, n: cards.filter((c) => c.topic === t).length })).sort((a, b) => b.n - a.n);
+const label = (t) => (t === 'HackTheBox' ? 'Hack The Box' : t);
+---
+<div class="deck" data-deck>
+  {filters && (
+    <div class="ctl" role="group" aria-label="Filter the deck">
+      <button type="button" class="chip" data-f="" aria-pressed="true">All {posts.length}</button>
+      {topics.map(({ t, n }) => <button type="button" class="chip" data-f={termSlug(t)} aria-pressed="false">{label(t)} {n}</button>)}
+      <button type="button" class="chip shuffle" data-shuffle>Shuffle</button>
+      <span class="shown mono" aria-live="polite"></span>
+    </div>
+  )}
+  <ul class="row" tabindex="0" aria-label="Posts as punched cards">
+    {cards.map(({ p, cols, topic, year }, i) => (
+      <li data-topic={termSlug(topic)} style={`--r:${((i * 37) % 7) - 3}`}>
+        <a href={postUrl(p)}>
+          <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+            <path d={`M12 0 H${W} V${H} H0 V12 Z`} class="stock" />
+            {cols.map((c) => <text x={(c.x + CW / 2).toFixed(1)} y="18" class="pr">{c.ch}</text>)}
+            {RY.slice(2).map((y, r) => <text x={W - 6} y={y + 3} class="dg">{r}</text>)}
+            {cols.map((c) => c.h.map((r) => <rect x={(c.x + 1).toFixed(1)} y={RY[r] - 5} width={(CW - 2).toFixed(1)} height="10" class="hole" />))}
+            <text x={W - 12} y={H - 10} class="yr">{year}</text>
+          </svg>
+          <span class="t">{p.data.title}</span>
+          <span class="m">{year}, {label(topic)}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-deck]').forEach((deck) => {
+    const row = deck.querySelector('.row') as HTMLElement;
+    const items = () => [...row.children] as HTMLElement[];
+    const btns = [...deck.querySelectorAll<HTMLButtonElement>('[data-f]')];
+    const shown = deck.querySelector('.shown');
+    function apply(f: string) {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+      let n = 0;
+      items().forEach((li) => { const on = !f || li.dataset.topic === f; li.hidden = !on; if (on) n++; });
+      if (shown) shown.textContent = `${n} shown`;
+      row.scrollTo({ left: 0, behavior: 'smooth' });
+      const u = new URL(location.href);
+      if (f) u.searchParams.set('topic', f); else u.searchParams.delete('topic');
+      history.replaceState(null, '', u);
+    }
+    btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f || '')));
+    deck.querySelector('[data-shuffle]')?.addEventListener('click', () => {
+      const a = items();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      a.forEach((li) => row.appendChild(li));
+      row.scrollTo({ left: 0, behavior: 'smooth' });
+    });
+    // Islands on the survey chart filter the deck
+    document.querySelectorAll<Element>('a.isle, a.isle-link').forEach((a) => a.addEventListener('click', (e) => {
+      const f = new URL(a.getAttribute('href') || '', location.href).searchParams.get('topic') || '';
+      if (!btns.length) return;
+      e.preventDefault(); apply(f);
+      deck.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    const start = new URLSearchParams(location.search).get('topic');
+    if (start && btns.some((b) => b.dataset.f === start)) apply(start);
+    else if (shown) shown.textContent = `${items().length} shown`;
+  });
+</script>
+
+<style>
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+  .shuffle { border-style: dashed; }
+  .shown { margin-left: auto; font-size: 11px; color: var(--muted); }
+  .row { list-style: none; margin: 0; padding: 14px 6px 26px; display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--line2) transparent; }
+  .row:focus-visible { outline: 1px solid var(--sig); }
+  .row li { flex: 0 0 min(300px, 78vw); scroll-snap-align: start; }
+  .row li[hidden] { display: none; }
+  .row a { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; }
+  .row svg { display: block; width: 100%; height: auto; transform: rotate(calc(var(--r) * .5deg)); filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); transition: transform .3s ease; margin-bottom: 10px; }
+  .row a:hover svg, .row a:focus-visible svg { transform: rotate(0) translateY(-6px); }
+  .stock { fill: #e9e3cf; }
+  .pr { font: 400 8px var(--mono); fill: #3c3220; text-anchor: middle; }
+  .dg { font: 400 7px var(--mono); fill: #a8976a; text-anchor: end; }
+  .hole { fill: var(--bg); }
+  .yr { font: 400 10px var(--mono); fill: #7a6a40; text-anchor: end; }
+  .t { font-weight: 700; font-size: 16px; line-height: 1.3; }
+  .row a:hover .t { color: var(--sig); }
+  .m { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+</style>

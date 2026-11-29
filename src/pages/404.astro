@@ -3,15 +3,14 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title="Not found">
   <section class="band nf"><div class="wrap">
-    <p class="kufi" lang="ar">الغرفة مغلقة</p>
+    <p class="inst">No signal</p>
     <h1>This chamber is sealed.</h1>
-    <p class="lede">The page you asked for isn’t here. It may have moved, or the link has a typo.</p>
-    <div class="cta"><a class="btn solid" href="/">Back to the blog</a><button class="btn" type="button" data-search>Search posts</button></div>
+    <p class="lede">Nothing came back from this address. The page may have moved, or the link has a typo.</p>
+    <div class="cta"><a class="btn" href="/">Back to the scan</a><button class="btn quiet" type="button" data-search>Search posts</button></div>
   </div></section>
 </Base>
 <style>
   .nf { min-height: 60vh; display: grid; align-items: center; }
-  .nf .kufi { font-size: 26px; }
-  h1 { font-size: clamp(36px, 5vw, 64px); margin-top: 12px; }
+  h1 { font-size: clamp(38px, 5vw, 68px); }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 </style>

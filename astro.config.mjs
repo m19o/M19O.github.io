@@ -8,15 +8,18 @@ import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-s
 import fs from 'node:fs';
 import remarkBlog from './src/plugins/remark-blog.mjs';
 
-const shafra = ExpressiveCodeTheme.fromJSONString(fs.readFileSync('./src/styles/shafra-code.json', 'utf8'));
+const instruments = ExpressiveCodeTheme.fromJSONString(fs.readFileSync('./src/styles/instruments-code.json', 'utf8'));
 
 export default defineConfig({
   site: 'https://m19o.github.io',
   // Same URLs as the Jekyll site: /posts/<slug>/, /tags/<tag>/, /categories/<cat>/
   trailingSlash: 'always',
+  // PREVIEW=1 builds a copy for the clickable preview (its host reserves folders that start with "_")
+  outDir: process.env.PREVIEW ? './dist-preview' : './dist',
+  build: { assets: process.env.PREVIEW ? 'astro-assets' : '_astro' },
   integrations: [
     expressiveCode({
-      themes: [shafra],
+      themes: [instruments],
       plugins: [pluginLineNumbers(), pluginCollapsibleSections()],
       defaultProps: {
         showLineNumbers: false,
@@ -24,34 +27,34 @@ export default defineConfig({
       },
       styleOverrides: {
         borderRadius: '2px',
-        borderColor: 'rgba(224,177,88,.18)',
-        codeFontFamily: "'IBM Plex Mono', ui-monospace, monospace",
-        codeFontSize: '0.86rem',
-        codeLineHeight: '1.7',
-        uiFontFamily: "'IBM Plex Sans', system-ui, sans-serif",
+        borderColor: '#262b4d',
+        codeFontFamily: "'Martian Mono', ui-monospace, monospace",
+        codeFontSize: '13px',
+        codeLineHeight: '1.75',
+        uiFontFamily: "'Schibsted Grotesk', system-ui, sans-serif",
         codePaddingInline: '1.15rem',
         frames: {
           shadowColor: 'transparent',
-          editorActiveTabIndicatorTopColor: '#e0b158',
-          editorTabBarBackground: '#0b0c11',
-          terminalTitlebarBackground: '#0b0c11',
-          terminalTitlebarBorderBottomColor: 'rgba(224,177,88,.14)',
-          terminalTitlebarDotsForeground: '#3a3d46',
+          editorActiveTabIndicatorTopColor: '#7dffb3',
+          editorTabBarBackground: '#0f1120',
+          terminalTitlebarBackground: '#0f1120',
+          terminalTitlebarBorderBottomColor: '#262b4d',
+          terminalTitlebarDotsForeground: '#343a66',
           terminalTitlebarDotsOpacity: '1',
-          terminalBackground: '#05060a',
+          terminalBackground: '#090a12',
           frameBoxShadowCssValue: 'none',
-          inlineButtonBorder: 'rgba(224,177,88,.35)',
-          inlineButtonForeground: '#e0b158',
-          tooltipSuccessBackground: '#4fd1b8',
-          tooltipSuccessForeground: '#08090d',
+          inlineButtonBorder: 'rgba(125,255,179,.4)',
+          inlineButtonForeground: '#7dffb3',
+          tooltipSuccessBackground: '#7dffb3',
+          tooltipSuccessForeground: '#090a12',
         },
         textMarkers: {
-          markBackground: 'rgba(224,177,88,.10)',
-          markBorderColor: '#e0b158',
-          insBackground: 'rgba(79,209,184,.10)',
-          insBorderColor: '#4fd1b8',
-          delBackground: 'rgba(255,91,74,.10)',
-          delBorderColor: '#ff5b4a',
+          markBackground: 'rgba(125,255,179,.10)',
+          markBorderColor: '#7dffb3',
+          insBackground: 'rgba(243,207,107,.12)',
+          insBorderColor: '#f3cf6b',
+          delBackground: 'rgba(255,107,87,.12)',
+          delBorderColor: '#ff6b57',
         },
       },
     }),

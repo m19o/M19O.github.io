@@ -1,0 +1,88 @@
+---
+// "Survey": a chart of the kinds of systems written about so far. Islands are topics,
+// sized by how many posts they hold; single posts are rocks; the hatched water is unexplored.
+import { topicOf, postUrl } from '../lib/posts.js';
+import { termSlug } from '../lib/slug.js';
+const { posts } = Astro.props;
+const groups = new Map();
+for (const p of posts) { const t = topicOf(p); if (!groups.has(t)) groups.set(t, []); groups.get(t).push(p); }
+const PLACES = {
+  'AI security': [270, 175], 'HackTheBox': [650, 335], 'CTF': [320, 430], 'Active Directory': [900, 150],
+  'Research': [560, 150], 'Reviews': [130, 300], 'Notes': [790, 490],
+};
+const spare = [[150, 470], [1000, 250], [440, 290]];
+let seed = 21;
+const rnd = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function blob(cx, cy, rx, ry, n = 14, j = 0.26) {
+  const pts = Array.from({ length: n }, (_, i) => { const a = (2 * Math.PI * i) / n, k = 1 + (rnd() * 2 - 1) * j; return [cx + rx * k * Math.cos(a), cy + ry * k * Math.sin(a)]; });
+  let d = `M${((pts[0][0] + pts[n - 1][0]) / 2).toFixed(0)} ${((pts[0][1] + pts[n - 1][1]) / 2).toFixed(0)}`;
+  for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; d += ` Q${p[0].toFixed(0)} ${p[1].toFixed(0)} ${((p[0] + q[0]) / 2).toFixed(0)} ${((p[1] + q[1]) / 2).toFixed(0)}`; }
+  return d + ' Z';
+}
+const islands = [], rocks = [];
+for (const [name, list] of groups) {
+  const [cx, cy] = PLACES[name] || spare.shift() || [600, 300];
+  const label = name === 'HackTheBox' ? 'Hack The Box' : name;
+  if (list.length === 1) rocks.push({ cx, cy, post: list[0], label });
+  else {
+    const s = Math.sqrt(list.length);
+    const rx = 38 + s * 38, ry = 20 + s * 20;
+    islands.push({ name, label, n: list.length, cx, cy, d: blob(cx, cy, rx, ry), r1: blob(cx, cy, rx * 1.3, ry * 1.3), r2: blob(cx, cy, rx * 1.65, ry * 1.65), href: `/?topic=${termSlug(name)}#deck` });
+  }
+}
+---
+<div class="survey-wrap">
+<svg class="survey" viewBox="0 0 1200 580" role="img" aria-labelledby="survey-t">
+  <title id="survey-t">Chart of topics: {islands.map((i) => `${i.label} (${i.n} posts)`).join(', ')}; plus single posts and an unexplored corner.</title>
+  <defs><pattern id="hx" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V8" stroke="#ff6b57" stroke-opacity=".38" /></pattern></defs>
+  <g class="grid">{Array.from({ length: 12 }, (_, i) => <path d={`M${i * 100 + 50} 0 V580`} />)}{Array.from({ length: 6 }, (_, i) => <path d={`M0 ${i * 100 + 40} H1200`} />)}</g>
+  {islands.map((i) => (
+    <a href={i.href} class="isle" data-topic={i.name} aria-label={`${i.label}: ${i.n} posts`}>
+      <path class="r2" d={i.r2} /><path class="r1" d={i.r1} /><path class="land" d={i.d} />
+      <text x={i.cx} y={i.cy - 3} class="nm">{i.label}</text>
+      <text x={i.cx} y={i.cy + 19} class="ct">{i.n} posts</text>
+    </a>
+  ))}
+  {rocks.map((r) => (
+    <a href={postUrl(r.post)} class="rock" aria-label={`${r.label}: ${r.post.data.title}`}>
+      <circle cx={r.cx} cy={r.cy} r="6" />
+      <text x={r.cx + 14} y={r.cy - 4} class="nm2">{r.post.data.title.length > 30 ? r.post.data.title.slice(0, 28) + '…' : r.post.data.title}</text>
+      <text x={r.cx + 14} y={r.cy + 14} class="ct">{r.label}</text>
+    </a>
+  ))}
+  <path d="M990 300 H1200 V580 H860 Z" fill="url(#hx)" />
+  <text x="1060" y="450" class="here">Here be dragons.</text>
+  <text x="1060" y="474" class="here2">unsurveyed: next posts</text>
+  <g class="rose" transform="translate(80 90)"><circle r="40" /><path d="M0 -46 L6 0 L0 46 L-6 0 Z M-46 0 L0 -6 L46 0 L0 6 Z" /><text y="-52">N</text></g>
+</svg>
+<ul class="legend" aria-label="Topics on the chart">
+  {islands.map((i) => <li><a href={i.href} class="isle-link" data-topic={i.name}>{i.label} <span>{i.n}</span></a></li>)}
+  {rocks.map((r) => <li><a href={postUrl(r.post)}>{r.label} <span>1</span></a></li>)}
+</ul>
+</div>
+
+<style>
+  .legend { display: none; list-style: none; margin: 12px 0 0; padding: 0; flex-wrap: wrap; gap: 8px; }
+  .legend a { display: inline-flex; gap: 8px; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 15px; }
+  .legend span { font-family: var(--mono); font-size: 11px; color: var(--sig); }
+  @media (max-width: 700px) { .legend { display: flex; } }
+  .survey { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--panel); }
+  .grid path { stroke: #1b2040; stroke-width: 1; }
+  .isle .land { fill: #141a33; stroke: var(--sig); stroke-width: 1.5; filter: var(--glow); transition: fill .25s; }
+  .isle .r1 { fill: none; stroke: var(--sig); stroke-opacity: .28; }
+  .isle .r2 { fill: none; stroke: var(--sig); stroke-opacity: .16; stroke-dasharray: 3 5; }
+  .isle:hover .land, .isle:focus-visible .land { fill: #1d2a4a; }
+  .isle:hover .r1, .isle:focus-visible .r1 { stroke-opacity: .7; }
+  .isle text { text-anchor: middle; }
+  .nm { font: 700 18px var(--sans); fill: var(--ink); }
+  .nm2 { font: 600 14px var(--sans); fill: var(--ink); }
+  .ct { font: 400 11px var(--mono); fill: var(--muted); }
+  .rock circle { fill: var(--sig); filter: var(--glow); }
+  .rock:hover .nm2 { fill: var(--sig); }
+  .here { font: italic 400 22px var(--serif); fill: var(--crack); text-anchor: middle; }
+  .here2 { font: 400 11px var(--mono); fill: var(--crack); text-anchor: middle; }
+  .rose circle { fill: none; stroke: var(--line2); }
+  .rose path { fill: var(--muted); opacity: .7; }
+  .rose text { font: 400 11px var(--mono); fill: var(--muted); text-anchor: middle; }
+  a:focus-visible { outline: none; }
+</style>
