@@ -2,8 +2,8 @@
 export const SITE = {
   title: 'm19o',
   titleAr: 'أبومُسْلِم',
-  fullTitle: 'm19o - أبومُسْلِم',
-  tagline: 'Hacker and security researcher',
+  fullTitle: 'm19o',
+  tagline: 'security research by Mohamed AbuMuslim',
   description: 'Security research by Mohamed AbuMuslim on AI agents, AI browsers, cloud and Active Directory, with diagrams of how each attack and each fix works.',
   author: 'Mohamed Magdy AbuMuslim',
   email: 'MohamedMagdyAbuMuslim@gmail.com',
