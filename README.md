@@ -40,7 +40,7 @@ with ` ```diff ` or `ins={4} del={3}`. Line numbers: `showLineNumbers`.
 
 ### The identity
 
-The blog shares one identity with m19o.com: the noise mark, Schibsted Grotesk and Martian Mono, and the colour rule (green or blue = signal, red = crack, gold = fix). `src/lib/noise.js` draws the mark and every post picture; the same file lives in the portfolio as `lib/noise.js`, so change both together. The build publishes each post's picture settings at `/signatures.json`; the portfolio copies them so its research cards show the same picture as the blog. Brand files (favicon, icons, nav mark, share image) are in `public/assets/img/brand/`.
+The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The noise mark and the noise pictures belong to the blog only; the portfolio is client-facing and leads with the name and portrait. `src/lib/noise.js` draws the mark and every post picture. Brand files (favicon, icons, nav mark, share image) are in `public/assets/img/brand/`.
 
 ### The card picture
 

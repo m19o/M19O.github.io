@@ -1,6 +1,5 @@
-// m19o noise: the shared drawing code for the logo and for every post picture.
-// The same file lives in both sites (blog: src/lib/noise.js, portfolio: lib/noise.js).
-// Change it in one place, copy it to the other.
+// m19o noise: the drawing code for the logo and for every post picture.
+// The master copy is code/noise.js in the m19o design system.
 //
 // A picture is a fake spectrogram: background noise, one wavy band per section of
 // the post, and a hidden word that shows up as stronger signal. Seeded by a string,
