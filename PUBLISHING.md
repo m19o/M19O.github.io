@@ -43,19 +43,19 @@ write-up.
 
 ## 3. Colour means something
 
-The blog is Giza at night: night ink, limestone text, sandstone gold. The
-diagrams use one accent and two signal colours. Never use them for decoration.
+The blog is a bench of instruments. The site chrome is dark; every post is a
+white paper laid on it, and the diagrams inside a post are printed in paper
+colours. Signal colours are never decoration.
 
 | Colour | Means | Used for |
 |---|---|---|
-| Gold | Normal flow, the thing in focus | The current step, the system working as designed |
-| Red | The attacker, or what goes wrong | Attacker lanes, the broken step, blocked gates |
-| Teal | The fix, or a defence | Guard lanes, verified steps, the safe outcome |
+| Indigo (on paper) / green (on the bench) | Normal flow, the signal | The current step, the system working as designed |
+| Red | The crack: the attacker, or what goes wrong | Attacker lanes, the broken step, blocked gates |
+| Gold | The fix, or a defence | Guard lanes, verified steps, the repair. Gold always means fixed |
 | Amber | Partly, or a warning | "Needs a module", a caveat, an ACL to watch |
 
-Everything else is limestone and grey. Headlines are Unbounded, reading text is
-IBM Plex Sans, code and data are IBM Plex Mono, Arabic is Reem Kufi. Corners are
-square. The mashrabiya lattice is the only ornament.
+Headlines and interface are Schibsted Grotesk, reading text on paper is
+Newsreader, code and readings are Martian Mono. Corners are square.
 
 ## 4. Adding a diagram
 
@@ -228,7 +228,7 @@ Code is part of the evidence, so it gets the same care as diagrams.
 
 - Give long snippets a file name: ` ```python title="agent.py" `.
 - Show a fix as a diff: ` ```diff ` with `+` and `-` lines, or mark lines with `ins={4} del={3}`.
-  Removed lines show red, added lines teal, the same colours as the diagrams.
+  Removed lines show red, added lines gold, the same colours as the diagrams.
 - Point at the line that matters with `{12}` instead of explaining where it is.
 - Shell commands get a terminal frame automatically. Keep the prompt, cut the noise.
 - Never paste real cookies, tokens or keys. Replace them with `<REDACTED>`.
