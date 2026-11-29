@@ -28,8 +28,8 @@ const seams = [
   <div class="txt">
     <p class="inst">Mended in gold</p>
     <h2>Gold means fixed.</h2>
-    <p>In kintsugi, broken pottery is repaired with gold, so the repair is the part you notice. This blog works the same way: every crack I write about comes with the fix that closes it, and fixes are always drawn in gold.</p>
-    <p class="sub">The three seams are the three fixes from the newest post, on keeping an AI agent away from privileged actions:</p>
+    <p>Kintsugi is the Japanese practice of repairing broken pottery with gold, so the repair stays visible. On this site every flaw is shown with its fix, and the fix is drawn in gold.</p>
+    <p class="sub">The numbered seams match the three fixes in the newest post, on keeping an AI agent away from privileged actions:</p>
     <ol>
       {fixes.map(([t, x, id], i) => <li><a href={`${base}#${id}`}><span class="n">{i + 1}</span><span><b>{t}</b><small>{x}</small></span></a></li>)}
     </ol>

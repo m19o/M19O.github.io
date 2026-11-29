@@ -50,7 +50,7 @@ const numbered = !headings.some((h) => /^\s*\d/.test(h.text)) && !/<h[1-4][^>]*>
         <div class:list={['prose', 'reading', { nonum: !numbered }]} data-pagefind-body><Content /></div>
         <footer class="pfoot">
           {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <a class="chip" href={`/tags/${termSlug(t)}/`}>#{t}</a>)}</p>}
-          <p class="author"><b>{SITE.author}</b> is a product security engineer and security researcher. More at <a href={SITE.portfolio}>m19o.com</a>.</p>
+          <p class="author"><b>{SITE.author}</b> is a product security engineer at Microsoft. More about him at <a href={SITE.portfolio}>m19o.com</a>.</p>
           <nav class="pn" aria-label="More posts">
             {older ? <a href={postUrl(older)}><span>Older</span><b>{older.data.title}</b></a> : <span></span>}
             {newer ? <a class="r" href={postUrl(newer)}><span>Newer</span><b>{newer.data.title}</b></a> : <a class="r" href="/"><span>Back to</span><b>The scan</b></a>}

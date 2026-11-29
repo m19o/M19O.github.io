@@ -5,11 +5,12 @@ import { SITE } from '../../lib/site.js';
 import '../../styles/prose.css';
 ---
 <Base title="About" description={`About ${SITE.author} and this blog.`} current="about">
-  <PageHead inst="J1 debug port" title="Start here." />
+  <PageHead inst="J1 debug port" title="About me" />
   <section class="band"><div class="wrap">
     <div class="prose about">
-      <p>I’m Mohamed Magdy AbuMuslim an infosec geek who thrives on breaking and fixing systems. I’ve uncovered CVEs like CVE-2021-24970, specializing in red teaming, web app, Infrastructure pentesting, and Active Directory Security. At Microsoft, I focus on full product security. finding and fixing vulnerabilities while researching the latest attacks and mitigations. A top 75 HackTheBox player worldwide, I speak at Black Hat MEA, RE:Hack, BsidesABQ, and beyond, with certs like OSCP and eCPTXv2 in my arsenal.</p>
-      <p>This blog is the technical side: research write-ups, walkthroughs and notes, drawn as readings from instruments. Talks, services and the full profile are on <a href={SITE.portfolio}>m19o.com</a>.</p>
+      <p>I’m Mohamed Magdy AbuMuslim, a product security engineer at Microsoft. I work on the security of whole products: finding and fixing vulnerabilities, and researching new attacks and their mitigations.</p>
+      <p>I’ve found CVEs including CVE-2021-24970, and I work in red teaming, web application and infrastructure penetration testing, and Active Directory security. I’ve been ranked in the top 75 Hack The Box players worldwide, I hold OSCP and eCPTXv2, and I’ve spoken at Black Hat MEA, RE:Hack, BSides ABQ and other conferences.</p>
+      <p>This blog holds the technical write-ups: research, Hack The Box walkthroughs and notes. Talks and my full profile are on <a href={SITE.portfolio}>m19o.com</a>.</p>
       <div class="cta"><a class="btn" href={SITE.portfolio}>Visit m19o.com</a><a class="btn quiet" href={SITE.github}>GitHub</a><a class="btn quiet" href={SITE.twitter}>X</a><a class="btn quiet" href="/feed.xml">RSS</a></div>
     </div>
   </div></section>

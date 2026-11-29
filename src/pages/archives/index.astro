@@ -8,7 +8,7 @@ const posts = await allPosts();
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 ---
 <Base title="The deck" description="Every post on m19o, as punched cards and by year." current="deck">
-  <PageHead inst="Deck" title="Every post, one card each." lede={`${posts.length} posts since ${years[years.length - 1]}. Filter and shuffle the deck, or read the plain list by year below.`} />
+  <PageHead inst="Deck" title="All posts" lede={`${posts.length} posts since ${years[years.length - 1]}. Filter and shuffle the cards, or read the list by year below.`} />
   <section class="band"><div class="wrap"><Deck posts={posts} /></div></section>
   <section class="band log" aria-labelledby="log-h"><div class="wrap">
     <p class="inst">Logbook</p>

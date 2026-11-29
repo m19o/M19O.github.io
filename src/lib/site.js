@@ -4,7 +4,7 @@ export const SITE = {
   titleAr: 'أبومُسْلِم',
   fullTitle: 'm19o - أبومُسْلِم',
   tagline: 'Hacker and security researcher',
-  description: 'Security research from Egypt: attacks taken apart, defences put under load, and the hard ideas drawn so anyone can follow them.',
+  description: 'Security research by Mohamed AbuMuslim on AI agents, AI browsers, cloud and Active Directory, with diagrams of how each attack and each fix works.',
   author: 'Mohamed Magdy AbuMuslim',
   email: 'MohamedMagdyAbuMuslim@gmail.com',
   github: 'https://github.com/m19o',

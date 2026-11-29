@@ -12,7 +12,6 @@ const posts = await allPosts();
 const latest = posts.slice(0, 3);
 const meta = posts.find((p) => /meta-ai-agent/i.test(p.id));
 const label = (t: string) => (t === 'HackTheBox' ? 'Hack The Box' : t);
-const topicCount = new Set(posts.map(topicOf)).size;
 ---
 <Base current="home">
   <Scan />
@@ -21,7 +20,7 @@ const topicCount = new Set(posts.map(topicOf)).size;
   <section id="signals" class="band" aria-labelledby="sg-h">
     <div class="wrap">
       <p class="inst">Signals</p>
-      <div class="head"><h2 id="sg-h">Latest posts</h2><p>Every post gets a signature: noise with the year it was written hidden inside, drawn from the post's own name.</p></div>
+      <div class="head"><h2 id="sg-h">Latest posts</h2><p>Each card's image is generated from the post's title, with the year it was written hidden in the noise.</p></div>
       <div class="sgrid">
         {latest.map((p) => (
           <a class="card" href={postUrl(p)}>
@@ -40,7 +39,7 @@ const topicCount = new Set(posts.map(topicOf)).size;
   <section id="survey" class="band" aria-labelledby="sv-h">
     <div class="wrap">
       <p class="inst">Survey</p>
-      <div class="head"><h2 id="sv-h">{topicCount} kinds of system charted. One corner still dark.</h2><p>Click an island to deal its posts from the deck below. The hatched water is where the next posts come from.</p></div>
+      <div class="head"><h2 id="sv-h">Posts by topic</h2><p>Click an island to show its posts in the deck below. The hatched corner stands for topics I haven't written about yet.</p></div>
       <Survey posts={posts} />
     </div>
   </section>
@@ -48,7 +47,7 @@ const topicCount = new Set(posts.map(topicOf)).size;
   <section id="deck" class="band" aria-labelledby="dk-h">
     <div class="wrap">
       <p class="inst">Deck</p>
-      <div class="head"><h2 id="dk-h">All {posts.length} posts, one card each.</h2><p>The holes are the title in real IBM punched-card code. Filter by topic or shuffle the deck.</p></div>
+      <div class="head"><h2 id="dk-h">All {posts.length} posts</h2><p>The holes in each card spell the post's title in IBM punched-card code. Filter by topic or shuffle the deck.</p></div>
       <Deck posts={posts} limit={8} />
     </div>
   </section>
