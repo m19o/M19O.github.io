@@ -38,6 +38,16 @@ with ` ```diff ` or `ins={4} del={3}`. Line numbers: `showLineNumbers`.
 
 **Mermaid.** ` ```mermaid ` blocks are drawn in the browser in the blog's colours.
 
+### The card picture
+
+Each post's card on the homepage gets a noise picture built from the post: a word hidden in the noise, colours by topic, one wavy band per section, and denser noise for longer posts. The word is picked automatically; to choose it yourself, add a line to the post's front matter:
+
+```yaml
+signature: AUTHZ
+```
+
+Keep it short (up to 10 characters).
+
 ## Run it
 
 ```sh

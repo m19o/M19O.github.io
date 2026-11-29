@@ -1,18 +1,32 @@
 ---
-// A post's signature: a spectrogram of seeded noise with the post's year hidden in it.
-// Drawn in the browser from the post's slug, so every post gets its own and they never change.
-const { seed, label, class: cls = '', width = 480, height = 160 } = Astro.props;
+// A post's signature: a spectrogram drawn from the post itself.
+// The hidden word comes from the post, the colours from its topic, one wavy band per section,
+// and longer posts get denser noise. Seeded by the post's name, so it never changes.
+import { signatureOf } from '../lib/posts.js';
+const { post, class: cls = '', width = 480, height = 160 } = Astro.props;
+const s = signatureOf(post);
 ---
-<canvas class:list={['sig', cls]} width={width} height={height} data-seed={seed} data-label={label} aria-hidden="true"></canvas>
+<canvas
+  class:list={['sig', cls]} width={width} height={height} aria-hidden="true"
+  data-seed={post.id} data-word={s.word} data-year={s.year} data-topic={s.topic} data-bands={s.bands} data-density={s.density}
+></canvas>
 
 <script>
-  const STOPS = [[0, 18, 14, 46], [0.3, 46, 32, 120], [0.55, 24, 128, 150], [0.8, 140, 214, 110], [1, 246, 224, 94]];
-  function cmap(v: number) {
-    for (let i = 1; i < STOPS.length; i++) if (v <= STOPS[i][0]) {
-      const a = STOPS[i - 1], b = STOPS[i], t = (v - a[0]) / (b[0] - a[0]);
+  // One colour scale per topic, dark to bright
+  const MAPS: Record<string, number[][]> = {
+    'AI security': [[0, 18, 14, 46], [0.3, 46, 32, 120], [0.55, 24, 128, 150], [0.8, 140, 214, 110], [1, 246, 224, 94]],
+    HackTheBox: [[0, 6, 14, 10], [0.35, 10, 60, 34], [0.65, 40, 170, 90], [0.88, 125, 255, 179], [1, 235, 255, 240]],
+    CTF: [[0, 16, 8, 26], [0.35, 70, 20, 90], [0.65, 170, 50, 140], [0.88, 255, 120, 150], [1, 255, 225, 220]],
+    'Active Directory': [[0, 6, 12, 30], [0.35, 18, 40, 100], [0.65, 40, 110, 200], [0.88, 120, 200, 255], [1, 230, 245, 255]],
+    Research: [[0, 20, 10, 8], [0.35, 80, 30, 20], [0.65, 190, 90, 40], [0.88, 243, 190, 90], [1, 255, 240, 200]],
+  };
+  const DEFAULT = MAPS['AI security'];
+  function cmap(stops: number[][], v: number) {
+    for (let i = 1; i < stops.length; i++) if (v <= stops[i][0]) {
+      const a = stops[i - 1], b = stops[i], t = (v - a[0]) / (b[0] - a[0]);
       return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t];
     }
-    return STOPS[STOPS.length - 1].slice(1);
+    return stops[stops.length - 1].slice(1);
   }
   function rng(str: string) {
     let h = 1779033703 ^ str.length;
@@ -20,25 +34,37 @@ const { seed, label, class: cls = '', width = 480, height = 160 } = Astro.props;
     return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
   }
   function draw(cv: HTMLCanvasElement) {
-    const W = cv.width, H = cv.height, r = rng(cv.dataset.seed || 'm19o');
+    const d = cv.dataset, W = cv.width, H = cv.height, r = rng(d.seed || 'm19o');
+    const stops = MAPS[d.topic || ''] || DEFAULT;
+    const bands = +(d.bands || 2), density = +(d.density || 1);
+    // The hidden word, sized to fit
     const m = document.createElement('canvas'); m.width = W; m.height = H;
     const mc = m.getContext('2d')!;
-    mc.fillStyle = '#fff'; mc.font = `800 ${Math.round(H * 0.4)}px "Schibsted Grotesk", sans-serif`; mc.textAlign = 'right'; mc.textBaseline = 'middle';
-    mc.fillText(cv.dataset.label || '', W - H * 0.22, H / 2 + H * 0.03);
+    let size = H * 0.42;
+    mc.font = `800 ${size}px "Schibsted Grotesk", sans-serif`;
+    const maxW = W * 0.62;
+    const tw = mc.measureText(d.word || '').width;
+    if (tw > maxW) { size *= maxW / tw; mc.font = `800 ${size}px "Schibsted Grotesk", sans-serif`; }
+    mc.fillStyle = '#fff'; mc.textAlign = 'right'; mc.textBaseline = 'middle';
+    mc.fillText(d.word || '', W - H * 0.2, H / 2 + H * 0.03);
     const mk = mc.getImageData(0, 0, W, H).data;
-    const tracks = [H * (0.12 + r() * 0.62), H * (0.12 + r() * 0.62), H * (0.12 + r() * 0.62)];
-    const ph = r() * 6;
+    // One band per section of the post
+    const tracks = Array.from({ length: bands }, (_, i) => ({ f: H * (0.1 + (0.75 * (i + 0.5)) / bands + (r() - 0.5) * 0.08), p: r() * 6, a: 4 + r() * 8 }));
     const ctx = cv.getContext('2d')!, img = ctx.createImageData(W, H);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      let s = -Math.log(1 - r() * 0.999) * 0.16 + 0.3 * Math.exp(-(H - y) / (H / 4));
-      for (const f of tracks) if (Math.abs(y - (H - f - 8 * Math.sin(x / (30 + f) + ph))) < 1.2) s += 0.22;
+      let s = -Math.log(1 - r() * 0.999) * 0.12 * density + 0.3 * Math.exp(-(H - y) / (H / 4));
+      for (const t of tracks) if (Math.abs(y - (H - t.f - t.a * Math.sin(x / (28 + t.f * 0.3) + t.p))) < 1.2) s += 0.24;
       const k = (y * W + x) * 4;
       s += (mk[k] / 255) * 0.75 * (0.6 + 0.6 * r());
       const v = Math.min(1, Math.log1p(s * 4) / Math.log1p(5));
-      const [R, G, B] = cmap(v);
+      const [R, G, B] = cmap(stops, v);
       img.data[k] = R; img.data[k + 1] = G; img.data[k + 2] = B; img.data[k + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
+    // The year, small in the corner, like a reading's timestamp
+    ctx.font = `400 ${Math.round(H * 0.085)}px "Martian Mono", monospace`;
+    ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(d.year || '', H * 0.08, H * 0.08);
   }
   const todo = [...document.querySelectorAll<HTMLCanvasElement>('canvas.sig:not([data-done])')];
   todo.forEach((c) => c.setAttribute('data-done', ''));

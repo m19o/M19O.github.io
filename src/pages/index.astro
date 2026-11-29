@@ -24,7 +24,7 @@ const label = (t: string) => (t === 'HackTheBox' ? 'Hack The Box' : t);
       <div class="sgrid">
         {latest.map((p) => (
           <a class="card" href={postUrl(p)}>
-            <Signature seed={p.id} label={String(p.data.date.getFullYear())} />
+            <Signature post={p} />
             <span class="bd">
               <span class="meta"><span>{label(topicOf(p))}</span><time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time><span>{readingMinutes(p)} min</span></span>
               <span class="t">{p.data.title}</span>
