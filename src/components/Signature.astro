@@ -1,7 +1,7 @@
 ---
-// A post's signature: a spectrogram drawn from the post itself.
-// The hidden word comes from the post, the colours from its topic, one wavy band per section,
-// and longer posts get denser noise. Seeded by the post's name, so it never changes.
+// A post's picture: a voiceprint drawn from the post itself.
+// One phrase per pair of sections, the post's word hidden as horizontal lines, colours by topic,
+// and longer posts get more background hiss. Seeded by the post's slug, so it never changes.
 import { signatureOf } from '../lib/posts.js';
 const { post, class: cls = '', width = 480, height = 160 } = Astro.props;
 const s = signatureOf(post);

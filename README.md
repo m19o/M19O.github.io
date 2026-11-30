@@ -44,7 +44,7 @@ The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (gre
 
 ### The card picture
 
-Each post's card on the homepage gets a noise picture built from the post: a word hidden in the noise, colours by topic, one wavy band per section, and denser noise for longer posts. The word is picked automatically; to choose it yourself, add a line to the post's front matter:
+Each post's card on the homepage gets a picture built from the post: a voiceprint (a spectrogram of a made-up recording) with one phrase per pair of sections, the post's word hidden in it as horizontal lines, colours by topic, and more background hiss for longer posts. The word is picked automatically; to choose it yourself, add a line to the post's front matter:
 
 ```yaml
 signature: AUTHZ
