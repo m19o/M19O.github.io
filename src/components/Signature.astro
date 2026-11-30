@@ -1,21 +1,21 @@
 ---
-// A post's picture: a voiceprint drawn from the post itself.
-// One phrase per pair of sections, the post's word hidden as horizontal lines, colours by topic,
-// and longer posts get more background hiss. Seeded by the post's slug, so it never changes.
+// A post's picture: the post drawn as a small circuit board.
+// Its word and year on the main chip, one trace per pair of sections, more small parts for
+// longer posts, solder mask colour by topic. Seeded by the post's slug, so it never changes.
 import { signatureOf } from '../lib/posts.js';
 const { post, class: cls = '', width = 480, height = 160 } = Astro.props;
 const s = signatureOf(post);
 ---
 <canvas
-  class:list={['sig', cls]} data-noise width={width} height={height} aria-hidden="true"
+  class:list={['sig', cls]} data-board width={width} height={height} aria-hidden="true"
   data-seed={post.id} data-word={s.word} data-year={s.year} data-topic={s.topic} data-bands={s.bands} data-density={s.density}
 ></canvas>
 
 <script>
-  import { drawAll } from '../lib/noise.js';
+  import { drawAll } from '../lib/board.js';
   drawAll('canvas.sig');
 </script>
 
 <style>
-  .sig { display: block; width: 100%; height: auto; background: #120e2e; }
+  .sig { display: block; width: 100%; height: auto; background: #0a4a32; }
 </style>

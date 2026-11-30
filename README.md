@@ -40,11 +40,11 @@ with ` ```diff ` or `ins={4} del={3}`. Line numbers: `showLineNumbers`.
 
 ### The identity
 
-The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The logo is Mohamed's vector portrait (`public/assets/img/brand/logo.png`), the same one the portfolio uses as its icon. The noise pictures on post cards belong to the blog only; `src/lib/noise.js` draws them. Brand files (logo, favicon, icons, share image) are in `public/assets/img/brand/`.
+The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The logo is Mohamed's vector portrait (`public/assets/img/brand/logo.png`), the same one the portfolio uses as its icon. The board pictures on post cards belong to the blog only; `src/lib/board.js` draws them. Brand files (logo, favicon, icons, share image) are in `public/assets/img/brand/`.
 
 ### The card picture
 
-Each post's card on the homepage gets a picture built from the post: a voiceprint (a spectrogram of a made-up recording) with one phrase per pair of sections, the post's word hidden in it as horizontal lines, colours by topic, and more background hiss for longer posts. The word is picked automatically; to choose it yourself, add a line to the post's front matter:
+Each post's card on the homepage gets a picture built from the post: a small circuit board with the post's word and year printed on the main chip, one trace per pair of sections, more small parts for longer posts, and a solder mask colour by topic (green for AI security, blue for Active Directory, red for research, purple for CTFs, black for Hack The Box). The word is picked automatically; to choose it yourself, add a line to the post's front matter:
 
 ```yaml
 signature: AUTHZ
