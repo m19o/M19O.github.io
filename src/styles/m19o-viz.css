@@ -222,3 +222,132 @@ html[data-mode="dark"] .vz-b-main { color: #090a12 !important; }
 
 /* Diagram frames on the dark bench */
 html[data-mode] .vz { font-family: "Schibsted Grotesk", system-ui, sans-serif; border-color: var(--vz-line); }
+
+/* ---------- shared bits for the newer types ---------- */
+.vz-s-warn { stroke: var(--vz-warn); } .vz-f-warn { fill: var(--vz-warn); }
+.vz-hint { margin-top: 10px !important; font-family: var(--vz-mono); font-size: 11.5px; color: var(--vz-faint); }
+
+/* ---------- map ---------- */
+.vz-mapstage { padding: 8px 0 4px; }
+.vz-map { display: block; }
+.vz-zone { fill: none; stroke-width: 1; stroke-dasharray: 5 4; }
+.vz-zone-acc { stroke: var(--vz-line2); } .vz-zone-bad { stroke: var(--vz-bad); } .vz-zone-ok { stroke: var(--vz-ok); } .vz-zone-warn { stroke: var(--vz-warn); }
+.vz-zone-t { font-family: var(--vz-mono); font-size: 10.5px; fill: var(--vz-muted); }
+.vz-zone-t-bad { fill: var(--vz-bad); } .vz-zone-t-ok { fill: var(--vz-ok); } .vz-zone-t-warn { fill: var(--vz-warn); }
+.vz-edge { fill: none; stroke-width: 1.6; transition: stroke .3s; }
+.vz-edge.vz-s-dim { stroke-dasharray: 3 4; }
+.vz-edge.vz-cut { stroke-dasharray: 6 5; opacity: .85; }
+.vz-elab { font-family: var(--vz-mono); font-size: 10.5px; fill: var(--vz-muted); paint-order: stroke; stroke: var(--vz-bg); stroke-width: 4px; stroke-linejoin: round; }
+.vz-elab-bad { fill: var(--vz-bad); } .vz-elab-ok { fill: var(--vz-ok); } .vz-elab-dim { fill: var(--vz-faint); }
+.vz-cutx circle { fill: var(--vz-bg); stroke: var(--vz-bad); stroke-width: 1.5; }
+.vz-cutx path { stroke: var(--vz-bad); stroke-width: 1.8; stroke-linecap: round; }
+.vz-mnode { cursor: pointer; outline: none; }
+.vz-mnode rect { fill: var(--vz-panel); stroke: var(--vz-line2); stroke-width: 1.2; transition: stroke .25s, fill .25s; }
+.vz-mn-bad rect { stroke: var(--vz-bad); fill: var(--vz-bads); }
+.vz-mn-ok rect { stroke: var(--vz-ok); fill: var(--vz-oks); }
+.vz-mn-warn rect { stroke: var(--vz-warn); fill: var(--vz-warns); }
+.vz-mn-dim { opacity: .45; }
+.vz-mnode:hover rect, .vz-mnode:focus-visible rect { stroke: var(--vz-acc); }
+.vz-mnode.vz-on rect { stroke: var(--vz-acc); stroke-width: 2.2; }
+.vz-mn-t { font-size: 13px; font-weight: 600; fill: var(--vz-ink); }
+.vz-mn-s { font-family: var(--vz-mono); font-size: 10px; fill: var(--vz-muted); }
+
+/* ---------- stack ---------- */
+.vz-stackbox { padding: 14px 18px 16px; }
+.vz-stack-l { font-family: var(--vz-mono); font-size: 11.5px; color: var(--vz-muted); margin-bottom: 10px !important; }
+.vz-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vz-layer { animation: vz-drop .4s ease both; }
+@keyframes vz-drop { from { opacity: 0; transform: translateY(-6px); } }
+.vz-ly-b { width: 100%; display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; text-align: left; padding: 10px 12px; border: 1px solid var(--vz-line2); border-left-width: 1px; border-radius: 2px; background: var(--vz-panel); }
+.vz-ly-b[aria-pressed="true"] { outline: 2px solid var(--vz-acc); outline-offset: 1px; }
+.vz-ly-src { font-family: var(--vz-mono); font-size: 11px; color: var(--vz-muted); }
+.vz-ly-n { font-weight: 600; font-size: 14.5px; }
+.vz-ly-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.vz-ly-tags > span { font-family: var(--vz-mono); font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--vz-line2); color: var(--vz-muted); white-space: nowrap; }
+.vz-ly-bad .vz-ly-b { border-color: var(--vz-bad); background: var(--vz-bads); }
+.vz-ly-bad .vz-ly-trust { color: var(--vz-bad); border-color: var(--vz-bad); }
+.vz-ly-ok .vz-ly-trust { color: var(--vz-ok); border-color: var(--vz-ok); }
+.vz-ly-acc .vz-ly-trust { color: var(--vz-acc); border-color: var(--vz-acc); }
+.vz-ly-hid { color: var(--vz-bad) !important; border-style: dashed !important; border-color: var(--vz-bad) !important; }
+.vz-fenced .vz-ly-b { border-style: dashed; border-color: var(--vz-ok); background: var(--vz-panel); }
+.vz-ly-fence { color: var(--vz-ok) !important; border-color: var(--vz-ok) !important; }
+.vz-gone .vz-ly-b { opacity: .45; border-style: dashed; background: none; }
+.vz-gone .vz-ly-n { text-decoration: line-through; }
+@container (max-width: 600px) {
+  .vz-ly-b { grid-template-columns: minmax(0, 1fr); }
+  .vz-ly-tags { justify-content: flex-start; }
+}
+
+/* ---------- window ---------- */
+.vz-winbox { padding: 26px 18px 12px; }
+.vz-strip { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; height: 34px; }
+.vz-cell { border-radius: 1px; background: var(--vz-line); transition: opacity .2s, background .2s; }
+.vz-cell-text { background: var(--vz-line2); }
+.vz-cell-fill { background: var(--vz-line); }
+.vz-cell-inj { background: var(--vz-bad); }
+.vz-unseen { opacity: .45; }
+.vz-caught { box-shadow: 0 0 0 2px var(--vz-bg), 0 0 0 3px var(--vz-ok); }
+.vz-missed { opacity: 1; animation: vz-blink 1s ease 2; }
+@keyframes vz-blink { 50% { opacity: .35; } }
+.vz-lens { position: absolute; left: -3px; top: -6px; bottom: -6px; border: 2px solid var(--vz-acc); border-radius: 3px; pointer-events: none; }
+.vz-lens span { position: absolute; left: 0; bottom: 100%; margin-bottom: 4px; font-family: var(--vz-mono); font-size: 10.5px; color: var(--vz-acc); white-space: nowrap; }
+.vz-win-axis { position: relative; height: 20px; margin-top: 8px; }
+.vz-win-axis span { position: absolute; transform: translateX(-50%); font-family: var(--vz-mono); font-size: 10.5px; color: var(--vz-muted); white-space: nowrap; }
+.vz-win-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; font-size: 12.5px; color: var(--vz-muted); }
+.vz-k { display: inline-block; width: 12px; height: 12px; border-radius: 1px; margin-left: 6px; }
+.vz-k:first-child { margin-left: 0; }
+.vz-k-text { background: var(--vz-line2); } .vz-k-fill { background: var(--vz-line); border: 1px solid var(--vz-line2); } .vz-k-inj { background: var(--vz-bad); }
+
+/* ---------- anatomy ---------- */
+.vz-anat { display: flex; flex-wrap: wrap; gap: 4px 2px; padding: 22px 18px 18px; font-family: var(--vz-mono); }
+.vz-seg { padding: 6px 7px 8px; border: 0; border-bottom: 3px solid var(--vz-line2); border-radius: 2px 2px 0 0; background: var(--vz-panel); font-family: var(--vz-mono) !important; font-size: 15px !important; color: var(--vz-ink) !important; transition: background .2s, border-color .2s; }
+.vz-seg-acc { border-bottom-color: var(--vz-acc); } .vz-seg-bad { border-bottom-color: var(--vz-bad); } .vz-seg-ok { border-bottom-color: var(--vz-ok); } .vz-seg-warn { border-bottom-color: var(--vz-warn); }
+.vz-seg[aria-pressed="true"] { background: var(--vz-accs); outline: 1px solid var(--vz-acc); }
+.vz-seg-bad[aria-pressed="true"] { background: var(--vz-bads); outline-color: var(--vz-bad); }
+.vz-seg-ok[aria-pressed="true"] { background: var(--vz-oks); outline-color: var(--vz-ok); }
+.vz-seg-warn[aria-pressed="true"] { background: var(--vz-warns); outline-color: var(--vz-warn); }
+.vz-detail .vz-h code { font-size: .92em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vz-layer, .vz-missed { animation: none; }
+}
+
+/* map, second pass: text wraps inside boxes; short edges get numbered labels */
+.vz-mn-box { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 8px; text-align: center; overflow: hidden; }
+.vz-mn-box .vz-mn-t { font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.15; color: var(--vz-ink); }
+.vz-mn-box .vz-mn-s { font-family: var(--vz-mono); font-size: 9.5px; line-height: 1.25; color: var(--vz-muted); }
+.vz-pill-warn { fill: var(--vz-warn); }
+.vz-enum circle { fill: var(--vz-bg); stroke-width: 1.4; }
+.vz-enum text { font-family: var(--vz-mono); font-size: 10px; font-weight: 600; }
+.vz-enum-acc circle { stroke: var(--vz-acc); } .vz-enum-acc text { fill: var(--vz-acc); }
+.vz-enum-bad circle { stroke: var(--vz-bad); } .vz-enum-bad text { fill: var(--vz-bad); }
+.vz-enum-ok circle { stroke: var(--vz-ok); } .vz-enum-ok text { fill: var(--vz-ok); }
+.vz-enum-warn circle { stroke: var(--vz-warn); } .vz-enum-warn text { fill: var(--vz-warn); }
+.vz-enum-dim circle { stroke: var(--vz-line2); } .vz-enum-dim text { fill: var(--vz-faint); }
+.vz-mapkey { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 0; padding: 2px 18px 12px; font-family: var(--vz-mono); font-size: 11.5px; }
+.vz-mapkey li { display: flex; align-items: center; gap: 6px; }
+.vz-mapkey span { display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1.4px solid currentColor; border-radius: 50%; font-size: 10px; font-weight: 600; }
+.vz-mapkey[hidden] { display: none; }
+/* pipeline: a step that happened but shouldn't have */
+.vz-g-bad { border-color: var(--vz-bad) !important; background: var(--vz-bads) !important; }
+.vz-g-bad .vz-gi { background: var(--vz-bad) !important; }
+.vz-g-bad .vz-gr { color: var(--vz-bad) !important; }
+
+/* sequence: lane names wrap inside their boxes, so the diagram fits phones */
+.vz-lane-box { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 4px; text-align: center; font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.1; color: var(--vz-ink); overflow: hidden; }
+.vz-lane-box.vz-lane-t-attacker { color: var(--vz-bad); }
+.vz-lane-box.vz-lane-t-user { color: var(--vz-acc); }
+.vz-lane-box.vz-lane-t-guard { color: var(--vz-ok); }
+.vz-lane-box.vz-lane-sm { font-size: 11px; }
+.vz-lab-sm { font-size: 10px; stroke-width: 4px; }
+
+/* matrix on narrow screens: each row becomes a small card */
+@container (max-width: 560px) {
+  .vz-table, .vz-table tbody, .vz-table tr, .vz-table th, .vz-table td { display: block; width: 100%; }
+  .vz-table thead { display: none; }
+  .vz-table tr { padding: 12px 16px; border-bottom: 1px solid var(--vz-line); }
+  .vz-table th[scope="row"] { padding: 0 0 6px; border: 0; background: none; }
+  .vz-table td { padding: 4px 0; border: 0; }
+  .vz-table td::before { content: attr(data-label); display: block; font-family: var(--vz-mono); font-size: 10.5px; color: var(--vz-faint); }
+  .vz-table code { word-break: normal; overflow-wrap: anywhere; }
+}

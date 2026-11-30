@@ -84,6 +84,8 @@ Text fields accept `` `code` `` and `**bold**`.
 
 ## 5. The diagram types
 
+Every type is shown live, with its data, at `/figures/` on the site.
+
 ### `glance`: the facts of a finding
 
 ```yaml
@@ -220,6 +222,88 @@ decode:
   type: bytes
   text: "HELLO"          # or codes: [72, 69, 76, 76, 79]
 ```
+
+### `map`: a system as zones, boxes and arrows
+
+For trust boundaries, data paths and logging pipelines. Place boxes on a grid
+with `col` and `row`; zones draw a dashed outline around their boxes. Each tab
+(`modes`) recolours boxes and arrows: `tone`, `dim`, a `note` pill under a box,
+or `cut: true` to cross out an arrow. Arrow labels that don't fit are numbered
+with a key underneath. On phones the grid turns on its side.
+
+```yaml
+flow:
+  type: map
+  zones:
+    - { id: src, name: "Sources" }
+  nodes:
+    - { id: api, name: "AWS API calls", sub: "users, roles", zone: src, col: 0, row: 0, text: "Shown when clicked." }
+    - { id: ct, name: "CloudTrail", col: 1, row: 0 }
+  edges:
+    - { from: api, to: ct, label: "events" }
+  modes:
+    - { name: "How it records", text: "What this view shows." }
+    - name: "What breaks"
+      tone: bad
+      nodes:
+        ct: { tone: bad, note: "DeleteTrail", text: "Replaces the box's text in this tab." }
+      edges:
+        "api>ct": { cut: true }
+```
+
+### `stack`: what a model reads
+
+Layers of a model's context, top to bottom. `trust` is `trusted`, `untrusted`
+or `user`. `hidden: true` marks a layer the user can't see, `fenced: true` one a
+fix passes as quoted data, `gone: true` one a fix leaves out.
+
+```yaml
+context:
+  type: stack
+  label: "Model context, top to bottom"
+  modes:
+    - name: "As found"
+      tone: bad
+      layers:
+        - { name: "Summary template", source: "Comet", trust: trusted, text: "…" }
+        - { name: "Highlighted text", source: "The page", trust: untrusted, hidden: true, text: "…" }
+```
+
+### `window`: a scanner that reads part of the input
+
+A strip of cells with the part a scanner reads boxed. `kind` is `text`,
+`fill` or `inj` (the instruction). Say in the caption if the limit is
+illustrative.
+
+```yaml
+flood:
+  type: window
+  limit: 40
+  scannerLabel: "Classifier reads"
+  limitLabel: "token limit"
+  modes:
+    - name: "Flooded email"
+      units: [{ n: 6, kind: text }, { n: 72, kind: fill }, { n: 4, kind: inj }]
+      result: { tone: bad, title: "Missed", text: "…" }
+```
+
+### `anatomy`: a string, part by part
+
+A filter, path, header or token split into clickable parts. Several
+`examples` become tabs.
+
+```yaml
+filter:
+  type: anatomy
+  examples:
+    - name: "Group filter"
+      parts:
+        - { t: "(&", tone: warn, label: "AND", text: "Every condition inside must match." }
+        - { t: "(objectclass=group)", label: "Kind of object", text: "…" }
+```
+
+`pipeline` paths can also use `result: bad` for a step that happened but
+shouldn't have (shown red, without stopping the run).
 
 ## 6. Code blocks
 

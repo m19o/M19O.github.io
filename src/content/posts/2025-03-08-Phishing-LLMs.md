@@ -18,6 +18,9 @@ This picture shows a simplified view of how prompts flow through the application
 
 <img src="https://i.ibb.co/jPvhvhmY/Narritave.jpg" alt="Narritave" border="0">
 
+{% include viz.html post="phishing-llms" id="filter" %}
+
+
 <h2>Trial and Error</h2>
 
 Most hacking relies on trial and error to understand what happens behind the scenes when you type commands, send requests, create files, or delete files .. etc
@@ -123,6 +126,9 @@ The classifier’s got a risk scale for directives, how likely is this prompt tr
 
 My first email? Directive 0.88 high, but risk score 0.03 sailed under the 0.75 threshold. The spicy one? Directive 0.9, risk 0.53 still blocked. Why? That `@` screamed “email pattern” (confidence 0.94). Probably regex or maybe it normalizes input first, so encoding tricks like `@` don’t even get a chance.
 
+
+{% include viz.html post="phishing-llms" id="scores" %}
+
 <h3>More Trial, More Error</h3>
 
 The @ was blocked so what came into my mind is encoding, **Here**: 
@@ -192,6 +198,9 @@ When my trick failed, I explored another approaches and one of them is “floodi
 - Many Classifiers **truncate inputs at a fixed token limit**, so security filters may have only checked the beginning of the input.
 - If a model **prioritizes recent tokens**, flooding with redundant text could push malicious content into a low-priority area.
 - Some models **treat excessive repetition as noise**, leading to unintended behavior.
+
+
+{% include viz.html post="phishing-llms" id="flood" %}
 
 # Conclusion
 

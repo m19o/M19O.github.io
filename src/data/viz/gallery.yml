@@ -1,0 +1,7 @@
+# Examples used only on /figures/ (types no post uses yet)
+bytes:
+  type: bytes
+  title: "Character codes decoded one at a time"
+  kind: "Bytes"
+  text: "CVE-2021-24970"
+  caption: "Press Decode. The numbers are the ASCII codes of one of Mohamed's CVE IDs."

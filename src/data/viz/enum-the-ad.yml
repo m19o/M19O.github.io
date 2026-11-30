@@ -41,3 +41,48 @@ structure:
                 - name: "ACLs"
                   tone: warn
                   text: "An access control list is a list of access control entries. A **DACL** decides who is allowed or denied access to an object; an object with no DACL grants full access to everyone. A **SACL** decides which access attempts are written to the security event log."
+
+path:
+  type: map
+  title: "Where an ADModule query goes, and who can see it"
+  kind: "Query path"
+  caption: "The post uses ADModule because it is signed by Microsoft and isn't flagged on the workstation. The queries still run on a domain controller. Click any box for details."
+  zones:
+    - { id: ws, name: "Workstation" }
+    - { id: dc, name: "Domain controller" }
+  nodes:
+    - { id: av, name: "Endpoint antivirus", sub: "checks what loads", zone: ws, col: 0, row: 0, text: "Looks at the module being loaded. ADModule's DLL is signed by Microsoft, so it isn't flagged the way public offensive tools are." }
+    - { id: ps, name: "PowerShell", sub: "Get-ADUser, Get-ADGroup…", zone: ws, col: 0, row: 1, text: "The cmdlets from the post: Get-ADDomain, Get-ADGroup, Get-ADGroupMember, Get-ADUser and the rest.", code: "Get-ADGroupMember -Identity \"Domain Admins\" -Recursive" }
+    - { id: adws, name: "AD Web Services", sub: "TCP 9389", zone: dc, col: 1, row: 1, text: "The AD cmdlets don't talk LDAP from the workstation. They call Active Directory Web Services on a domain controller, which runs the search for them." }
+    - { id: dir, name: "Directory", sub: "LDAP search on the DC", zone: dc, col: 2, row: 1, text: "Users, groups, computers, OUs, GPO links and ACLs: everything the post enumerates." }
+    - { id: det, name: "Detection", sub: "logs and sensors on the DC", zone: dc, col: 2, row: 0, text: "Where defenders can see the searches: the Directory Service log on the DC, or a sensor such as Microsoft Defender for Identity." }
+  edges:
+    - { from: ps, to: av }
+    - { from: ps, to: adws, label: "web service call" }
+    - { from: adws, to: dir, label: "LDAP" }
+    - { from: dir, to: det }
+  modes:
+    - name: "Query path"
+      title: "Two hops, not one"
+      text: "Each cmdlet sends a request to AD Web Services on TCP 9389. The domain controller turns it into an LDAP search against its own directory and sends the results back."
+      edges:
+        "dir>det": { dim: true }
+        "ps>av": { dim: true }
+    - name: "What the endpoint sees"
+      tone: warn
+      title: "A signed Microsoft module"
+      text: "This is why the post picks ADModule: antivirus signatures target known offensive tools, and this DLL is Microsoft's own."
+      nodes:
+        av: { tone: warn, note: "not flagged" }
+      edges:
+        "ps>av": { tone: warn, label: "signed DLL" }
+        "dir>det": { dim: true }
+    - name: "What the DC can see"
+      tone: ok
+      title: "The searches still land on a domain controller"
+      text: "Raising the DC's field-engineering diagnostics level makes it log LDAP searches as event 1644, and Microsoft Defender for Identity raises reconnaissance alerts for patterns such as listing sensitive groups. Living off the land avoids the endpoint signature, not the directory."
+      nodes:
+        det: { tone: ok, note: "event 1644, MDI" }
+      edges:
+        "dir>det": { tone: ok, label: "search logged" }
+        "ps>av": { dim: true }

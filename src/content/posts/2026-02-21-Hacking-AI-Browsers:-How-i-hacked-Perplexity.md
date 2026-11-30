@@ -80,6 +80,9 @@ I tried to influence the summarizer to say my name by translating ASCII and othe
 
 So I asked myself: what happens if I force **"visible content"** to become a value I assign?
 
+
+{% include viz.html post="perplexity" id="context" %}
+
 ### 1st finding: Summary template injection via "visible content"
 
 As you see in the screenshot below, I set the value to **"HELLO"**. While summarizing the PDF, it took my assigned value and ignored what it was supposed to do.
@@ -210,6 +213,9 @@ Imagine a chatbot summarizes a document, an email thread, or even your chat hist
 - The chatbot (or its UI) renders the markdown.
 - Rendering triggers an **automatic** fetch to an attacker-controlled server.
 - That single fetch becomes a **data-leak + tracking channel**.
+
+
+{% include viz.html post="perplexity" id="boundary" %}
 
 ## Disclosure
 

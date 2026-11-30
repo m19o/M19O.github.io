@@ -29,6 +29,9 @@ Since logging is one of our enemies in red team operations, I decided to do my r
 
 AWS CloudTrail is an AWS service that helps you enable operational and risk auditing, governance, and compliance of your AWS account. Actions taken by a user, role, or an AWS service are recorded as events in CloudTrail.
 
+
+{% include viz.html post="cloudtrail" id="flow" %}
+
 # Service-link Channels
 
 ## Enumeration :
@@ -121,6 +124,9 @@ curl -i -s -k -X $'PUT' \
 ```
 
 ---
+
+
+{% include viz.html post="cloudtrail" id="perms" %}
 
 ## Conclusion
 

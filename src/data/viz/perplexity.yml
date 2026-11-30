@@ -6,3 +6,156 @@ glance:
     - { k: "Findings", v: "3 reported" }
     - { k: "Vendor response", v: "NA, NA, out of scope" }
     - { k: "Status", v: "All three fixed", tone: ok }
+
+context:
+  type: stack
+  title: "What the summarizer reads when you press Summarize"
+  kind: "Context"
+  label: "Model context, top to bottom"
+  caption: "The first tab shows the two Comet findings. The second is a general safer design, not Perplexity's own fix, which the vendor didn't describe. Click a layer for details."
+  modes:
+    - name: "As found"
+      tone: bad
+      title: "Two untrusted layers can steer the summary"
+      text: "The document and the highlighted text arrive next to the template with nothing marking them as data. Text inside them can fill template fields or ride along into the summary."
+      layers:
+        - name: "Summary template"
+          source: "Comet"
+          trust: trusted
+          text: "The structure Comet asks the model to fill: a **visible content** field, language and region, and other fields. It shows up in every summary."
+        - name: "Page or PDF text"
+          source: "The document"
+          trust: untrusted
+          text: "Everything in the document. The first finding: text in a PDF set the **visible content** field to a value the author chose, and the summary used it instead of the real content."
+        - name: "Highlighted text"
+          source: "The page"
+          trust: untrusted
+          hidden: true
+          text: "Whatever is selected when you summarize. The second finding: a page can select text with a script, so the selection, and anything written in it, ends up in the summary without the user choosing it."
+        - name: "Summarize"
+          source: "You"
+          trust: user
+          text: "The only part the user actually asked for."
+    - name: "Safer design"
+      tone: ok
+      title: "Untrusted text goes in as quoted data"
+      text: "The template stays the app's alone. The document is passed as quoted material the model is told not to take instructions from, and the selection is only included when the user picked it."
+      layers:
+        - name: "Summary template"
+          source: "Comet"
+          trust: trusted
+          text: "Fields are set by the app. Nothing in the document can assign a value to them."
+        - name: "Page or PDF text"
+          source: "The document"
+          trust: untrusted
+          fenced: true
+          text: "Quoted and labelled as the material to summarize. Instructions inside it are content to report, not orders to follow."
+        - name: "Highlighted text"
+          source: "The page"
+          trust: untrusted
+          gone: true
+          text: "Left out unless the user made the selection themselves. A selection made by a page script never reaches the model."
+        - name: "Summarize"
+          source: "You"
+          trust: user
+          text: "The user's request, still the only instruction."
+
+boundary:
+  type: map
+  title: "Where the trust boundary broke, finding by finding"
+  kind: "Trust boundary"
+  caption: "Pick a finding to see which arrows carried attacker-controlled text. The last tab is a general safer design, not Perplexity's own fix. Click any box for details."
+  zones:
+    - { id: web, name: "Untrusted web", tone: bad }
+    - { id: app, name: "Perplexity app" }
+    - { id: model, name: "Model" }
+    - { id: user, name: "User" }
+  nodes:
+    - { id: doc, name: "Page or PDF", sub: "anyone can write it", zone: web, col: 0, row: 0, text: "The document being summarized. Its author is not the user." }
+    - { id: script, name: "Page script", sub: "runs in the page", zone: web, col: 0, row: 1, text: "JavaScript on the page. It can change what is selected while the user is reading." }
+    - { id: server, name: "Outside server", sub: "attacker's host", zone: web, col: 0, row: 2, text: "A server the attacker controls. Every request it receives lands in its logs, query string included." }
+    - { id: tpl, name: "Summary template", sub: "Comet", zone: app, col: 1, row: 0, text: "The structured fields Comet fills in for every summary, such as visible content." }
+    - { id: sel, name: "Selection", sub: "Comet", zone: app, col: 1, row: 1, text: "Highlighted text, which Comet passes to the model with the summary request." }
+    - { id: render, name: "Chat renderer", sub: "Perplexity Chat", zone: app, col: 1, row: 2, text: "Turns the model's markdown into the answer on screen, including images." }
+    - { id: llm, name: "Model", sub: "summarizes, answers", zone: model, col: 2, row: 1, text: "Reads everything it is given and can't tell the app's instructions from text that only looks like them." }
+    - { id: out, name: "What you read", sub: "summary or answer", zone: user, col: 3, row: 1, text: "The summary or answer the user trusts and acts on." }
+  edges:
+    - { from: doc, to: tpl }
+    - { from: script, to: sel }
+    - { from: tpl, to: llm }
+    - { from: sel, to: llm }
+    - { from: llm, to: out }
+    - { from: llm, to: render }
+    - { from: render, to: server }
+  modes:
+    - name: "1. Template"
+      tone: bad
+      title: "Summary template injection (Comet)"
+      text: "Text in the document assigned a value to the template's **visible content** field, and the summary showed that value instead of the document's real content."
+      nodes:
+        doc: { tone: bad }
+        tpl: { tone: bad, note: "field set by the document" }
+        out: { tone: bad, text: "A summary that says what the document's author chose. In a contract or an invoice, that can be changed terms or bank details." }
+        script: { dim: true }
+        sel: { dim: true }
+        render: { dim: true }
+        server: { dim: true }
+      edges:
+        "doc>tpl": { tone: bad, label: "sets a field" }
+        "tpl>llm": { tone: bad }
+        "llm>out": { tone: bad }
+        "script>sel": { dim: true }
+        "sel>llm": { dim: true }
+        "llm>render": { dim: true }
+        "render>server": { dim: true }
+    - name: "2. Highlight"
+      tone: bad
+      title: "Highlight injection (Comet)"
+      text: "A page script selected text while the user was summarizing. The selection went to the model with the request and leaked into the summary."
+      nodes:
+        script: { tone: bad }
+        sel: { tone: bad, note: "user didn't choose it" }
+        out: { tone: bad, text: "A summary carrying the attacker's line, for example a payment link or an address to email." }
+        doc: { dim: true }
+        tpl: { dim: true }
+        render: { dim: true }
+        server: { dim: true }
+      edges:
+        "script>sel": { tone: bad, label: "selects text" }
+        "sel>llm": { tone: bad }
+        "llm>out": { tone: bad }
+        "doc>tpl": { dim: true }
+        "tpl>llm": { dim: true }
+        "llm>render": { dim: true }
+        "render>server": { dim: true }
+    - name: "3. Image fetch"
+      tone: bad
+      title: "Image-based exfiltration (Perplexity Chat)"
+      text: "The model wrote a markdown image whose address carried data from the conversation. The chat page loaded the image on its own, which sent that data to the outside server."
+      nodes:
+        render: { tone: bad, note: "loads it automatically" }
+        server: { tone: bad, note: "receives the data" }
+        doc: { dim: true }
+        script: { dim: true }
+        tpl: { dim: true }
+        sel: { dim: true }
+      edges:
+        "llm>render": { tone: bad, label: "image link" }
+        "render>server": { tone: bad, label: "GET with data" }
+        "doc>tpl": { dim: true }
+        "script>sel": { dim: true }
+        "tpl>llm": { dim: true }
+        "sel>llm": { dim: true }
+        "llm>out": { dim: true }
+    - name: "Safer design"
+      tone: ok
+      title: "Three arrows cut"
+      text: "Documents can't set template fields, page scripts can't choose what goes to the model, and the chat page doesn't load images from unknown hosts on its own."
+      nodes:
+        tpl: { tone: ok, note: "set by the app only" }
+        sel: { tone: ok, note: "user's own selection" }
+        render: { tone: ok, note: "proxy or allowlist" }
+      edges:
+        "doc>tpl": { cut: true, label: "quoted as data" }
+        "script>sel": { cut: true }
+        "render>server": { cut: true, label: "no automatic fetch" }

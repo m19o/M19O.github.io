@@ -1,0 +1,90 @@
+---
+// The figure kit: every diagram type, live, with the data that draws it.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { figureHtml } from '../../plugins/remark-blog.mjs';
+import { dump } from 'js-yaml';
+import fs from 'node:fs';
+import path from 'node:path';
+import { load } from 'js-yaml';
+import '../../styles/m19o-viz.css';
+
+const read = (post) => load(fs.readFileSync(path.resolve('./src/data/viz', post + '.yml'), 'utf8'));
+
+// One real example per type. `post` is the data file, `used` the post it appears in.
+const TYPES = [
+  { type: 'map', name: 'Map', post: 'cloudtrail', id: 'flow', used: ['/posts/Attacking-AWS-Cloudtrail-101/', 'Attacking AWS CloudTrail 101'],
+    for: 'A system drawn as zones, boxes and arrows. Tabs recolour it: how it works, where it breaks, how it is fixed. Arrows can be cut. Use it for trust boundaries and data paths.' },
+  { type: 'sequence', name: 'Sequence', post: 'meta-ai', id: 'designs', used: ['/posts/Meta-AI-Agent-Account-Takeover-The-Risk-of-Missing-Authorization-in-Agentic-Workflows/', 'Meta AI agent account takeover'],
+    for: 'Who talks to whom, one message at a time. Tabs compare the vulnerable flow with each fix. Readers step through or press Play.' },
+  { type: 'stack', name: 'Stack', post: 'perplexity', id: 'context', used: ['/posts/Hacking-AI-Browsers-How-i-hacked-Perplexity/', 'Hacking AI browsers'],
+    for: 'What a model actually reads, layer by layer, marked trusted, untrusted or from the user. Shows hidden layers, and which ones a fix quotes or drops.' },
+  { type: 'pipeline', name: 'Pipeline', post: 'phishing-llms', id: 'filter', used: ['/posts/Phishing-LLMs/', 'Phishing LLMs'],
+    for: 'An input walking through checks. Each scenario shows where it passes, gets flagged, or stops, and what came out.' },
+  { type: 'window', name: 'Window', post: 'phishing-llms', id: 'flood', used: ['/posts/Phishing-LLMs/', 'Phishing LLMs'],
+    for: 'A scanner that reads only part of a long input: token limits, truncated logs, sampled traffic. Shows what falls outside it.' },
+  { type: 'bars', name: 'Bars', post: 'phishing-llms', id: 'scores', used: ['/posts/Phishing-LLMs/', 'Phishing LLMs'],
+    for: 'Values against a threshold, with a note on each bar. Use real numbers from the post only.' },
+  { type: 'anatomy', name: 'Anatomy', post: 'ldap-the-ad', id: 'filter', used: ['/posts/1.2-LDAP-the-AD/', 'LDAP the AD'],
+    for: 'A string split into parts you can click: a filter, a path, a header, a token. Play reads it left to right.' },
+  { type: 'chain', name: 'Chain', post: 'ldap-the-ad', id: 'dn', used: ['/posts/1.2-LDAP-the-AD/', 'LDAP the AD'],
+    for: 'Ordered stages, clicked or played in turn, each with a note and optional code.' },
+  { type: 'tree', name: 'Tree', post: 'enum-the-ad', id: 'structure', used: ['/posts/1.1-Enum-the-AD/', 'Enum the AD'],
+    for: 'A hierarchy to explore, with a detail panel for each level.' },
+  { type: 'matrix', name: 'Matrix', post: 'cloudtrail', id: 'perms', used: ['/posts/Attacking-AWS-Cloudtrail-101/', 'Attacking AWS CloudTrail 101'],
+    for: 'A comparison table. Cells can be text, or yes, no and partly marks.' },
+  { type: 'curve', name: 'Curve', post: 'cyber-easy', id: 'journey', used: ['/posts/Cybersecurity-easy-Huh/', 'Cybersecurity easy? Huh'],
+    for: 'A journey drawn as a line with points to click.' },
+  { type: 'glance', name: 'Glance', post: 'perplexity', id: 'glance', used: ['/posts/Hacking-AI-Browsers-How-i-hacked-Perplexity/', 'Hacking AI browsers'],
+    for: 'The facts of a finding in one row, at the top of a post: target, bug class, status.' },
+  { type: 'bytes', name: 'Bytes', post: 'gallery', id: 'bytes', used: null,
+    for: 'Numbers decoded into text one cell at a time: encodings, obfuscated strings, character codes.' },
+];
+const items = TYPES.map((t) => ({ ...t, html: figureHtml(t.post, t.id), yaml: dump({ [t.id]: read(t.post)[t.id] }, { lineWidth: 100 }) }));
+---
+<Base title="Figures" description="The diagram kit behind the blog's figures: every type, live, with the data that draws it." current="figures">
+  <PageHead title="Figures" inst="Figure kit" lede="Every diagram type the blog uses, each drawn from a real post. Green is the normal path, red is the flaw, gold is the fix." />
+  <section class="band"><div class="wrap">
+    <nav class="toc" aria-label="Figure types">
+      {items.map((t) => <a href={`#${t.type}`}>{t.name}</a>)}
+    </nav>
+    <div class="how">
+      <p>To add one to a post, put its data in <code>src/data/viz/&lt;post&gt;.yml</code> under an id, then write this line on its own in the post:</p>
+      <pre><code>{'{% include viz.html post="<post>" id="<id>" %}'}</code></pre>
+    </div>
+    {items.map((t) => (
+      <article class="type" id={t.type}>
+        <header>
+          <h2>{t.name} <code>type: {t.type}</code></h2>
+          <p>{t.for}</p>
+          {t.used && <p class="used">From <a href={t.used[0]}>{t.used[1]}</a></p>}
+        </header>
+        <Fragment set:html={t.html} />
+        <details>
+          <summary>Show the data</summary>
+          <pre><code>{t.yaml}</code></pre>
+        </details>
+      </article>
+    ))}
+  </div></section>
+  <script>
+    import '../../lib/m19o-viz.js';
+  </script>
+</Base>
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .toc a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none; border-radius: 2px; font-size: 14px; }
+  .toc a:hover { border-color: var(--sig); }
+  .how { max-width: 72ch; color: var(--muted); font-size: 15px; margin-bottom: 40px; }
+  .how pre, details pre { margin: 10px 0 0; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: var(--text); }
+  .how code, .type h2 code { font-family: var(--mono); font-size: .8em; color: var(--sig); }
+  .type { max-width: 860px; padding: 36px 0 8px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .type header h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 8px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  .type header p { margin: 0; color: var(--muted); max-width: 70ch; }
+  .type .used { margin-top: 6px; font-family: var(--mono); font-size: 12px; }
+  .type .used a { color: var(--sig); }
+  details { margin: -1rem 0 1.5rem; }
+  details summary { cursor: pointer; font-family: var(--mono); font-size: 12.5px; color: var(--muted); min-height: 36px; display: flex; align-items: center; }
+  details summary:hover { color: var(--ink); }
+  details pre { max-height: 420px; }
+</style>

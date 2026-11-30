@@ -33,3 +33,26 @@ methods:
     - ["`Get-LDAP`", "Windows, PowerShell", no, "Needs the NETcmdlets module"]
     - ["`ldapsearch`", "Linux", no, "OpenLDAP client"]
     - ["`windapsearch`", "Linux", no, "Python script, simpler than raw filters"]
+
+filter:
+  type: anatomy
+  title: "Reading an LDAP filter"
+  kind: "Anatomy"
+  word: "Part"
+  caption: "The group filter from the post's Get-LDAP example. Click a part, or press Play to read it left to right."
+  examples:
+    - name: "Group filter"
+      parts:
+        - { t: "(&", tone: warn, label: "AND", text: "Every condition inside must match. `|` would mean OR, and `!` NOT. LDAP filters put the operator first." }
+        - { t: "(objectclass=group)", label: "Kind of object", text: "Only entries whose objectClass is `group`. Swap it for `user` or `computer` to list those instead." }
+        - { t: "(cn=", label: "Attribute: common name", text: "`cn` is the object's common name, one of the attributes listed in the post's ObjectClass section." }
+        - { t: "*admin*", tone: warn, label: "Wildcard match", text: "`*` matches any text, so this finds any group with **admin** anywhere in its name: Domain Admins, Schema Admins, a helpdesk-admins group." }
+        - { t: ")", label: "Closes the condition", text: "Ends `(cn=*admin*)`." }
+        - { t: ")", tone: warn, label: "Closes the AND", text: "Ends the whole filter. Every `(` needs its `)`, or the server rejects the search." }
+    - name: "User filter"
+      parts:
+        - { t: "(&", tone: warn, label: "AND", text: "Both conditions must match." }
+        - { t: "(objectClass=user)", label: "Kind of object", text: "Only user objects." }
+        - { t: "(cn=", label: "Attribute: common name", text: "Match on the object's common name." }
+        - { t: "*Terminator*", tone: warn, label: "Wildcard match", text: "Any name containing **Terminator**. In the post this returns `CN=Terminator,CN=Users,DC=m19oARSENAL,DC=local`." }
+        - { t: "))", tone: warn, label: "Closes both", text: "Ends the name condition and the AND." }
