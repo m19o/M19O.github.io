@@ -1,4 +1,4 @@
-// m19o noise: the drawing code for the logo and for every post picture.
+// m19o noise: the drawing code for every post picture.
 // The master copy is code/noise.js in the m19o design system.
 //
 // A picture is a fake spectrogram: background noise, one wavy band per section of

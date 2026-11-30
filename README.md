@@ -40,7 +40,7 @@ with ` ```diff ` or `ins={4} del={3}`. Line numbers: `showLineNumbers`.
 
 ### The identity
 
-The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The noise mark and the noise pictures belong to the blog only; the portfolio is client-facing and leads with the name and portrait. `src/lib/noise.js` draws the mark and every post picture. Brand files (favicon, icons, nav mark, share image) are in `public/assets/img/brand/`.
+The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The logo is Mohamed's vector portrait (`public/assets/img/brand/logo.png`), the same one the portfolio uses as its icon. The noise pictures on post cards belong to the blog only; `src/lib/noise.js` draws them. Brand files (logo, favicon, icons, share image) are in `public/assets/img/brand/`.
 
 ### The card picture
 

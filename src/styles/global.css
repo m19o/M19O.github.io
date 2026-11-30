@@ -68,8 +68,9 @@ button.chip[aria-pressed="true"] { border-color: var(--sig); color: var(--bg); b
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(9, 10, 18, .84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 24px; min-height: var(--nav-h); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex: none; }
-.brand .mark { display: block; width: 72px; height: 24px; border-radius: 2px; }
-.brand:hover .mark { box-shadow: 0 0 0 1px var(--sig); }
+.brand .logo { display: block; width: 32px; height: 32px; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
+.brand:hover .logo { box-shadow: 0 0 0 1px var(--sig); }
+.brand b { font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
 .brand span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .nav nav { display: flex; gap: 4px 24px; margin-left: auto; font-size: 15px; }
 .nav nav a { color: var(--ink); text-decoration: none; opacity: .8; }
