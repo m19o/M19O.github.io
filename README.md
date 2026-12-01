@@ -40,11 +40,11 @@ with ` ```diff ` or `ins={4} del={3}`. Line numbers: `showLineNumbers`.
 
 ### The identity
 
-The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The logo is Mohamed's vector portrait (`public/assets/img/brand/logo.png`), the same one the portfolio uses as its icon. The board pictures on post cards belong to the blog only; `src/lib/board.js` draws them. Brand files (logo, favicon, icons, share image) are in `public/assets/img/brand/`.
+The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The logo is Mohamed's vector portrait (`public/assets/img/brand/logo.png`), the same one the portfolio uses as its icon. The static pictures on post cards belong to the blog only; `src/lib/static.js` draws them. Brand files (logo, favicon, icons, share image) are in `public/assets/img/brand/`.
 
 ### The card picture
 
-Each post's card on the homepage gets a picture built from the post: a small circuit board with the post's word and year printed on the main chip, one trace per pair of sections, more small parts for longer posts, and a solder mask colour by topic (green for AI security, blue for Active Directory, red for research, purple for CTFs, black for Hack The Box). The word is picked automatically; to choose it yourself, add a line to the post's front matter:
+Each post's card on the homepage gets a picture built from the post: an analogue TV tuning in, with the post's word as the signal coming through the snow. The tint comes from the topic, there is one interference band per pair of sections, and longer posts get heavier snow. Hovering a card makes the snow move and the picture lose and regain its tuning; with reduced motion it stays still. The word is picked automatically; to choose it yourself, add a line to the post's front matter:
 
 ```yaml
 signature: AUTHZ
