@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <!-- Lanyards -->
+  <path d="M188 -10 L196 104 M232 -10 L222 104" class="nf st3 sc" stroke-width="10" />
+  <path d="M412 -10 L424 92 M468 -10 L462 92" class="nf st3 sb" stroke-width="10" />
+
+  <!-- The pentester's badge: denied -->
+  <g transform="rotate(-6 208 222)">
+    <g class="sh">
+      <rect x="122" y="104" width="172" height="232" rx="14" class="cr st" />
+    </g>
+    <rect x="186" y="96" width="44" height="22" rx="6" class="i" />
+    <rect x="150" y="136" width="116" height="92" rx="6" class="fp2 st3" />
+    <circle cx="208" cy="166" r="18" class="cr" />
+    <path d="M172 228 Q172 192 208 192 Q244 192 244 228 Z" class="cr" />
+    <rect x="150" y="244" width="116" height="10" rx="5" class="i" />
+    <rect x="150" y="264" width="80" height="8" rx="4" class="i" opacity=".55" />
+    <rect x="150" y="282" width="96" height="8" rx="4" class="i" opacity=".55" />
+    <text x="150" y="318" class="t" font-size="13">PENTESTER</text>
+    <g transform="rotate(-16 210 250)">
+      <rect x="132" y="226" width="156" height="50" rx="6" class="nf sa" stroke-width="5" />
+      <text x="210" y="262" text-anchor="middle" font-family="var(--mono)" font-size="30" font-weight="700" class="fa">DENIED</text>
+    </g>
+  </g>
+
+  <!-- The AI agent's badge: all access -->
+  <g transform="rotate(5 440 210)">
+    <g class="sh">
+      <rect x="354" y="92" width="172" height="232" rx="14" class="cr st" />
+    </g>
+    <rect x="418" y="84" width="44" height="22" rx="6" class="i" />
+    <rect x="382" y="124" width="116" height="92" rx="6" class="fb st3" />
+    <rect x="410" y="142" width="60" height="50" rx="10" class="cr st3" />
+    <circle cx="428" cy="164" r="6" class="i" />
+    <circle cx="452" cy="164" r="6" class="i" />
+    <path d="M426 180 H454" class="nf st3" />
+    <path d="M440 142 V130" class="nf st3" />
+    <circle cx="440" cy="127" r="5" class="fa st3" />
+    <rect x="382" y="232" width="116" height="10" rx="5" class="i" />
+    <rect x="382" y="252" width="88" height="8" rx="4" class="i" opacity=".55" />
+    <rect x="368" y="276" width="144" height="34" rx="4" class="fb st3" />
+    <text x="440" y="299" text-anchor="middle" class="t" font-size="15" font-weight="700">ALL ACCESS</text>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M584 236 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" class="cr" />
+  <path d="M72 250 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" class="fb" />
+</svg>

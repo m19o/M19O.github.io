@@ -9,6 +9,8 @@
 //          the leader runs from the point to the elbow, then the label runs left or right of it
 
 export const ART = {
+  'The-Privileges-We-Never-Had-as-Pentesters': { file: 'access-badges', a: '#ff5e7e', b: '#8be9fd', bg: 'guilloche',
+    calls: [['NDA + RoE', 134, 150, 40, 64, 'r'], ['whitelisted', 524, 140, 628, 44, 'l']] },
   'Meta-AI-Agent-Account-Takeover-The-Risk-of-Missing-Authorization-in-Agentic-Workflows': { file: 'agent-key', a: '#ff6b57', b: '#f3cf6b', bg: 'reticle', cx: 470, cy: 232,
     calls: [['agent’s key', 372, 226, 340, 42, 'r'], ['victim’s lock', 530, 262, 598, 334, 'l']] },
   'Hacking-AI-Browsers-How-i-hacked-Perplexity': { file: 'comet-browser', a: '#ffb347', b: '#7fd6c2', bg: 'tracks',
