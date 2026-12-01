@@ -27,7 +27,7 @@ for (const [name, list] of groups) {
   else {
     const s = Math.sqrt(list.length);
     const rx = 38 + s * 38, ry = 20 + s * 20;
-    islands.push({ name, label, n: list.length, cx, cy, d: blob(cx, cy, rx, ry), r1: blob(cx, cy, rx * 1.3, ry * 1.3), r2: blob(cx, cy, rx * 1.65, ry * 1.65), href: `/?topic=${termSlug(name)}#deck` });
+    islands.push({ name, label, n: list.length, cx, cy, d: blob(cx, cy, rx, ry), r1: blob(cx, cy, rx * 1.3, ry * 1.3), r2: blob(cx, cy, rx * 1.65, ry * 1.65), href: `#topic-${termSlug(name)}` });
   }
 }
 ---
@@ -57,7 +57,7 @@ for (const [name, list] of groups) {
 </svg>
 <ul class="legend" aria-label="Topics on the chart">
   {islands.map((i) => <li><a href={i.href} class="isle-link" data-topic={i.name}>{i.label} <span>{i.n}</span></a></li>)}
-  {rocks.map((r) => <li><a href={postUrl(r.post)}>{r.label} <span>1</span></a></li>)}
+  {rocks.map((r) => <li><a href={`#topic-${termSlug(r.label === 'Hack The Box' ? 'HackTheBox' : r.label)}`}>{r.label} <span>1</span></a></li>)}
 </ul>
 </div>
 

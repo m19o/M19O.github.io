@@ -1,14 +1,14 @@
 ---
 // A plain, dense list of posts: used by the archive, tag and category pages.
 import { postUrl, fmtDate, topicOf } from '../lib/posts.js';
-const { posts } = Astro.props;
+const { posts, chip = true } = Astro.props;
 ---
 <ol class="plist">
   {posts.map((p) => (
     <li>
       <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
       <a href={postUrl(p)}>{p.data.title}</a>
-      <span class="chip">{topicOf(p) === 'HackTheBox' ? 'Hack The Box' : topicOf(p)}</span>
+      {chip && <span class="chip">{topicOf(p) === 'HackTheBox' ? 'Hack The Box' : topicOf(p)}</span>}
     </li>
   ))}
 </ol>

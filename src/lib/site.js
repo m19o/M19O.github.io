@@ -5,7 +5,7 @@ export const SITE = {
   fullTitle: 'm19o',
   tagline: 'Mohamed AbuMuslim’s blog',
   description: 'Mohamed AbuMuslim’s blog: technical write-ups on AI agents, AI browsers, cloud and Active Directory, plus his journey in offensive security, rants, and the economics of the industry.',
-  author: 'Mohamed Magdy AbuMuslim',
+  author: 'Mohamed AbuMuslim',
   email: 'MohamedMagdyAbuMuslim@gmail.com',
   github: 'https://github.com/m19o',
   twitter: 'https://twitter.com/m19o__',

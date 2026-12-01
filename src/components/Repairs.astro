@@ -26,7 +26,6 @@ const seams = [
     {seams.map((s, i) => <g class="num" style={`--i:${i}`}><circle cx={s.n[0]} cy={s.n[1]} r="15" /><text x={s.n[0]} y={s.n[1] + 5}>{i + 1}</text></g>)}
   </svg>
   <div class="txt">
-    <p class="inst">Mended in gold</p>
     <h2>Gold means fixed.</h2>
     <p>Kintsugi is the Japanese practice of repairing broken pottery with gold, so the repair stays visible. On this site every flaw is shown with its fix, and the fix is drawn in gold.</p>
     <p class="sub">The numbered seams match the three fixes in the newest post, on keeping an AI agent away from privileged actions:</p>
@@ -40,7 +39,7 @@ const seams = [
   .repairs { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center; }
   .repairs svg { flex: 1 1 460px; width: 100%; height: auto; }
   .txt { flex: 1 1 400px; }
-  .txt > p:not(.inst) { margin: 16px 0 0; color: var(--text); }
+  .txt > p { margin: 16px 0 0; color: var(--text); }
   .txt .sub { color: var(--muted); font-size: 15px; }
   ol { list-style: none; margin: 14px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
   li { border-top: 1px solid var(--line); }

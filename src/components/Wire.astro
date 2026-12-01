@@ -25,7 +25,7 @@ len += 1200 - x; d += ' H1200';
 const dur = 2.6;
 ---
 <a class="wire" href={postUrl(post)} data-live style={`--len:${Math.ceil(len)};--dur:${dur}s`}>
-  <span class="top"><span class="inst">On the wire</span><span>Newest post, sent as serial bytes and decoded as it arrives</span><span class="go">Read it</span></span>
+  <span class="top"><span>Newest post</span><span class="go">Read it</span></span>
   <svg viewBox="0 0 1200 84" role="img" aria-label={`Serial trace decoding to: ${text}`}>
     <path class="trace" d={d} />
     {bytes.map((b, i) => <g class="byte" style={`--i:${i};--n:${bytes.length}`}><text x={b.x} y="18" class="ch">{b.ch}</text><text x={b.x} y="84" class="hx">{b.hex}</text></g>)}

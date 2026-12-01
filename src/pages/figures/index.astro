@@ -43,7 +43,7 @@ const TYPES = [
 const items = TYPES.map((t) => ({ ...t, html: figureHtml(t.post, t.id), yaml: dump({ [t.id]: read(t.post)[t.id] }, { lineWidth: 100 }) }));
 ---
 <Base title="Figures" description="The diagram kit behind the blog's figures: every type, live, with the data that draws it." current="figures">
-  <PageHead title="Figures" inst="Figure kit" lede="Every diagram type the blog uses, each drawn from a real post. Green is the normal path, red is the flaw, gold is the fix." />
+  <PageHead title="Figures" lede="Every diagram type the blog uses, each drawn from a real post. Green is the normal path, red is the flaw, gold is the fix." />
   <section class="band"><div class="wrap">
     <nav class="toc" aria-label="Figure types">
       {items.map((t) => <a href={`#${t.type}`}>{t.name}</a>)}

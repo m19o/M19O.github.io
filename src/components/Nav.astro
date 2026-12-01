@@ -2,10 +2,8 @@
 import { SITE } from '../lib/site.js';
 const { current } = Astro.props;
 const links = [
-  ['signals', '/#signals', 'Signals'],
-  ['survey', '/#survey', 'Survey'],
-  ['deck', '/archives/', 'Deck'],
-  ['tags', '/tags/', 'Tags'],
+  ['posts', '/archives/', 'Posts'],
+  ['topics', '/categories/', 'Topics'],
   ['about', '/about/', 'About'],
 ];
 // The other site: Mohamed's portfolio, same identity
@@ -13,7 +11,7 @@ const links = [
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/" aria-label={`${SITE.title} home`}>
-      <img class="logo" src="/assets/img/brand/logo.png" width="32" height="32" alt="" /><b>{SITE.title}</b>
+      <img class="logo" src="/assets/img/brand/logo.png" width="34" height="34" alt="" /><b>{SITE.title}</b>
     </a>
     <nav aria-label="Main">
       {links.map(([k, href, label]) => <a href={href} aria-current={current === k ? 'page' : undefined}>{label}</a>)}

@@ -1,7 +1,7 @@
 ---
 // A post's cover, printed as an instrument plate in the site's own language:
 // navy graticule paper, a trace behind the subject, the subject from src/art/<file>.svg
-// with a signal-green ghost, labelled callouts like the pyramid scan, a readout and corner marks.
+// with a signal-green ghost, labelled callouts like the pyramid scan, and corner marks.
 // Settings per post live in src/art/index.js.
 import { ART, FALLBACK } from '../art/index.js';
 import { signatureOf, topicOf } from '../lib/posts.js';
@@ -124,7 +124,6 @@ const bars = Array.from({ length: 40 }, (_, i) => 6 + R(i, 5) * 34 * (0.5 + 0.5 
       );
     })}
 
-    {num && <g class="readout"><circle cx="28" cy="29" r="5" /><text x="42" y="35">Signal {String(num).padStart(2, '0')}</text></g>}
     <path d="M14 14h22M14 14v22M626 14h-22M626 14v22M14 346h22M14 346v-22M626 346h-22M626 346v-22" class="reg" />
   </svg>
 </div>

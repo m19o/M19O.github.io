@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Scan from '../components/Scan.astro';
-import Wire from '../components/Wire.astro';
 import PostArt from '../components/PostArt.astro';
-import Survey from '../components/Survey.astro';
-import Deck from '../components/Deck.astro';
+import PostList from '../components/PostList.astro';
+import Wire from '../components/Wire.astro';
 import Repairs from '../components/Repairs.astro';
 import { allPosts, excerpt, readingMinutes, postUrl, fmtDate, topicOf } from '../lib/posts.js';
 
@@ -17,9 +16,8 @@ const label = (t: string) => (t === 'HackTheBox' ? 'Hack The Box' : t);
   <Scan />
   <div class="wrap"><Wire post={posts[0]} /></div>
 
-  <section id="signals" class="band" aria-labelledby="sg-h">
+  <section id="latest" class="band" aria-labelledby="sg-h">
     <div class="wrap">
-      <p class="inst">Signals</p>
       <div class="head"><h2 id="sg-h">Latest posts</h2></div>
       <div class="sgrid">
         {latest.map((p) => (
@@ -36,33 +34,24 @@ const label = (t: string) => (t === 'HackTheBox' ? 'Hack The Box' : t);
     </div>
   </section>
 
-  <section id="survey" class="band" aria-labelledby="sv-h">
+  <section id="posts" class="band" aria-labelledby="all-h">
     <div class="wrap">
-      <p class="inst">Survey</p>
-      <div class="head"><h2 id="sv-h">Posts by topic</h2><p>Click an island to show its posts in the deck below. The hatched corner stands for topics I haven't written about yet.</p></div>
-      <Survey posts={posts} />
+      <div class="head"><h2 id="all-h">Earlier posts</h2><p><a href="/categories/">Browse by topic</a></p></div>
+      <PostList posts={posts.slice(3)} />
     </div>
   </section>
-
-  <section id="deck" class="band" aria-labelledby="dk-h">
-    <div class="wrap">
-      <p class="inst">Deck</p>
-      <div class="head"><h2 id="dk-h">All {posts.length} posts</h2><p>The holes in each card spell the post's title in IBM punched-card code. Filter by topic or shuffle the deck.</p></div>
-      <Deck posts={posts} limit={8} />
-    </div>
-  </section>
-
-  <section class="band" aria-label="Mended in gold">
+  <section class="band" aria-label="Gold means fixed">
     <div class="wrap"><Repairs post={meta} /></div>
   </section>
 </Base>
 
 <style>
   .sgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-  .card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
-  .card:hover { border-color: var(--sig); transform: translateY(-3px); }
+  .card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; transition: border-color .2s; }
+  .card:hover { border-color: var(--sig); }
   .bd { display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 24px; }
   .t { font-weight: 700; font-size: 21px; line-height: 1.25; color: var(--ink); }
   .card:hover .t { color: var(--sig); }
   .x { font-size: 15px; line-height: 1.55; }
+  #latest { padding-bottom: 0; }
 </style>

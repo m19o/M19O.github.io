@@ -1,34 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { allPosts, terms, postUrl } from '../../lib/posts.js';
-const list = terms(await allPosts(), 'categories');
+import Survey from '../../components/Survey.astro';
+import PostList from '../../components/PostList.astro';
+import { allPosts, topicOf } from '../../lib/posts.js';
+import { termSlug } from '../../lib/slug.js';
+const posts = await allPosts();
+const groups = new Map();
+for (const p of posts) { const t = topicOf(p); if (!groups.has(t)) groups.set(t, []); groups.get(t).push(p); }
+const list = [...groups].sort((a, b) => b[1].length - a[1].length);
+const label = (t) => (t === 'HackTheBox' ? 'Hack The Box' : t);
 ---
-<Base title="Topics" description="The categories on m19o." current="topics">
-  <PageHead title="Topics" inst="Survey" lede="Every category on the blog, with its latest posts." />
-  <section class="band"><div class="wrap">
-    <div class="cats">
-      {list.map((c) => (
-        <section class="cat">
-          <h2><a href={`/categories/${c.slug}/`}>{c.name}</a></h2>
-          <p class="n mono">{c.posts.length} {c.posts.length === 1 ? 'post' : 'posts'}</p>
-          <ul>{c.posts.slice(0, 4).map((p) => <li><a href={postUrl(p)}>{p.data.title}</a></li>)}</ul>
-          {c.posts.length > 4 && <a class="all" href={`/categories/${c.slug}/`}>All {c.posts.length}</a>}
-        </section>
-      ))}
-    </div>
+<Base title="Topics" description="The topics on m19o, as a map and as lists." current="topics">
+  <PageHead title="Topics" lede="Each island is a topic, sized by how many posts it holds. Click one to jump to its posts. The hatched corner is for topics I haven’t written about yet." />
+  <section class="band map"><div class="wrap"><Survey posts={posts} /></div></section>
+  <section class="band groups" aria-label="Posts by topic"><div class="wrap">
+    {list.map(([t, ps]) => (
+      <section class="grp" id={`topic-${termSlug(t)}`}>
+        <h2>{label(t)} <span>{ps.length} {ps.length === 1 ? 'post' : 'posts'}</span></h2>
+        <PostList posts={ps} chip={false} />
+      </section>
+    ))}
   </div></section>
 </Base>
 <style>
-  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .cat { background: var(--panel); padding: 26px 24px 28px; }
-  .cat h2 { font-size: 22px; }
-  .cat h2 a { color: var(--ink); text-decoration: none; }
-  .cat h2 a:hover { color: var(--sig); }
-  .n { color: var(--sig); font-size: 13px; margin: 6px 0 14px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { border-top: 1px solid var(--line); }
-  li a { display: block; padding: 10px 0; color: var(--text); text-decoration: none; font-size: 15.5px; line-height: 1.4; }
-  li a:hover { color: var(--sig); }
-  .all { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 15px; }
+  .map { padding-bottom: 0; }
+  .grp { margin-bottom: 56px; scroll-margin-top: calc(var(--nav-h) + 24px); }
+  .grp h2 { font-size: 26px; margin-bottom: 14px; display: flex; align-items: baseline; gap: 14px; }
+  .grp h2 span { font: 400 13px var(--mono); color: var(--sig); }
+  .grp:target h2 { color: var(--sig); }
 </style>

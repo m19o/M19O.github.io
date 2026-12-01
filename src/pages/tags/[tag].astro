@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 const { t } = Astro.props;
 ---
 <Base title={`#${t.name}`} description={`Posts tagged ${t.name} on m19o.`} current="tags">
-  <PageHead inst="Tag" title={`#${t.name}`} lede={`${t.posts.length} ${t.posts.length === 1 ? 'post' : 'posts'}. `} />
+  <PageHead title={`#${t.name}`} lede={`${t.posts.length} ${t.posts.length === 1 ? 'post' : 'posts'}. `} />
   <section class="band"><div class="wrap"><PostList posts={t.posts} /><p class="more"><a href="/tags/">All tags</a></p></div></section>
 </Base>
 <style>.more { margin-top: 28px; }</style>

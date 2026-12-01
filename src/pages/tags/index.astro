@@ -5,7 +5,7 @@ import { allPosts, terms } from '../../lib/posts.js';
 const list = terms(await allPosts(), 'tags');
 ---
 <Base title="Tags" description="Every tag used on m19o." current="tags">
-  <PageHead title="Tags" inst="Index" lede={`${list.length} tags across the blog.`} />
+  <PageHead title="Tags" lede={`${list.length} tags across the blog.`} />
   <section class="band"><div class="wrap">
     <ul class="cloud">
       {list.map((t) => <li><a href={`/tags/${t.slug}/`}><span>{t.name}</span><b>{t.posts.length}</b></a></li>)}

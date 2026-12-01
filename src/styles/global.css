@@ -68,8 +68,8 @@ button.chip[aria-pressed="true"] { border-color: var(--sig); color: var(--bg); b
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(9, 10, 18, .84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 24px; min-height: var(--nav-h); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex: none; }
-.brand .logo { display: block; width: 32px; height: 32px; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
-.brand:hover .logo { box-shadow: 0 0 0 1px var(--sig); }
+.brand .logo { display: block; width: 34px; height: 34px; }
+.brand:hover .logo { opacity: .85; }
 .brand b { font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
 .brand span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .nav nav { display: flex; gap: 4px 24px; margin-left: auto; font-size: 15px; }
@@ -112,13 +112,12 @@ dialog.search .sbody { padding: 16px; overflow: auto; max-height: calc(min(80vh,
 .search mark { background: rgba(125, 255, 179, .22); color: var(--ink); }
 .snote { color: var(--muted); font-size: 15px; margin: 0; }
 
-/* footer: the debug port */
+/* footer */
 footer.site { border-top: 1px solid var(--line); background: var(--bg); }
 footer.site .wrap { display: flex; flex-wrap: wrap; gap: 22px 40px; justify-content: space-between; align-items: center; padding-block: 30px 44px; }
 .port { display: flex; align-items: center; gap: 16px; color: var(--ink); text-decoration: none; }
-.port svg { flex: none; }
-.port small { display: block; font-family: var(--mono); font-size: 11px; color: var(--gold); }
-.port b { font-size: 18px; }
+.port img { flex: none; border-radius: 2px; }
+.port b { font-size: 16px; font-weight: 600; }
 .port:hover b { color: var(--sig); }
 .port:hover .pin { fill: var(--sig); }
 footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--mono); font-size: 12px; color: var(--muted); }

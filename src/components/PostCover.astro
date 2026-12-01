@@ -1,6 +1,0 @@
----
-// A post's own cover image, if it has one.
-const { post, class: cls } = Astro.props;
-const img = post.data.image;
----
-{img && <img class={cls} src={img.path.startsWith('/') ? img.path : `${post.data.media_subpath || ''}${img.path}`} alt={img.alt || ''} loading="lazy" />}

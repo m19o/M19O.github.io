@@ -1,9 +1,8 @@
 ---
-const { title, inst, lede } = Astro.props;
+const { title, lede } = Astro.props;
 ---
 <header class="phead">
   <div class="wrap">
-    {inst && <p class="inst">{inst}</p>}
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
   </div>
