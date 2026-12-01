@@ -92,6 +92,7 @@ const ld = article
   <meta name="twitter:site" content={SITE.twitterHandle} />
   <meta name="twitter:creator" content={SITE.twitterHandle} />
   <meta name="author" content={SITE.author} />
+  <meta name="google-site-verification" content="yxtk69nq9c13MBj7pWwhnURIND4u9eXH-Ocqz2jYCPg" />
   {article?.modified && <meta property="article:modified_time" content={article.modified.toISOString()} />}
   {ld && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
   <slot name="head" />
