@@ -17,13 +17,52 @@ interface Props {
   description?: string;
   image?: string;
   imageAlt?: string;
-  article?: { published: Date; tags: string[] };
+  article?: { published: Date; modified?: Date; tags: string[]; title?: string };
   current?: string;
 }
 const { title, description = SITE.description, image, imageAlt, article, current } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.fullTitle}` : `${SITE.fullTitle}: ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/brand/og_blog.jpg', Astro.site).href;
+const home = new URL('/', Astro.site).href;
+
+// Structured data for search engines: who writes the blog, and each post as a BlogPosting
+const person = {
+  '@type': 'Person',
+  '@id': `${home}#person`,
+  name: SITE.author,
+  url: SITE.portfolio,
+  image: new URL('/assets/img/brand/logo.png', Astro.site).href,
+  jobTitle: 'Offensive security engineer',
+  sameAs: [SITE.portfolio, SITE.github, SITE.twitter],
+};
+const ld = article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: article.title || title,
+      description,
+      image: ogImage,
+      datePublished: article.published.toISOString(),
+      dateModified: (article.modified || article.published).toISOString(),
+      url: canonical.href,
+      mainEntityOfPage: canonical.href,
+      keywords: article.tags.join(', '),
+      inLanguage: 'en',
+      author: person,
+      publisher: person,
+      isPartOf: { '@type': 'Blog', '@id': `${home}#blog`, name: SITE.tagline, url: home },
+    }
+  : Astro.url.pathname === '/'
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: SITE.tagline, alternateName: SITE.title, description, inLanguage: 'en', publisher: { '@id': `${home}#person` } },
+          { '@type': 'Blog', '@id': `${home}#blog`, url: home, name: SITE.tagline, author: { '@id': `${home}#person` } },
+          person,
+        ],
+      }
+    : null;
 ---
 <!doctype html>
 <html lang="en" data-mode="dark">
@@ -51,6 +90,10 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/b
   {article?.tags.map((t) => <meta property="article:tag" content={t} />)}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content={SITE.twitterHandle} />
+  <meta name="twitter:creator" content={SITE.twitterHandle} />
+  <meta name="author" content={SITE.author} />
+  {article?.modified && <meta property="article:modified_time" content={article.modified.toISOString()} />}
+  {ld && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
   <slot name="head" />
 </head>
 <body>

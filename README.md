@@ -49,6 +49,7 @@ Every post has its own cover: a drawing of its subject, printed as an instrument
 - The drawing for each cover is an SVG in `src/art/<name>.svg`, on a 640 × 360 canvas.
 - `src/art/index.js` maps each post to its drawing, its accents (`a`, `b`), its trace (`reticle`, `tracks`, `wire`, `contour`, `seismo`, `floor`, `guilloche`, `sine`, `plot`, `bars`, `ruler` or `radar`) and its callouts. A callout is `[label, pointX, pointY, elbowX, elbowY, 'l' or 'r']`: the line runs from the point to the elbow, and the label sits on a line running left or right from the elbow. Labels name something real from the post (a tool, a CVE, a technique), not decoration.
 - Inside the SVG, use the shared classes so colours come from the plate: `cr` light, `i` ink, `fa` and `fb` the two accents, `fp` the plate, `st`/`st3` ink outlines, `dots` halftone. Wrap the main shapes in `<g class="sh">` to give them the green offset outline. The shared filter and patterns live in `src/components/ArtDefs.astro`; the plate itself is `src/components/PostArt.astro`.
+- Share images: each post's cover is also saved as a 1200 × 630 picture in `public/assets/img/og/<post id>.jpg`, used when the post is shared on X, LinkedIn or Slack. A post with its own `image:` in front matter uses that instead; a new post with neither falls back to `og_blog.jpg`.
 - A new post without an entry gets a fallback cover: its word in big letters on the plate, in its topic's accents. The fallback word is picked automatically; to choose it yourself, add a line to the post's front matter:
 
 ```yaml

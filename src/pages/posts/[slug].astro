@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostArt from '../../components/PostArt.astro';
@@ -14,15 +16,20 @@ export async function getStaticPaths() {
 }
 const { post, num, newer, older } = Astro.props;
 const { Content, headings } = await render(post);
-const toc = headings.filter((h) => h.depth <= 3 && h.text.trim());
+const top = Math.min(...headings.map((h) => h.depth), 2);
+const toc = headings.filter((h) => h.depth <= top + 2 && h.text.trim());
 const minDepth = Math.min(...toc.map((h) => h.depth), 3);
 const d = post.data;
-const desc = d.description || excerpt(post, 160);
+// The meta description: the post's own, unless it's too short to describe the post in search results
+const desc = d.description && d.description.length >= 70 ? d.description : excerpt(post, 160);
+// Share image: the post's own image, else its cover rendered to public/assets/img/og/<id>.jpg
+const ogFile = `/assets/img/og/${post.id}.jpg`;
+const share = d.image?.path || (fs.existsSync(path.join('public', ogFile)) ? ogFile : undefined);
 const topic = topicOf(post);
 // Posts that already number their own headings ("1- Scanning") keep their numbers; the rest get paper-style section numbers
 const numbered = !headings.some((h) => /^\s*\d/.test(h.text)) && !/<h[1-4][^>]*>\s*\d/i.test(post.body || '');
 ---
-<Base title={d.title} description={desc} image={d.image?.path} imageAlt={d.image?.alt} article={{ published: d.date, tags: d.tags }}>
+<Base title={d.title} description={desc} image={share} imageAlt={d.image?.alt || d.title} article={{ published: d.date, modified: d.last_modified_at ? new Date(d.last_modified_at) : undefined, tags: d.tags, title: d.title }}>
   <article class="post">
     <header class="phd wrap">
       <p class="meta">
@@ -51,7 +58,7 @@ const numbered = !headings.some((h) => /^\s*\d/.test(h.text)) && !/<h[1-4][^>]*>
           <p class="author"><b>{SITE.author}</b> is an offensive security engineer and AI security researcher. More about him at <a href={SITE.portfolio}>m19o.com</a>.</p>
           <nav class="pn" aria-label="More posts">
             {older ? <a href={postUrl(older)}><span>Older</span><b>{older.data.title}</b></a> : <span></span>}
-            {newer ? <a class="r" href={postUrl(newer)}><span>Newer</span><b>{newer.data.title}</b></a> : <a class="r" href="/"><span>Back to</span><b>The scan</b></a>}
+            {newer ? <a class="r" href={postUrl(newer)}><span>Newer</span><b>{newer.data.title}</b></a> : <a class="r" href="/"><span>Back to</span><b>The homepage</b></a>}
           </nav>
         </footer>
       </div>

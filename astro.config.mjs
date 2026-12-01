@@ -7,6 +7,18 @@ import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
 import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-sections';
 import fs from 'node:fs';
 import remarkBlog from './src/plugins/remark-blog.mjs';
+import { postSlug } from './src/lib/slug.js';
+
+// Each post's date (or last_modified_at), so the sitemap can tell search engines when it changed
+const POSTS = './src/content/posts';
+const postDates = new Map(
+  fs.readdirSync(POSTS).filter((f) => /\.mdx?$/.test(f)).map((f) => {
+    const fm = (fs.readFileSync(`${POSTS}/${f}`, 'utf8').match(/^---\n([\s\S]*?)\n---/) || [])[1] || '';
+    const pick = (k) => (fm.match(new RegExp(`^${k}:\\s*["']?([^"'\\n]+)`, 'm')) || [])[1];
+    const raw = pick('last_modified_at') || pick('date') || f.slice(0, 10);
+    return [`/posts/${postSlug(f)}/`, new Date(raw)];
+  }),
+);
 
 const instruments = ExpressiveCodeTheme.fromJSONString(fs.readFileSync('./src/styles/instruments-code.json', 'utf8'));
 
@@ -59,7 +71,13 @@ export default defineConfig({
       },
     }),
     mdx(),
-    sitemap(),
+    sitemap({
+      serialize(item) {
+        const d = postDates.get(new URL(item.url).pathname);
+        if (d && !isNaN(d.getTime())) item.lastmod = d.toISOString();
+        return item;
+      },
+    }),
   ],
   markdown: {
     remarkPlugins: [remarkBlog],

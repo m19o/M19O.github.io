@@ -4,6 +4,7 @@
 //    read from src/data/viz/<post>.yml (same format as before, see PUBLISHING.md).
 // 2. ```mermaid blocks become <pre class="mermaid"> and are drawn in the browser.
 // 3. Relative image paths are resolved against the post's media_subpath, like Chirpy did.
+// 4. Headings move down a level when a post uses '#', so the title stays the only H1.
 import fs from 'node:fs';
 import path from 'node:path';
 import { load as yamlLoad } from 'js-yaml';
@@ -61,5 +62,15 @@ export default function remarkBlog() {
         node.value = node.value.replace(/(<img\b[^>]*\bsrc=")(?!https?:|\/|data:)([^"]+)"/gi, (_, a, u) => `${a}${sub}${u}"`);
       }
     });
+
+    // 4. The post title is the page's only H1. Posts written with '#' sections move every heading down one level.
+    // Older posts also write headings as HTML (<h1>…</h1>), so those move down too.
+    const heads = [], htmls = [];
+    visit(tree, (n) => { if (n.type === 'heading') heads.push(n); else if (n.type === 'html') htmls.push(n); });
+    const hasH1 = heads.some((h) => h.depth === 1) || htmls.some((n) => /<h1[\s>]/i.test(n.value));
+    if (hasH1) {
+      for (const h of heads) h.depth = Math.min(6, h.depth + 1);
+      for (const n of htmls) n.value = n.value.replace(/<(\/?)h([1-5])(?=[\s>])/gi, (_, sl, l) => `<${sl}h${Number(l) + 1}`);
+    }
   };
 }
