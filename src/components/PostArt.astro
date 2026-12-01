@@ -1,52 +1,130 @@
 ---
-// A post's cover: its own subject drawn in a shared retro-print style.
-// Plate and motif behind, the subject from src/art/<file>.svg, an issue number, and paper grain.
+// A post's cover, printed as an instrument plate in the site's own language:
+// navy graticule paper, a trace behind the subject, the subject from src/art/<file>.svg
+// with a signal-green ghost, labelled callouts like the pyramid scan, a readout and corner marks.
+// Settings per post live in src/art/index.js.
 import { ART, FALLBACK } from '../art/index.js';
 import { signatureOf, topicOf } from '../lib/posts.js';
 const subjects = import.meta.glob('../art/*.svg', { query: '?raw', import: 'default', eager: true });
 const { post, num, class: cls = '' } = Astro.props;
-// A post without its own drawing gets its word in big retro letters, on its topic's palette
+
+// A post without its own drawing gets its word, large, on its topic's accents
 const own = ART[post.id];
-const a = own || { ...(FALLBACK[topicOf(post)] || FALLBACK.default), bg: 'sunburst' };
-const raw = own ? subjects[`../art/${own.file}.svg`] : null;
+const a = own || { ...(FALLBACK[topicOf(post)] || FALLBACK.default), bg: 'tracks', calls: [] };
+const raw = own ? subjects[`../art/${own.file}.svg`] : '';
+const inner = (raw || '')
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replaceAll('#f3e7cf', 'var(--cream)')
+  .replaceAll('#120f17', 'var(--ink)')
+  .replaceAll('class="sh"', 'class="ghost"');
 const word = own ? '' : signatureOf(post).word;
-const inner = raw ? raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '') : '';
-const style = a ? `--plate:${a.plate};--plate2:${a.plate2};--a:${a.a};--b:${a.b}` : '';
-const rays = Array.from({ length: 24 }, (_, i) => i);
+const style = `--a:${a.a};--b:${a.b}`;
+const cx = a.cx ?? 320, cy = a.cy ?? 190;
+
+// Deterministic helpers so every build draws the same plate
+const R = (i: number, k: number) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+const minor = Array.from({ length: 33 }, (_, i) => i * 20);
+
+const tracks = Array.from({ length: 16 }, (_, i) => {
+  const x = R(i, 1) * 640, y = R(i, 2) * 360, ang = -1.1 + R(i, 3) * 0.9, len = 40 + R(i, 4) * 80;
+  return { x, y, x2: x + Math.cos(ang) * len, y2: y + Math.sin(ang) * len, gold: i % 5 === 0 };
+});
+const bits = '0100110101100101011101000110000101000001';
+let wire = 'M0 346';
+bits.split('').forEach((b, i) => { wire += ` V${b === '1' ? 328 : 346} H${(i + 1) * 16}`; });
+
+const sine = (y0: number, amp: number, per: number, ph: number) => {
+  let d = `M0 ${y0}`;
+  for (let x = 0; x <= 640; x += 8) d += ` L${x} ${(y0 + amp * Math.sin((x / per) * Math.PI * 2 + ph)).toFixed(1)}`;
+  return d;
+};
+const seismo = (() => {
+  let d = 'M0 318';
+  for (let x = 0; x <= 640; x += 5) {
+    const burst = Math.exp(-((x - 400) ** 2) / 1800) * 26 + Math.exp(-((x - 150) ** 2) / 900) * 12;
+    d += ` L${x} ${(318 + (R(x, 9) - 0.5) * 2 * (3 + burst)).toFixed(1)}`;
+  }
+  return d;
+})();
+const contour = [0, 1, 2, 3, 4, 5, 6].map((k) => {
+  const rx = 120 + k * 58, ry = 60 + k * 34;
+  let d = '';
+  for (let t = 0; t <= 64; t++) {
+    const ang = (t / 64) * Math.PI * 2, wob = 1 + 0.08 * Math.sin(ang * 3 + k) + 0.05 * Math.sin(ang * 5 - k);
+    d += `${t ? 'L' : 'M'}${(cx + Math.cos(ang) * rx * wob).toFixed(1)} ${(cy + Math.sin(ang) * ry * wob).toFixed(1)}`;
+  }
+  return d + 'Z';
+});
+const guilloche = [0, 1, 2, 3, 4, 5].map((k) => sine(300 + k * 6, 14, 90, k * 0.7));
+const bars = Array.from({ length: 40 }, (_, i) => 6 + R(i, 5) * 34 * (0.5 + 0.5 * Math.sin(i / 4)));
 ---
-{a && (
-  <div class:list={['art', cls]} style={style} aria-hidden="true">
-    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
-      <rect width="640" height="360" class="plate" />
-      {a.bg === 'sunburst' && (
-        <g class="motif">{rays.map((i) => i % 2 === 0 && <path d={`M320 380 L${320 + 900 * Math.cos((i * Math.PI) / 24 + Math.PI)} ${380 + 900 * Math.sin((i * Math.PI) / 24 + Math.PI)} L${320 + 900 * Math.cos(((i + 1) * Math.PI) / 24 + Math.PI)} ${380 + 900 * Math.sin(((i + 1) * Math.PI) / 24 + Math.PI)} Z`} />)}</g>
-      )}
-      {a.bg === 'rings' && (
-        <g class="motif-line">{[40, 80, 120, 160, 200, 240, 280, 320].map((r) => <circle cx="320" cy="190" r={r} />)}</g>
-      )}
-      {a.bg === 'horizon' && (
-        <g class="motif">{[0, 1, 2, 3, 4, 5].map((i) => <rect x="0" y={250 + i * 18 - i * i} width="640" height={10 - i} />)}<circle cx="470" cy="250" r="90" class="sun" /></g>
-      )}
-      {a.bg === 'grid' && (
-        <g class="motif-line">
-          {Array.from({ length: 13 }, (_, i) => <line x1={320 + (i - 6) * 26} y1="210" x2={320 + (i - 6) * 150} y2="380" />)}
-          {[218, 232, 252, 280, 320].map((y) => <line x1="0" y1={y} x2="640" y2={y} />)}
+<div class:list={['art', cls]} style={style} aria-hidden="true">
+  <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+    <rect width="640" height="360" class="plate" />
+    <g class="grid-mi">{minor.map((v) => <><line x1={v} y1="0" x2={v} y2="360" /><line x1="0" y1={v} x2="640" y2={v} /></>)}</g>
+    <g class="grid-ma">{[80, 160, 240, 320, 400, 480, 560].map((v) => <line x1={v} y1="0" x2={v} y2="360" />)}{[100, 180, 260].map((v) => <line x1="0" y1={v} x2="640" y2={v} />)}</g>
+
+    {a.bg === 'reticle' && (
+      <g class="trace">
+        {[46, 92, 138, 184].map((r) => <circle cx={cx} cy={cy} r={r} />)}
+        <line x1={cx - 210} y1={cy} x2={cx + 210} y2={cy} /><line x1={cx} y1={cy - 210} x2={cx} y2={cy + 210} />
+      </g>
+    )}
+    {a.bg === 'radar' && (
+      <g class="trace">
+        {[60, 120, 180, 240].map((r) => <circle cx={cx} cy={cy} r={r} />)}
+        <path d={`M${cx} ${cy} L${cx + 240} ${cy - 90} A256 256 0 0 1 ${cx + 256} ${cy} Z`} class="sweep" />
+      </g>
+    )}
+    {a.bg === 'tracks' && <g>{tracks.map((t) => <line x1={t.x} y1={t.y} x2={t.x2} y2={t.y2} class={t.gold ? 'track gold' : 'track'} />)}</g>}
+    {a.bg === 'wire' && <path d={wire} class="trace solid" />}
+    {a.bg === 'sine' && <g class="trace">{[0, 1, 2].map((k) => <path d={sine(300 + k * 16, 9 - k * 2, 120 - k * 22, k)} />)}</g>}
+    {a.bg === 'seismo' && <path d={seismo} class="trace solid" />}
+    {a.bg === 'contour' && <g class="trace">{contour.map((d) => <path d={d} />)}</g>}
+    {a.bg === 'guilloche' && <g class="trace">{guilloche.map((d) => <path d={d} />)}</g>}
+    {a.bg === 'floor' && (
+      <g class="trace">
+        {Array.from({ length: 15 }, (_, i) => <line x1={320 + (i - 7) * 24} y1="262" x2={320 + (i - 7) * 120} y2="380" />)}
+        {[262, 272, 286, 306, 334].map((y) => <line x1="0" y1={y} x2="640" y2={y} />)}
+      </g>
+    )}
+    {a.bg === 'plot' && (
+      <g class="trace">
+        <path d="M40 330 H612 M56 346 V30" />
+        {Array.from({ length: 28 }, (_, i) => <line x1={56 + i * 20} y1="330" x2={56 + i * 20} y2="336" />)}
+        <path d={sine(250, 40, 260, 1.2).replace(/^M0/, 'M56')} />
+      </g>
+    )}
+    {a.bg === 'bars' && <g class="trace solid">{bars.map((h, i) => <rect x={8 + i * 16} y={348 - h} width="8" height={h} />)}</g>}
+    {a.bg === 'ruler' && (
+      <g class="trace">
+        <line x1="0" y1="330" x2="640" y2="330" />
+        {Array.from({ length: 65 }, (_, i) => <line x1={i * 10} y1="330" x2={i * 10} y2={i % 10 === 0 ? 350 : i % 5 === 0 ? 344 : 338} />)}
+      </g>
+    )}
+
+    <Fragment set:html={inner} />
+    {word && (
+      <g class="ghost">
+        <text x="320" y="214" text-anchor="middle" class="word" textLength={word.length > 6 ? 470 : undefined} lengthAdjust="spacingAndGlyphs">{word}</text>
+      </g>
+    )}
+
+    {a.calls.map(([t, px, py, ex, ey, dir]: [string, number, number, number, number, string]) => {
+      const w = t.length * 13.4 + 4;
+      const x0 = dir === 'l' ? ex - w : ex;
+      const x1 = dir === 'l' ? ex - w : ex + w;
+      return (
+        <g class="call">
+          <polyline points={`${px},${py} ${ex},${ey} ${x1},${ey}`} class="lead" />
+          <circle cx={px} cy={py} r="4.5" class="pt" />
+          <text x={x0 + 2} y={ey - 8} class="lbl">{t}</text>
         </g>
-      )}
-      {a.bg === 'waves' && (
-        <g class="motif-line">{[0, 1, 2, 3, 4, 5, 6].map((i) => <path d={`M-20 ${250 + i * 18} q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0`} />)}</g>
-      )}
-      {a.bg === 'stars' && (
-        <g class="motif">{Array.from({ length: 46 }, (_, i) => <circle cx={(i * 137.5) % 640} cy={(i * 71.3) % 360} r={1 + (i % 3)} />)}</g>
-      )}
-      <Fragment set:html={inner} />
-      {word && (
-        <g class="sh">
-          <text x="320" y="214" text-anchor="middle" class="word" textLength={word.length > 6 ? 470 : undefined} lengthAdjust="spacingAndGlyphs">{word}</text>
-        </g>
-      )}
-      {num && <text x="22" y="34" class="issue">No. {String(num).padStart(2, '0')}</text>}
-      <rect width="640" height="360" class="grain" />
-    </svg>
-  </div>
-)}
+      );
+    })}
+
+    {num && <g class="readout"><circle cx="28" cy="29" r="5" /><text x="42" y="35">Signal {String(num).padStart(2, '0')}</text></g>}
+    <path d="M14 14h22M14 14v22M626 14h-22M626 14v22M14 346h22M14 346v-22M626 346h-22M626 346v-22" class="reg" />
+  </svg>
+</div>

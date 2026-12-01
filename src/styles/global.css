@@ -138,22 +138,32 @@ footer.site nav a:hover { color: var(--sig); }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ---------- cover art (retro print) ---------- */
-.art { --cream: #f3e7cf; --ink: #120f17; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--plate); }
+/* ---------- cover art (instrument plate) ---------- */
+/* Shared plate; each post's accents arrive as --a and --b. Subject class names are listed in README. */
+.art { --cream: #eef0f8; --ink: #090a12; --plate: #0b0d19; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--plate); }
 .art svg { display: block; width: 100%; height: 100%; }
 .art .plate { fill: var(--plate); }
-.art .motif { fill: var(--plate2); }
-.art .motif .sun { fill: var(--a); opacity: .9; }
-.art .motif-line { fill: none; stroke: var(--plate2); stroke-width: 6; }
-.art .grain { filter: url(#rp-grain); pointer-events: none; mix-blend-mode: overlay; }
-.art .issue { font-family: var(--mono); font-size: 15px; fill: var(--cream); letter-spacing: .04em; }
-.art .sh { filter: url(#rp-shadow); }
+.art .grid-mi line { stroke: #12152a; stroke-width: 1; }
+.art .grid-ma line { stroke: #1c2140; stroke-width: 1.2; }
+.art .trace { fill: none; stroke: var(--sig); stroke-width: 1.4; opacity: .28; }
+.art .trace.solid { stroke-width: 2; opacity: .45; }
+.art g.trace.solid rect { fill: var(--sig); stroke: none; opacity: .5; }
+.art .trace .sweep { fill: var(--sig); stroke: none; opacity: .35; }
+.art .track { stroke: var(--sig); stroke-width: 1.6; opacity: .45; stroke-linecap: round; }
+.art .track.gold { stroke: var(--gold); opacity: .7; }
+.art .ghost { filter: url(#lab-ghost); }
+.art .lead { fill: none; stroke: var(--ink-hi, #eef0f8); stroke-width: 1.4; opacity: .85; }
+.art .pt { fill: var(--plate); stroke: var(--sig); stroke-width: 2; }
+.art .lbl { font-family: var(--mono); font-size: 19px; fill: #eef0f8; paint-order: stroke; stroke: var(--plate); stroke-width: 5px; stroke-linejoin: round; }
+.art .readout circle { fill: var(--sig); }
+.art .readout text { font-family: var(--mono); font-size: 17px; fill: var(--sig); }
+.art .reg { fill: none; stroke: #343a66; stroke-width: 1.6; }
 .art .ink, .art .i { fill: var(--ink); }
 .art .cr { fill: var(--cream); }
 .art .fa { fill: var(--a); }
 .art .fb { fill: var(--b); }
 .art .fp { fill: var(--plate); }
-.art .fp2 { fill: var(--plate2); }
+.art .fp2 { fill: #1c2140; }
 .art .dots { fill: url(#rp-dots); }
 .art .ldots { fill: url(#rp-dots-light); }
 .art .hatch { fill: url(#rp-hatch); }

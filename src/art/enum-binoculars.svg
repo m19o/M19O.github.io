@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
 <!-- Enum the AD: binoculars, with the domain's tree in each lens -->
 <g class="sh">
-  <rect x="236" y="96" width="64" height="70" rx="12" class="i"/>
-  <rect x="340" y="96" width="64" height="70" rx="12" class="i"/>
+  <rect x="236" y="96" width="64" height="70" rx="12" class="cr st"/>
+  <rect x="340" y="96" width="64" height="70" rx="12" class="cr st"/>
   <rect x="292" y="120" width="56" height="34" rx="8" class="fa st"/>
-  <rect x="304" y="104" width="32" height="20" rx="6" class="i"/>
+  <rect x="304" y="104" width="32" height="20" rx="6" class="cr st3"/>
   <path d="M196 150 h134 v20 a75 75 0 0 1 -150 0 z" class="i"/>
   <path d="M310 150 h134 v20 a75 75 0 0 1 -150 0 z" class="i"/>
   <circle cx="255" cy="200" r="72" class="cr st"/>

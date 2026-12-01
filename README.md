@@ -40,16 +40,16 @@ with ` ```diff ` or `ins={4} del={3}`. Line numbers: `showLineNumbers`.
 
 ### The identity
 
-The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The logo is Mohamed's vector portrait (`public/assets/img/brand/logo.png`), the same one the portfolio uses as its icon. Every post has its own cover art, drawn in a shared retro-print style; see "The card picture" below. Brand files (logo, favicon, icons, share image) are in `public/assets/img/brand/`.
+The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The logo is Mohamed's vector portrait (`public/assets/img/brand/logo.png`), the same one the portfolio uses as its icon. Every post has its own cover, printed as an instrument plate in the same language as the rest of the site; see "The card picture" below. Brand files (logo, favicon, icons, share image) are in `public/assets/img/brand/`.
 
 ### The card picture
 
-Every post has its own cover, drawn in one retro-print style: a few flat ink colours, thick ink outlines, an offset shadow like slightly misaligned printing, halftone dots, paper grain, and a motif behind the subject. Each cover has its own subject, palette and issue number (No. 01 is the oldest post). Covers show on the homepage cards and at the top of each post.
+Every post has its own cover: a drawing of its subject, printed as an instrument plate so it matches the pyramid scan and the figures. The plate is shared by every cover: navy grid paper, a faint signal-green outline offset behind the drawing, a trace in the background, callout lines with mono labels, a "Signal NN" readout (Signal 01 is the oldest post) and corner marks. What changes per post is the drawing, its two accent colours, its trace and its labels. Covers show on the homepage cards and at the top of each post.
 
-- The subject of each cover is an SVG in `src/art/<name>.svg`, drawn on a 640 × 360 canvas.
-- `src/art/index.js` maps each post to its SVG, its palette (`plate`, `plate2`, `a`, `b`) and its background motif (`sunburst`, `rings`, `horizon`, `grid`, `waves` or `stars`).
-- Inside the SVG, use the shared classes so colours come from the palette: `cr` cream, `i` ink, `fa` and `fb` the two spot inks, `fp`/`fp2` the plate, `st`/`st3` ink outlines, `dots` halftone. Wrap the main shapes in `<g class="sh">` for the offset print shadow. The shared filters live in `src/components/ArtDefs.astro`.
-- A new post without an entry gets a fallback cover: its word in big letters on its topic's palette. The fallback word is picked automatically; to choose it yourself, add a line to the post's front matter:
+- The drawing for each cover is an SVG in `src/art/<name>.svg`, on a 640 × 360 canvas.
+- `src/art/index.js` maps each post to its drawing, its accents (`a`, `b`), its trace (`reticle`, `tracks`, `wire`, `contour`, `seismo`, `floor`, `guilloche`, `sine`, `plot`, `bars`, `ruler` or `radar`) and its callouts. A callout is `[label, pointX, pointY, elbowX, elbowY, 'l' or 'r']`: the line runs from the point to the elbow, and the label sits on a line running left or right from the elbow. Labels name something real from the post (a tool, a CVE, a technique), not decoration.
+- Inside the SVG, use the shared classes so colours come from the plate: `cr` light, `i` ink, `fa` and `fb` the two accents, `fp` the plate, `st`/`st3` ink outlines, `dots` halftone. Wrap the main shapes in `<g class="sh">` to give them the green offset outline. The shared filter and patterns live in `src/components/ArtDefs.astro`; the plate itself is `src/components/PostArt.astro`.
+- A new post without an entry gets a fallback cover: its word in big letters on the plate, in its topic's accents. The fallback word is picked automatically; to choose it yourself, add a line to the post's front matter:
 
 ```yaml
 signature: AUTHZ
