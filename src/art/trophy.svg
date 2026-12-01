@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- ASCWG 2022 quals: a trophy for getting through the qualifiers -->
+<g class="sh">
+  <path d="M250 96 h140 v40 a70 70 0 0 1 -140 0 z" class="fb st"/>
+  <path d="M250 110 h-34 a26 26 0 0 0 30 52 M390 110 h34 a26 26 0 0 1 -30 52" class="st nf" style="stroke-width:10"/>
+  <path d="M250 110 h-34 a26 26 0 0 0 30 52 M390 110 h34 a26 26 0 0 1 -30 52" class="nf sb" style="stroke-width:4"/>
+  <rect x="306" y="204" width="28" height="40" class="fb st3"/>
+  <rect x="266" y="244" width="108" height="22" rx="4" class="fa st"/>
+  <rect x="246" y="266" width="148" height="36" rx="4" class="cr st"/>
+</g>
+<path d="M276 110 v30 a44 44 0 0 0 30 40" class="nf sc" style="stroke-width:6;stroke-linecap:round;opacity:.9"/>
+<text x="320" y="291" text-anchor="middle" class="t" style="font-size:17px;font-weight:700">QUALS 2022</text>
+<path d="M320 120 l7 15 l16 2 l-12 11 l4 16 l-15 -8 l-15 8 l4 -16 l-12 -11 l16 -2 z" class="fa st3"/>
+<path d="M150 90 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fb"/>
+<path d="M486 70 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="fa"/>
+<path d="M500 230 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="cr"/>
+</svg>

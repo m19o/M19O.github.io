@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Meta AI agent account takeover: a robot agent turning a key in someone else's lock -->
+<g class="sh">
+  <line x1="230" y1="72" x2="230" y2="44" class="st nf"/>
+  <circle cx="230" cy="38" r="9" class="fa st3"/>
+  <rect x="175" y="70" width="110" height="88" rx="14" class="cr st"/>
+  <rect x="215" y="156" width="30" height="16" class="i"/>
+  <rect x="180" y="168" width="100" height="112" rx="12" class="fa st"/>
+  <rect x="198" y="186" width="64" height="44" rx="5" class="cr st3"/>
+  <rect x="198" y="186" width="64" height="44" rx="5" class="dots"/>
+  <circle cx="212" cy="252" r="7" class="fb st3"/><circle cx="234" cy="252" r="7" class="cr st3"/><circle cx="256" cy="252" r="7" class="fb st3"/>
+  <rect x="194" y="280" width="24" height="44" rx="4" class="i"/><rect x="242" y="280" width="24" height="44" rx="4" class="i"/>
+  <rect x="184" y="318" width="40" height="12" rx="6" class="i"/><rect x="236" y="318" width="40" height="12" rx="6" class="i"/>
+  <path d="M282 205 H330 L352 222" class="st nf" style="stroke-width:20"/>
+  <path d="M282 205 H330 L352 222" class="nf sc" style="stroke-width:10;stroke-linecap:round;stroke-linejoin:round"/>
+</g>
+<circle cx="207" cy="110" r="17" class="fb st3"/><circle cx="253" cy="110" r="17" class="fb st3"/>
+<circle cx="211" cy="113" r="6.5" class="i"/><circle cx="257" cy="113" r="6.5" class="i"/>
+<rect x="203" y="134" width="54" height="12" rx="3" class="i"/>
+<path d="M214 134v12M225 134v12M236 134v12M247 134v12" class="nf sc" style="stroke-width:2"/>
+<g class="sh">
+  <path d="M420 178 V132 a42 42 0 0 1 84 0 v10" class="st nf" style="stroke-width:16"/>
+  <path d="M420 178 V132 a42 42 0 0 1 84 0 v10" class="nf sb" style="stroke-width:7"/>
+  <rect x="392" y="172" width="138" height="122" rx="16" class="cr st"/>
+  <rect x="392" y="250" width="138" height="44" rx="0" class="dots"/>
+  <path d="M404 196 L428 214 L414 232 L440 250 L428 270" class="nf sa" style="stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/>
+</g>
+<circle cx="470" cy="222" r="13" class="i"/><rect x="465" y="226" width="10" height="30" rx="3" class="i"/>
+<g class="sh">
+  <circle cx="372" cy="226" r="24" class="fb st"/><circle cx="372" cy="226" r="9" class="fp st3"/>
+  <rect x="394" y="219" width="70" height="14" rx="3" class="fb st3"/>
+  <path d="M446 233 v12 h8 v-12 M432 233 v8 h7 v-8" class="fb st3"/>
+</g>
+<path d="M560 70 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6z" class="fb"/>
+<path d="M106 226 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4z" class="cr"/>
+<path d="M584 268 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" class="fa"/>
+</svg>

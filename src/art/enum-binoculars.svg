@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Enum the AD: binoculars, with the domain's tree in each lens -->
+<g class="sh">
+  <rect x="236" y="96" width="64" height="70" rx="12" class="i"/>
+  <rect x="340" y="96" width="64" height="70" rx="12" class="i"/>
+  <rect x="292" y="120" width="56" height="34" rx="8" class="fa st"/>
+  <rect x="304" y="104" width="32" height="20" rx="6" class="i"/>
+  <path d="M196 150 h134 v20 a75 75 0 0 1 -150 0 z" class="i"/>
+  <path d="M310 150 h134 v20 a75 75 0 0 1 -150 0 z" class="i"/>
+  <circle cx="255" cy="200" r="72" class="cr st"/>
+  <circle cx="385" cy="200" r="72" class="cr st"/>
+</g>
+<circle cx="255" cy="200" r="56" class="fb st3"/><circle cx="385" cy="200" r="56" class="fb st3"/>
+<g class="nf" style="stroke:#120f17;stroke-width:4;stroke-linecap:round">
+  <path d="M255 168 v18 M232 186 h46 M232 186 v14 M278 186 v14 M220 214 h24 M266 214 h24 M232 200 v14 M278 200 v14"/>
+  <path d="M385 168 v18 M362 186 h46 M362 186 v14 M408 186 v14 M350 214 h24 M396 214 h24 M362 200 v14 M408 200 v14"/>
+</g>
+<g class="i">
+  <rect x="246" y="160" width="18" height="12" rx="2"/><rect x="214" y="212" width="20" height="12" rx="2"/><rect x="246" y="212" width="20" height="12" rx="2" class="fa"/><rect x="278" y="212" width="20" height="12" rx="2"/>
+  <rect x="376" y="160" width="18" height="12" rx="2"/><rect x="344" y="212" width="20" height="12" rx="2"/><rect x="376" y="212" width="20" height="12" rx="2" class="fa"/><rect x="408" y="212" width="20" height="12" rx="2"/>
+</g>
+<path d="M222 168 q16 -20 40 -18 M352 168 q16 -20 40 -18" class="nf sc" style="stroke-width:5;stroke-linecap:round;opacity:.9"/>
+<path d="M96 96 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fa"/>
+<path d="M548 274 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="cr"/>
+</svg>

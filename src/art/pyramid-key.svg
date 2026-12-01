@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Anubis: a pyramid at night with a keyhole door, and the key to it -->
+<g class="sh">
+  <path d="M130 300 L320 80 L510 300 Z" class="fa st"/>
+  <path d="M320 80 L510 300 H380 Z" class="dots" opacity=".4"/>
+</g>
+<path d="M196 224 H444 M163 262 H477 M230 186 H410 M262 148 H378 M292 114 H348" class="nf st3" style="stroke-width:3;opacity:.6"/>
+<g class="sh"><path d="M296 300 V246 a24 24 0 0 1 48 0 V300 Z" class="i"/></g>
+<circle cx="320" cy="258" r="8" class="fb"/><rect x="316" y="262" width="8" height="20" rx="2" class="fb"/>
+<g class="sh" transform="rotate(-30 520 120)">
+  <circle cx="520" cy="120" r="22" class="fb st"/><circle cx="520" cy="120" r="8" class="fp st3"/>
+  <rect x="540" y="114" width="64" height="13" rx="3" class="fb st3"/>
+  <path d="M586 127 v12 h8 v-12 M572 127 v8 h7 v-8" class="fb st3"/>
+</g>
+<circle cx="140" cy="90" r="26" class="cr"/><circle cx="152" cy="82" r="22" class="fp"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Hacking AI browsers: a comet streaking through a browser window, a note hidden in the page -->
+<g class="sh">
+  <rect x="140" y="64" width="350" height="240" rx="14" class="cr st"/>
+  <path d="M140 102 V78 a14 14 0 0 1 14 -14 H476 a14 14 0 0 1 14 14 V102 Z" class="fa st"/>
+  <circle cx="162" cy="83" r="6" class="i"/><circle cx="182" cy="83" r="6" class="i"/><circle cx="202" cy="83" r="6" class="i"/>
+  <rect x="224" y="74" width="230" height="18" rx="9" class="cr st3"/>
+</g>
+<rect x="166" y="124" width="150" height="12" rx="3" class="i"/>
+<rect x="166" y="146" width="118" height="9" rx="3" class="i" opacity=".55"/>
+<rect x="166" y="163" width="140" height="9" rx="3" class="i" opacity=".55"/>
+<rect x="166" y="180" width="100" height="9" rx="3" class="i" opacity=".55"/>
+<rect x="166" y="206" width="130" height="74" rx="6" class="fb st3"/>
+<rect x="166" y="206" width="130" height="74" rx="6" class="dots"/>
+<rect x="322" y="206" width="90" height="9" rx="3" class="i" opacity=".55"/>
+<rect x="322" y="223" width="70" height="9" rx="3" class="i" opacity=".55"/>
+<g transform="rotate(-8 420 262)" class="sh">
+  <rect x="380" y="236" width="86" height="54" rx="3" class="fb st3"/>
+  <path d="M392 252h56M392 264h44M392 276h50" class="nf st3" style="stroke-width:2.5"/>
+</g>
+<path d="M500 96 C430 150 340 210 200 300" class="nf sa" style="stroke-width:34;stroke-linecap:round;opacity:.95"/>
+<path d="M494 104 C430 156 352 212 250 280" class="nf sb" style="stroke-width:18;stroke-linecap:round"/>
+<path d="M490 110 C440 150 380 194 312 240" class="nf sc" style="stroke-width:7;stroke-linecap:round"/>
+<g class="sh"><circle cx="512" cy="88" r="30" class="cr st"/><circle cx="504" cy="80" r="9" class="fb"/></g>
+<path d="M580 180 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="cr"/>
+<path d="M96 120 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="fb"/>
+</svg>

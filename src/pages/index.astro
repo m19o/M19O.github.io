@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Scan from '../components/Scan.astro';
 import Wire from '../components/Wire.astro';
-import Signature from '../components/Signature.astro';
+import PostArt from '../components/PostArt.astro';
 import Survey from '../components/Survey.astro';
 import Deck from '../components/Deck.astro';
 import Repairs from '../components/Repairs.astro';
@@ -24,7 +24,7 @@ const label = (t: string) => (t === 'HackTheBox' ? 'Hack The Box' : t);
       <div class="sgrid">
         {latest.map((p) => (
           <a class="card" href={postUrl(p)}>
-            <Signature post={p} />
+            <PostArt post={p} num={posts.length - posts.indexOf(p)} />
             <span class="bd">
               <span class="meta"><span>{label(topicOf(p))}</span><time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time><span>{readingMinutes(p)} min</span></span>
               <span class="t">{p.data.title}</span>
@@ -61,7 +61,6 @@ const label = (t: string) => (t === 'HackTheBox' ? 'Hack The Box' : t);
   .sgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
   .card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
   .card:hover { border-color: var(--sig); transform: translateY(-3px); }
-  .card :global(.sig) { aspect-ratio: 3 / 1; height: auto; }
   .bd { display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 24px; }
   .t { font-weight: 700; font-size: 21px; line-height: 1.25; color: var(--ink); }
   .card:hover .t { color: var(--sig); }

@@ -1,4 +1,5 @@
 ---
+import ArtDefs from '../components/ArtDefs.astro';
 import '@fontsource/schibsted-grotesk/400.css';
 import '@fontsource/schibsted-grotesk/700.css';
 import '@fontsource/schibsted-grotesk/800.css';
@@ -53,6 +54,7 @@ const ogImage = image ? new URL(image, Astro.site).href : new URL('/assets/img/b
   <slot name="head" />
 </head>
 <body>
+  <ArtDefs />
   <a class="sr" href="#main">Skip to content</a>
   <Nav current={current} />
   <main id="main"><slot /></main>

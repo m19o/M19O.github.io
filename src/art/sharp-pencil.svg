@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Sharp: a sharpened pencil and the C# sign -->
+<g class="sh">
+  <path d="M190 110 h40 M180 150 h40 M168 110 l-20 120 M208 110 l-20 120" class="nf st" style="stroke-width:0"/>
+  <g transform="translate(110 60)">
+    <path d="M60 20 l-24 200 M120 20 l-24 200 M20 80 h150 M10 150 h150" class="st nf" style="stroke-width:30"/>
+    <path d="M60 20 l-24 200 M120 20 l-24 200 M20 80 h150 M10 150 h150" class="nf sa" style="stroke-width:18;stroke-linecap:round"/>
+  </g>
+</g>
+<g class="sh" transform="rotate(-32 430 200)">
+  <rect x="330" y="176" width="190" height="48" class="fb st"/>
+  <rect x="330" y="176" width="190" height="16" class="cr st3"/>
+  <rect x="300" y="176" width="34" height="48" rx="4" class="cr st"/>
+  <rect x="290" y="176" width="16" height="48" rx="6" class="fa st3"/>
+  <path d="M520 176 L582 200 L520 224 Z" class="cr st"/>
+  <path d="M564 193 L582 200 L564 207 Z" class="i"/>
+</g>
+<path d="M556 84 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fb"/>
+<path d="M84 276 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="cr"/>
+</svg>

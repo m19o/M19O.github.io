@@ -137,3 +137,29 @@ footer.site nav a:hover { color: var(--sig); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- cover art (retro print) ---------- */
+.art { --cream: #f3e7cf; --ink: #120f17; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--plate); }
+.art svg { display: block; width: 100%; height: 100%; }
+.art .plate { fill: var(--plate); }
+.art .motif { fill: var(--plate2); }
+.art .motif .sun { fill: var(--a); opacity: .9; }
+.art .motif-line { fill: none; stroke: var(--plate2); stroke-width: 6; }
+.art .grain { filter: url(#rp-grain); pointer-events: none; mix-blend-mode: overlay; }
+.art .issue { font-family: var(--mono); font-size: 15px; fill: var(--cream); letter-spacing: .04em; }
+.art .sh { filter: url(#rp-shadow); }
+.art .ink, .art .i { fill: var(--ink); }
+.art .cr { fill: var(--cream); }
+.art .fa { fill: var(--a); }
+.art .fb { fill: var(--b); }
+.art .fp { fill: var(--plate); }
+.art .fp2 { fill: var(--plate2); }
+.art .dots { fill: url(#rp-dots); }
+.art .ldots { fill: url(#rp-dots-light); }
+.art .hatch { fill: url(#rp-hatch); }
+.art .st { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.art .st3 { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.art .nf { fill: none; }
+.art .sa { stroke: var(--a); } .art .sb { stroke: var(--b); } .art .sc { stroke: var(--cream); }
+.art .t { font-family: var(--mono); fill: var(--ink); }
+.art .word { font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-weight: 800; font-size: 104px; letter-spacing: -.02em; fill: var(--cream); stroke: var(--ink); stroke-width: 5; paint-order: stroke; }

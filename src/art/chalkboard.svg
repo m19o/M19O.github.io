@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Faculty: a chalkboard and a graduation cap -->
+<g class="sh">
+  <rect x="130" y="80" width="330" height="200" rx="8" class="fb st"/>
+  <rect x="146" y="96" width="298" height="168" rx="4" class="fp2"/>
+</g>
+<g class="nf sc" style="stroke-width:4;stroke-linecap:round;stroke-linejoin:round">
+  <path d="M172 130 l20 24 m0 -24 l-20 24 M206 140 h20 M216 130 v20 M238 132 q8 -10 16 0 q-16 20 -16 22 h18"/>
+  <path d="M172 186 h120 M172 210 h80 M300 190 l40 -40 l40 40"/>
+  <circle cx="390" cy="230" r="18"/>
+</g>
+<rect x="300" y="280" width="60" height="10" rx="3" class="cr st3"/>
+<g class="sh">
+  <path d="M420 120 L520 90 L620 120 L520 150 Z" class="i"/>
+  <path d="M470 136 v36 q50 26 100 0 v-36 l-50 15 z" class="i"/>
+  <path d="M520 120 l68 18 v50" class="nf sa" style="stroke-width:5;stroke-linecap:round"/>
+  <circle cx="588" cy="192" r="8" class="fa st3"/>
+</g>
+<path d="M90 70 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="fa"/>
+</svg>

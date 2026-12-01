@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- My first 0day: a bug under a magnifying glass -->
+<g class="nf st3" style="stroke-width:5">
+  <path d="M290 170 l-40 -20 M290 196 l-46 4 M294 222 l-36 26 M350 170 l40 -20 M350 196 l46 4 M346 222 l36 26 M306 132 l-14 -26 M334 132 l14 -26"/>
+</g>
+<g class="sh">
+  <ellipse cx="320" cy="200" rx="44" ry="58" class="fa st"/>
+  <circle cx="320" cy="138" r="24" class="i"/>
+  <path d="M320 146 V256" class="st3 nf"/>
+</g>
+<circle cx="300" cy="186" r="8" class="i"/><circle cx="342" cy="212" r="9" class="i"/><circle cx="302" cy="230" r="6" class="i"/>
+<g class="sh">
+  <circle cx="320" cy="196" r="96" class="nf st" style="stroke-width:16"/>
+  <circle cx="320" cy="196" r="96" class="nf sb" style="stroke-width:7"/>
+  <path d="M390 266 L460 336" class="st nf" style="stroke-width:26"/>
+  <path d="M390 266 L460 336" class="nf sb" style="stroke-width:14;stroke-linecap:round"/>
+</g>
+<path d="M262 140 q20 -36 64 -36" class="nf sc" style="stroke-width:6;stroke-linecap:round;opacity:.8"/>
+<g class="sh"><circle cx="490" cy="96" r="34" class="cr st"/></g>
+<text x="490" y="108" text-anchor="middle" class="t" style="font-size:32px;font-weight:700">0</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- LDAP the AD: a filter funnel catching one group out of the directory tree -->
+<g class="nf" style="stroke:#f3e7cf;stroke-width:5;stroke-linecap:round;stroke-linejoin:round">
+  <path d="M470 92 V122 M410 122 H530 M410 122 V148 M530 122 V148 M380 182 V206 M440 182 V206 M380 206 H440 M500 182 V206 M560 182 V206 M500 206 H560 M410 206 V214 M530 206 V214"/>
+</g>
+<g class="sh">
+  <rect x="436" y="60" width="68" height="34" rx="6" class="fb st"/>
+  <rect x="380" y="148" width="60" height="34" rx="6" class="cr st"/><rect x="500" y="148" width="60" height="34" rx="6" class="cr st"/>
+  <rect x="350" y="214" width="56" height="30" rx="6" class="cr st3"/><rect x="414" y="214" width="56" height="30" rx="6" class="fa st3"/>
+  <rect x="478" y="214" width="56" height="30" rx="6" class="cr st3"/><rect x="542" y="214" width="56" height="30" rx="6" class="cr st3"/>
+</g>
+<path d="M470 228 C420 210 330 150 280 120" class="nf sa" style="stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round"/>
+<g class="sh">
+  <path d="M120 96 H340 L262 190 V252 L198 284 V190 Z" class="cr st"/>
+  <path d="M120 96 H340 L330 108 H130 Z" class="fb st3"/>
+  <path d="M198 196 H262 V252 L198 284 Z" class="dots"/>
+</g>
+<g class="sh"><rect x="96" y="294" width="250" height="42" rx="8" class="fa st"/></g>
+<text x="221" y="322" text-anchor="middle" class="t" style="font-size:19px">(cn=*admin*)</text>
+<rect x="160" y="60" width="26" height="18" rx="3" class="fa st3" transform="rotate(-14 173 69)"/>
+<rect x="214" y="44" width="26" height="18" rx="3" class="cr st3" transform="rotate(10 227 53)"/>
+<rect x="276" y="62" width="26" height="18" rx="3" class="fb st3" transform="rotate(-6 289 71)"/>
+</svg>

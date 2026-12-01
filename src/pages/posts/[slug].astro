@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import PostCover from '../../components/PostCover.astro';
+import PostArt from '../../components/PostArt.astro';
 import { allPosts, excerpt, readingMinutes, postUrl, fmtDate, topicOf } from '../../lib/posts.js';
 import { termSlug } from '../../lib/slug.js';
 import { SITE } from '../../lib/site.js';
@@ -10,9 +10,9 @@ import '../../styles/prose.css';
 
 export async function getStaticPaths() {
   const posts = await allPosts();
-  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, num: posts.length - i, newer: posts[i - 1], older: posts[i + 1] } }));
 }
-const { post, newer, older } = Astro.props;
+const { post, num, newer, older } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth <= 3 && h.text.trim());
 const minDepth = Math.min(...toc.map((h) => h.depth), 3);
@@ -44,7 +44,7 @@ const numbered = !headings.some((h) => /^\s*\d/.test(h.text)) && !/<h[1-4][^>]*>
         </aside>
       )}
       <div class="col">
-        {d.image && <figure class="cover"><PostCover post={post} /></figure>}
+        <figure class="cover"><PostArt post={post} num={num} /></figure>
         <div class:list={['prose', 'reading', { nonum: !numbered }]} data-pagefind-body><Content /></div>
         <footer class="pfoot">
           {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <a class="chip" href={`/tags/${termSlug(t)}/`}>#{t}</a>)}</p>}
@@ -112,7 +112,7 @@ const numbered = !headings.some((h) => /^\s*\d/.test(h.text)) && !/<h[1-4][^>]*>
   .toc a.on { color: var(--sig); }
   @media (max-width: 1100px) { .desk, .desk:not(:has(.toc)) { grid-template-columns: minmax(0, 720px); } .toc { display: none; } }
   .cover { margin: 0 0 40px; }
-  .cover :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .cover :global(.art) { border: 1px solid var(--line); }
   .pfoot { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
   .author { margin: 0; color: var(--muted); font-size: 15px; }

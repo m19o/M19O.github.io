@@ -1,0 +1,30 @@
+---
+// Shared filters and patterns for the cover art, placed once per page.
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Offset print shadow: a solid copy of the shape, pushed down and right, like a misregistered ink layer -->
+    <filter id="rp-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.5" result="a" />
+      <feOffset in="a" dx="7" dy="7" result="o" />
+      <feFlood flood-color="#120f17" flood-opacity=".55" />
+      <feComposite in2="o" operator="in" result="s" />
+      <feMerge><feMergeNode in="s" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <!-- Paper grain -->
+    <filter id="rp-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n" />
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.18" />
+    </filter>
+    <!-- Halftone dots for shading -->
+    <pattern id="rp-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="3.5" cy="3.5" r="1.6" fill="#120f17" />
+    </pattern>
+    <pattern id="rp-dots-light" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="3.5" cy="3.5" r="1.4" fill="#f3e7cf" />
+    </pattern>
+    <pattern id="rp-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#120f17" stroke-width="1.6" />
+    </pattern>
+  </defs>
+</svg>

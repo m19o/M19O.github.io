@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- SneakyMailer: an envelope in a burglar's mask, tiptoeing -->
+<g class="sh">
+  <rect x="200" y="100" width="240" height="160" rx="10" class="cr st"/>
+  <path d="M200 112 L320 196 L440 112" class="nf st"/>
+</g>
+<g class="sh"><path d="M214 140 h212 v34 c-30 14 -70 14 -88 0 h-36 c-18 14 -58 14 -88 0 z" class="i"/></g>
+<ellipse cx="274" cy="157" rx="18" ry="11" class="cr"/><ellipse cx="366" cy="157" rx="18" ry="11" class="cr"/>
+<circle cx="282" cy="158" r="6" class="i"/><circle cx="374" cy="158" r="6" class="i"/>
+<path d="M214 146 l-30 -16 M214 156 l-34 4" class="nf st" style="stroke-width:6"/>
+<path d="M286 230 q34 16 68 0" class="nf st3"/>
+<g class="sh">
+  <path d="M262 260 l-14 42 h-30" class="st nf" style="stroke-width:10"/>
+  <path d="M378 260 l14 42 h30" class="st nf" style="stroke-width:10"/>
+</g>
+<g class="fa"><ellipse cx="150" cy="310" rx="8" ry="5"/><ellipse cx="110" cy="296" rx="7" ry="4.5"/><ellipse cx="74" cy="306" rx="6" ry="4"/></g>
+<path d="M520 80 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fb"/>
+<path d="M560 170 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="fa"/>
+</svg>

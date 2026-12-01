@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Jewel: a cut gemstone -->
+<g class="sh">
+  <path d="M230 120 L270 80 H370 L410 120 L320 290 Z" class="fa st"/>
+</g>
+<path d="M230 120 H410 M270 80 L296 120 L320 80 L344 120 L370 80 M296 120 L320 290 L344 120" class="nf st3" style="stroke-width:4"/>
+<path d="M270 80 L296 120 H230 Z" class="fb"/><path d="M344 120 L370 80 L410 120 Z" class="cr" opacity=".85"/>
+<path d="M296 120 H344 L320 290 Z" class="ldots" opacity=".6"/>
+<path d="M230 120 H410" class="nf st3" style="stroke-width:4"/>
+<path d="M248 112 l20 -20" class="nf sc" style="stroke-width:5;stroke-linecap:round"/>
+<path d="M454 96 l8 22 l22 8 l-22 8 l-8 22 l-8 -22 l-22 -8 l22 -8z" class="fb"/>
+<path d="M176 220 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6z" class="cr"/>
+<path d="M470 240 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="fa"/>
+<ellipse cx="320" cy="314" rx="120" ry="10" class="fp2"/>
+</svg>

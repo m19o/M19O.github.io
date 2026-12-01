@@ -1,0 +1,52 @@
+---
+// A post's cover: its own subject drawn in a shared retro-print style.
+// Plate and motif behind, the subject from src/art/<file>.svg, an issue number, and paper grain.
+import { ART, FALLBACK } from '../art/index.js';
+import { signatureOf, topicOf } from '../lib/posts.js';
+const subjects = import.meta.glob('../art/*.svg', { query: '?raw', import: 'default', eager: true });
+const { post, num, class: cls = '' } = Astro.props;
+// A post without its own drawing gets its word in big retro letters, on its topic's palette
+const own = ART[post.id];
+const a = own || { ...(FALLBACK[topicOf(post)] || FALLBACK.default), bg: 'sunburst' };
+const raw = own ? subjects[`../art/${own.file}.svg`] : null;
+const word = own ? '' : signatureOf(post).word;
+const inner = raw ? raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '') : '';
+const style = a ? `--plate:${a.plate};--plate2:${a.plate2};--a:${a.a};--b:${a.b}` : '';
+const rays = Array.from({ length: 24 }, (_, i) => i);
+---
+{a && (
+  <div class:list={['art', cls]} style={style} aria-hidden="true">
+    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+      <rect width="640" height="360" class="plate" />
+      {a.bg === 'sunburst' && (
+        <g class="motif">{rays.map((i) => i % 2 === 0 && <path d={`M320 380 L${320 + 900 * Math.cos((i * Math.PI) / 24 + Math.PI)} ${380 + 900 * Math.sin((i * Math.PI) / 24 + Math.PI)} L${320 + 900 * Math.cos(((i + 1) * Math.PI) / 24 + Math.PI)} ${380 + 900 * Math.sin(((i + 1) * Math.PI) / 24 + Math.PI)} Z`} />)}</g>
+      )}
+      {a.bg === 'rings' && (
+        <g class="motif-line">{[40, 80, 120, 160, 200, 240, 280, 320].map((r) => <circle cx="320" cy="190" r={r} />)}</g>
+      )}
+      {a.bg === 'horizon' && (
+        <g class="motif">{[0, 1, 2, 3, 4, 5].map((i) => <rect x="0" y={250 + i * 18 - i * i} width="640" height={10 - i} />)}<circle cx="470" cy="250" r="90" class="sun" /></g>
+      )}
+      {a.bg === 'grid' && (
+        <g class="motif-line">
+          {Array.from({ length: 13 }, (_, i) => <line x1={320 + (i - 6) * 26} y1="210" x2={320 + (i - 6) * 150} y2="380" />)}
+          {[218, 232, 252, 280, 320].map((y) => <line x1="0" y1={y} x2="640" y2={y} />)}
+        </g>
+      )}
+      {a.bg === 'waves' && (
+        <g class="motif-line">{[0, 1, 2, 3, 4, 5, 6].map((i) => <path d={`M-20 ${250 + i * 18} q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0`} />)}</g>
+      )}
+      {a.bg === 'stars' && (
+        <g class="motif">{Array.from({ length: 46 }, (_, i) => <circle cx={(i * 137.5) % 640} cy={(i * 71.3) % 360} r={1 + (i % 3)} />)}</g>
+      )}
+      <Fragment set:html={inner} />
+      {word && (
+        <g class="sh">
+          <text x="320" y="214" text-anchor="middle" class="word" textLength={word.length > 6 ? 470 : undefined} lengthAdjust="spacingAndGlyphs">{word}</text>
+        </g>
+      )}
+      {num && <text x="22" y="34" class="issue">No. {String(num).padStart(2, '0')}</text>}
+      <rect width="640" height="360" class="grain" />
+    </svg>
+  </div>
+)}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Phishing LLMs: an email on a hook, and the summary the model writes about it -->
+<line x1="300" y1="-10" x2="300" y2="150" class="st3 nf" style="stroke:#f3e7cf;stroke-width:3"/>
+<g class="sh">
+  <path d="M300 146 V178 a30 30 0 1 1 -46 25" class="st nf" style="stroke-width:12"/>
+  <path d="M300 146 V178 a30 30 0 1 1 -46 25" class="nf sb" style="stroke-width:5"/>
+  <path d="M248 214 l10 -24 l12 16 z" class="fb st3"/>
+</g>
+<g transform="rotate(-10 300 250)" class="sh">
+  <rect x="214" y="196" width="176" height="112" rx="8" class="cr st"/>
+  <path d="M214 204 L302 262 L390 204" class="nf st"/>
+  <path d="M214 300 L276 250 M390 300 L328 250" class="nf st3"/>
+  <circle cx="302" cy="262" r="15" class="fa st3"/>
+  <path d="M302 254v9M302 268v1" class="nf sc" style="stroke-width:4;stroke-linecap:round"/>
+</g>
+<g class="sh">
+  <path d="M430 70 h150 a14 14 0 0 1 14 14 v66 a14 14 0 0 1 -14 14 h-96 l-22 22 v-22 h-32 a14 14 0 0 1 -14 -14 v-66 a14 14 0 0 1 14 -14z" class="fb st"/>
+</g>
+<rect x="436" y="88" width="56" height="9" rx="3" class="i"/>
+<rect x="436" y="106" width="130" height="8" rx="3" class="i" opacity=".55"/>
+<rect x="436" y="122" width="112" height="8" rx="3" class="fa"/>
+<rect x="436" y="138" width="90" height="8" rx="3" class="i" opacity=".55"/>
+<circle cx="150" cy="300" r="9" class="nf sc st3" style="stroke:#f3e7cf"/>
+<circle cx="170" cy="270" r="6" class="nf" style="stroke:#f3e7cf;stroke-width:3"/>
+<circle cx="160" cy="246" r="4" class="nf" style="stroke:#f3e7cf;stroke-width:3"/>
+<path d="M96 110 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="fb"/>
+</svg>

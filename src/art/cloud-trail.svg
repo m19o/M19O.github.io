@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Attacking AWS CloudTrail: footprints across the clouds, with a stretch wiped clean -->
+<g class="sh">
+  <path d="M60 200 a34 34 0 0 1 52 -36 a46 46 0 0 1 86 10 a32 32 0 0 1 22 58 h-150 a30 30 0 0 1 -10 -32z" class="cr st"/>
+  <path d="M250 140 a30 30 0 0 1 46 -32 a42 42 0 0 1 78 8 a30 30 0 0 1 20 52 h-136 a28 28 0 0 1 -8 -28z" class="cr st"/>
+  <path d="M420 214 a34 34 0 0 1 52 -36 a46 46 0 0 1 86 10 a32 32 0 0 1 22 58 h-150 a30 30 0 0 1 -10 -32z" class="cr st"/>
+</g>
+<path d="M60 232 h150 M250 168 h136 M430 246 h150" class="nf" style="stroke:url(#rp-dots);stroke-width:0"/>
+<g class="i">
+  <ellipse cx="96" cy="210" rx="7" ry="11" transform="rotate(-20 96 210)"/><ellipse cx="122" cy="198" rx="7" ry="11" transform="rotate(-20 122 198)"/>
+  <ellipse cx="150" cy="206" rx="7" ry="11" transform="rotate(-20 150 206)"/><ellipse cx="176" cy="194" rx="7" ry="11" transform="rotate(-20 176 194)"/>
+  <ellipse cx="280" cy="146" rx="6" ry="10" transform="rotate(-20 280 146)"/><ellipse cx="304" cy="136" rx="6" ry="10" transform="rotate(-20 304 136)"/>
+  <ellipse cx="530" cy="224" rx="7" ry="11" transform="rotate(-20 530 224)"/><ellipse cx="556" cy="212" rx="7" ry="11" transform="rotate(-20 556 212)"/>
+</g>
+<g class="nf sa" style="stroke-width:3;stroke-dasharray:4 4">
+  <ellipse cx="330" cy="146" rx="6" ry="10" transform="rotate(-20 330 146)"/><ellipse cx="354" cy="136" rx="6" ry="10" transform="rotate(-20 354 136)"/>
+  <ellipse cx="458" cy="226" rx="7" ry="11" transform="rotate(-20 458 226)"/><ellipse cx="484" cy="214" rx="7" ry="11" transform="rotate(-20 484 214)"/>
+</g>
+<g class="sh">
+  <circle cx="430" cy="110" r="42" class="fb st"/><circle cx="430" cy="110" r="28" class="fp2 st3"/>
+  <path d="M460 140 L506 186" class="st nf" style="stroke-width:16"/><path d="M460 140 L506 186" class="nf sb" style="stroke-width:7;stroke-linecap:round"/>
+</g>
+<path d="M412 100 q10 -14 26 -10" class="nf sc" style="stroke-width:4;stroke-linecap:round"/>
+<path d="M590 70 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="cr"/>
+</svg>

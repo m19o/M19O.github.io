@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Traceback: a cassette tape, rewinding -->
+<g class="sh">
+  <rect x="150" y="84" width="340" height="210" rx="16" class="cr st"/>
+  <rect x="180" y="108" width="280" height="110" rx="10" class="fa st"/>
+  <path d="M206 294 L230 246 H410 L434 294" class="fb st"/>
+</g>
+<rect x="210" y="128" width="220" height="70" rx="35" class="fp st3"/>
+<circle cx="250" cy="163" r="24" class="cr st3"/><circle cx="390" cy="163" r="24" class="cr st3"/>
+<g class="i">
+  <path d="M250 145 l4 10 h-8 z M250 181 l4 -10 h-8 z M232 163 l10 -4 v8 z M268 163 l-10 -4 v8 z"/>
+  <path d="M390 145 l4 10 h-8 z M390 181 l4 -10 h-8 z M372 163 l10 -4 v8 z M408 163 l-10 -4 v8 z"/>
+</g>
+<circle cx="255" cy="266" r="7" class="i"/><circle cx="385" cy="266" r="7" class="i"/>
+<rect x="190" y="230" width="260" height="10" rx="3" class="i" opacity=".5"/>
+<g transform="translate(36 0)"><g class="sh"><path d="M534 120 a52 52 0 1 0 -4 74" class="st nf" style="stroke-width:12"/></g>
+<path d="M534 120 a52 52 0 1 0 -4 74" class="nf sb" style="stroke-width:5"/>
+<path d="M548 104 l-4 30 l-26 -14 z" class="fb st3"/></g>
+<path d="M96 260 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fb"/>
+</svg>

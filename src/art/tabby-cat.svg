@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Tabby: a tabby cat peeking out of a box -->
+<g class="sh">
+  <path d="M250 170 L262 104 L298 140 H342 L378 104 L390 170 A70 64 0 0 1 250 170 Z" class="fa st"/>
+</g>
+<path d="M296 142 l8 18 M320 140 v20 M344 142 l-8 18" class="nf st3" style="stroke-width:5"/>
+<circle cx="296" cy="184" r="12" class="cr st3"/><circle cx="344" cy="184" r="12" class="cr st3"/>
+<ellipse cx="296" cy="186" rx="4" ry="9" class="i"/><ellipse cx="344" cy="186" rx="4" ry="9" class="i"/>
+<path d="M314 206 h12 l-6 7 z" class="i"/>
+<path d="M320 213 q-8 10 -16 4 M320 213 q8 10 16 4" class="nf st3"/>
+<path d="M262 210 h-40 M262 218 l-38 8 M378 210 h40 M378 218 l38 8" class="nf sc" style="stroke-width:3;stroke-linecap:round"/>
+<g class="sh">
+  <path d="M180 226 H460 V320 H180 Z" class="fb st"/>
+  <path d="M180 226 L150 262 H430 L460 226" class="fb st"/>
+  <path d="M460 226 L490 262 V320 H460" class="fb st"/>
+</g>
+<rect x="180" y="262" width="250" height="58" class="dots" opacity=".35"/>
+<text x="305" y="298" text-anchor="middle" class="t" style="font-size:18px;font-weight:700">THIS SIDE UP</text>
+<path d="M120 100 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="cr"/>
+</svg>

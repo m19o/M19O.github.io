@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Schooled: a schoolhouse with a bell tower, and an apple -->
+<g class="sh">
+  <rect x="294" y="60" width="52" height="60" class="cr st"/>
+  <path d="M284 64 L320 30 L356 64 Z" class="fa st"/>
+  <path d="M308 120 v-30 a12 12 0 0 1 24 0 v30" class="i"/>
+  <path d="M190 160 L320 100 L450 160 Z" class="fa st"/>
+  <rect x="200" y="160" width="240" height="140" class="cr st"/>
+  <rect x="294" y="220" width="52" height="80" class="fb st"/>
+  <rect x="222" y="190" width="44" height="40" class="fp2 st3"/><rect x="374" y="190" width="44" height="40" class="fp2 st3"/>
+  <rect x="222" y="244" width="44" height="40" class="fp2 st3"/><rect x="374" y="244" width="44" height="40" class="fp2 st3"/>
+</g>
+<circle cx="320" cy="83" r="7" class="fb st3"/>
+<path d="M222 210 h44 M244 190 v40 M374 210 h44 M396 190 v40 M222 264 h44 M244 244 v40 M374 264 h44 M396 244 v40" class="nf st3" style="stroke-width:3"/>
+<g class="sh">
+  <path d="M520 210 c-30 -22 -64 4 -54 44 c8 34 34 48 54 34 c20 14 46 0 54 -34 c10 -40 -24 -66 -54 -44 z" class="fa st"/>
+  <path d="M520 210 q4 -24 20 -30" class="st nf"/>
+  <path d="M532 188 q24 -12 32 6 q-20 10 -32 -6 z" class="fb st3"/>
+</g>
+<path d="M494 236 q4 -14 18 -16" class="nf sc" style="stroke-width:5;stroke-linecap:round"/>
+<path d="M110 100 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fb"/>
+</svg>

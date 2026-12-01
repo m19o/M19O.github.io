@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- CRTE review: a certificate with a rosette -->
+<g class="sh" transform="rotate(-4 320 190)">
+  <rect x="150" y="70" width="320" height="220" rx="6" class="cr st"/>
+  <rect x="166" y="86" width="288" height="188" rx="3" class="nf st3" style="stroke-dasharray:6 6"/>
+</g>
+<g transform="rotate(-4 320 190)">
+  <text x="310" y="132" text-anchor="middle" class="t" style="font-size:28px;font-weight:700">CRTE</text>
+  <rect x="226" y="150" width="170" height="8" rx="3" class="i" opacity=".55"/>
+  <rect x="246" y="168" width="130" height="8" rx="3" class="i" opacity=".55"/>
+  <path d="M206 236 q20 -24 40 0 t40 0" class="nf st3"/>
+</g>
+<g class="sh">
+  <path d="M424 226 l-22 84 l24 -14 l14 26 l18 -78 z" class="fa st"/>
+  <path d="M452 226 l24 80 l-26 -10 l-12 26 l-20 -76 z" class="fa st"/>
+  <circle cx="440" cy="222" r="42" class="fb st"/>
+  <circle cx="440" cy="222" r="28" class="fa st3"/>
+</g>
+<path d="M440 206 l5 11 l12 1 l-9 8 l3 12 l-11 -7 l-11 7 l3 -12 l-9 -8 l12 -1 z" class="cr"/>
+<path d="M96 90 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fb"/>
+</svg>

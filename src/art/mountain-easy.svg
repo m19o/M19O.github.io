@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- Cybersecurity, easy? A long winding path up a mountain, and a signpost asking the question -->
+<g class="sh">
+  <path d="M90 330 L300 70 L370 150 L420 110 L580 330 Z" class="cr st"/>
+  <path d="M300 70 L340 120 L318 112 L300 130 L282 112 L262 118 Z" class="fb st3"/>
+  <path d="M300 330 L420 110 L580 330 Z" class="dots" opacity=".5"/>
+</g>
+<path d="M330 330 C250 300 420 280 330 250 C250 225 400 210 320 186 C262 168 352 150 300 130" class="nf sa" style="stroke-width:6;stroke-dasharray:2 12;stroke-linecap:round"/>
+<path d="M300 92 V56" class="st3 nf"/><path d="M300 56 l30 9 l-30 9 z" class="fa st3"/>
+<g class="sh">
+  <rect x="96" y="190" width="10" height="120" class="i"/>
+  <path d="M60 196 H170 L186 214 L170 232 H60 Z" class="fa st"/>
+</g>
+<text x="114" y="221" text-anchor="middle" class="t" style="font-size:20px;font-weight:700">EASY?</text>
+<path d="M540 80 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fb"/>
+</svg>

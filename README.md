@@ -40,11 +40,16 @@ with ` ```diff ` or `ins={4} del={3}`. Line numbers: `showLineNumbers`.
 
 ### The identity
 
-The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The logo is Mohamed's vector portrait (`public/assets/img/brand/logo.png`), the same one the portfolio uses as its icon. The static pictures on post cards belong to the blog only; `src/lib/static.js` draws them. Brand files (logo, favicon, icons, share image) are in `public/assets/img/brand/`.
+The blog shares its fonts (Schibsted Grotesk, Martian Mono) and colour rule (green = signal, red = crack, gold = fix) with m19o.com. The logo is Mohamed's vector portrait (`public/assets/img/brand/logo.png`), the same one the portfolio uses as its icon. Every post has its own cover art, drawn in a shared retro-print style; see "The card picture" below. Brand files (logo, favicon, icons, share image) are in `public/assets/img/brand/`.
 
 ### The card picture
 
-Each post's card on the homepage gets a picture built from the post: an analogue TV tuning in, with the post's word as the signal coming through the snow. The tint comes from the topic, there is one interference band per pair of sections, and longer posts get heavier snow. Hovering a card makes the snow move and the picture lose and regain its tuning; with reduced motion it stays still. The word is picked automatically; to choose it yourself, add a line to the post's front matter:
+Every post has its own cover, drawn in one retro-print style: a few flat ink colours, thick ink outlines, an offset shadow like slightly misaligned printing, halftone dots, paper grain, and a motif behind the subject. Each cover has its own subject, palette and issue number (No. 01 is the oldest post). Covers show on the homepage cards and at the top of each post.
+
+- The subject of each cover is an SVG in `src/art/<name>.svg`, drawn on a 640 × 360 canvas.
+- `src/art/index.js` maps each post to its SVG, its palette (`plate`, `plate2`, `a`, `b`) and its background motif (`sunburst`, `rings`, `horizon`, `grid`, `waves` or `stars`).
+- Inside the SVG, use the shared classes so colours come from the palette: `cr` cream, `i` ink, `fa` and `fb` the two spot inks, `fp`/`fp2` the plate, `st`/`st3` ink outlines, `dots` halftone. Wrap the main shapes in `<g class="sh">` for the offset print shadow. The shared filters live in `src/components/ArtDefs.astro`.
+- A new post without an entry gets a fallback cover: its word in big letters on its topic's palette. The fallback word is picked automatically; to choose it yourself, add a line to the post's front matter:
 
 ```yaml
 signature: AUTHZ

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- The Bank Pirate: a bank with a pirate flag on its roof -->
+<path d="M320 80 V24" class="st nf" style="stroke-width:6"/>
+<g class="sh"><path d="M324 26 h92 v58 h-92 z" class="i"/></g>
+<circle cx="370" cy="48" r="13" class="cr"/><rect x="362" y="56" width="16" height="9" rx="2" class="cr"/>
+<circle cx="365" cy="47" r="3.5" class="i"/><circle cx="375" cy="47" r="3.5" class="i"/>
+<path d="M346 70 l48 12 M394 70 l-48 12" class="nf sc" style="stroke-width:5;stroke-linecap:round"/>
+<g class="sh">
+  <path d="M170 140 L320 80 L470 140 Z" class="fa st"/>
+  <rect x="180" y="140" width="280" height="22" class="cr st"/>
+  <rect x="196" y="162" width="30" height="108" class="cr st3"/><rect x="258" y="162" width="30" height="108" class="cr st3"/>
+  <rect x="352" y="162" width="30" height="108" class="cr st3"/><rect x="414" y="162" width="30" height="108" class="cr st3"/>
+  <rect x="300" y="200" width="40" height="70" rx="20" class="i"/>
+  <rect x="166" y="270" width="308" height="24" class="cr st"/>
+</g>
+<rect x="196" y="162" width="248" height="108" class="dots" opacity=".25"/>
+<text x="320" y="128" text-anchor="middle" class="t" style="font-size:18px;font-weight:700">BANK</text>
+<g class="sh"><circle cx="540" cy="260" r="26" class="fb st"/><circle cx="572" cy="280" r="20" class="fb st"/></g>
+<text x="540" y="267" text-anchor="middle" class="t" style="font-size:20px;font-weight:700">$</text>
+</svg>

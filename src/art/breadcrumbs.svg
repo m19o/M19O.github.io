@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- BreadCrumbs: a loaf with a trail of crumbs leading away -->
+<g class="sh">
+  <path d="M140 230 c-20 -70 30 -120 110 -120 h120 c80 0 130 50 110 120 z" class="fa st"/>
+  <rect x="140" y="226" width="340" height="46" rx="10" class="cr st"/>
+</g>
+<path d="M210 140 l26 40 M280 128 l26 44 M350 128 l26 44 M420 140 l22 38" class="nf st3" style="stroke-width:6"/>
+<path d="M200 130 q40 -14 80 -12" class="nf sc" style="stroke-width:6;stroke-linecap:round;opacity:.8"/>
+<rect x="140" y="226" width="340" height="46" class="dots" opacity=".25"/>
+<g class="fb st3">
+  <rect x="500" y="262" width="14" height="12" rx="3" transform="rotate(20 507 268)"/>
+  <rect x="530" y="240" width="12" height="10" rx="3" transform="rotate(-15 536 245)"/>
+  <rect x="552" y="214" width="11" height="9" rx="3" transform="rotate(30 557 218)"/>
+  <rect x="566" y="186" width="10" height="8" rx="3"/>
+  <rect x="574" y="160" width="9" height="8" rx="3" transform="rotate(25 578 164)"/>
+</g>
+<circle cx="580" cy="128" r="4" class="cr"/><circle cx="584" cy="110" r="3" class="cr"/><circle cx="586" cy="94" r="2.5" class="cr"/>
+<path d="M96 96 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fb"/>
+</svg>

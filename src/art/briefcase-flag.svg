@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<!-- HTB Business CTF: a business briefcase with a captured flag sticking out -->
+<path d="M352 196 V58" class="st nf" style="stroke-width:8"/>
+<g class="sh"><path d="M356 60 h110 l-22 28 l22 28 h-110 z" class="fa st"/></g>
+<text x="404" y="95" text-anchor="middle" class="t" style="font-size:20px;font-weight:700">CTF</text>
+<g class="sh">
+  <path d="M276 140 v-22 a12 12 0 0 1 12 -12 h64 a12 12 0 0 1 12 12 v22" class="st nf" style="stroke-width:12"/>
+  <rect x="190" y="138" width="260" height="170" rx="16" class="cr st"/>
+  <rect x="190" y="200" width="260" height="20" class="fb st3"/>
+  <rect x="300" y="190" width="40" height="40" rx="6" class="fa st"/>
+  <rect x="190" y="240" width="260" height="68" rx="0" class="dots" opacity=".45"/>
+</g>
+<circle cx="320" cy="210" r="6" class="i"/>
+<path d="M120 110 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5z" class="fb"/>
+<path d="M528 250 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" class="cr"/>
+</svg>
